@@ -69,6 +69,11 @@ public class LluviaDeRocas : TrampaActivable
         }
     }
 
+    protected override Sonido SonidoDeActivacion
+    {
+        get { return Sonido.Temblor; }
+    }
+
     protected override void AlActivarse(ControladorJugador causante)
     {
         if (causante != null)

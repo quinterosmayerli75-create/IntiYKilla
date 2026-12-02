@@ -68,6 +68,11 @@ public class TechoQueCae : TrampaActivable
         }
     }
 
+    protected override Sonido SonidoDeActivacion
+    {
+        get { return Sonido.Temblor; }
+    }
+
     protected override void AlActivarse(ControladorJugador causante)
     {
         StartCoroutine(Caer());
@@ -104,6 +109,7 @@ public class TechoQueCae : TrampaActivable
         }
 
         estaCayendo = false;
+        GestorSonido.Reproducir(Sonido.Golpe);
         foreach (SpriteRenderer dibujo in dibujos)
         {
             dibujo.enabled = false;

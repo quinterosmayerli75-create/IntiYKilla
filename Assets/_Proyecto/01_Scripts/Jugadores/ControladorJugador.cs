@@ -355,6 +355,7 @@ public class ControladorJugador : MonoBehaviour
         {
             Vector2 velocidadActual = cuerpoFisico.linearVelocity;
             cuerpoFisico.linearVelocity = new Vector2(velocidadActual.x, fuerzaSalto);
+            GestorSonido.Reproducir(Sonido.Salto, 0.6f);
 
             // Se gastan las ayudas para no saltar dos veces seguidas.
             contadorBufferSalto = 0f;

@@ -35,6 +35,7 @@ public class EfectoEclipse : MonoBehaviour
     // Si ya hay un eclipse en pantalla, se reemplaza en vez de sumar otra oscuridad.
     public static EfectoEclipse Reproducir(Sprite spriteCirculo, Sprite spriteResplandor, Sprite spriteLuna)
     {
+        GestorSonido.Reproducir(Sonido.Eclipse);
         if (efectoActual != null)
         {
             Destroy(efectoActual.gameObject);

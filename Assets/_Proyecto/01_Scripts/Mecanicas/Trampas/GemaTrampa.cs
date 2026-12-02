@@ -47,6 +47,7 @@ public class GemaTrampa : TrampaBase
 
     private void Disparar(ControladorJugador jugador)
     {
+        GestorSonido.Reproducir(Sonido.Trampa);
         jugador.RecordarTrampa(mensajeDeMuerte);
 
         foreach (TrampaActivable trampa in trampasQueActiva)

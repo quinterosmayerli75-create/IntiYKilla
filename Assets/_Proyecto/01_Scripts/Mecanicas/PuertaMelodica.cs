@@ -94,6 +94,7 @@ public class PuertaMelodica : MonoBehaviour
             if (GestorNivel.Instancia != null)
             {
                 GestorNivel.Instancia.MostrarAviso("¡Qué linda melodía! La puerta se abrió.", 2.5f);
+                GestorSonido.Reproducir(Sonido.Compuerta);
             }
         }
 
@@ -102,6 +103,7 @@ public class PuertaMelodica : MonoBehaviour
 
     private void Equivocarse(int nota)
     {
+        GestorSonido.Reproducir(Sonido.NotaEquivocada);
         // Si la nota equivocada es la primera de la melodía, ya cuenta como comienzo.
         notasAcertadas = 0;
         if (nota == melodia[0])

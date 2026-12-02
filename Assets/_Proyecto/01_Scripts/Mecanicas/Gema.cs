@@ -67,6 +67,7 @@ public class Gema : MonoBehaviour
             GestorNivel.Instancia.RegistrarGema(elemento);
         }
 
+        GestorSonido.Reproducir(Sonido.Gema);
         Destroy(gameObject);
     }
 }

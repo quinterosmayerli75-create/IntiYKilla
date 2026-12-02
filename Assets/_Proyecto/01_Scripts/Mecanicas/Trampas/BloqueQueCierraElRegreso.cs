@@ -40,6 +40,11 @@ public class BloqueQueCierraElRegreso : TrampaActivable
         MostrarDibujos(false);
     }
 
+    protected override Sonido SonidoDeActivacion
+    {
+        get { return Sonido.Compuerta; }
+    }
+
     protected override void AlActivarse(ControladorJugador causante)
     {
         StartCoroutine(Subir());

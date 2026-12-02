@@ -134,9 +134,14 @@ public class CuerdaCharango : MonoBehaviour
         jugador.Rebotar(fuerzaRebote);
         tiempoVibrando = 0.4f;
 
+        // Si la cuerda tiene su propio sonido se usa; si no, la nota del gestor.
         if (sonidoNota != null)
         {
             AudioSource.PlayClipAtPoint(sonidoNota, transform.position);
+        }
+        else
+        {
+            GestorSonido.ReproducirNota(nota);
         }
 
         if (AlSonarNota != null)

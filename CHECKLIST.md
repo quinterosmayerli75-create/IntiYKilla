@@ -147,8 +147,8 @@ Marca cada tarea con [x] al terminarla. Orden según el cronograma del GDD. Plaz
 ## Semana 6: arte y sonido (2 – 8 dic)
 - [ ] Animaciones finales de los personajes
 - [ ] Fondos con parallax de los 6 mundos
-- [ ] Música por mundo y efectos de sonido
-- [ ] Audio Mixer con volúmenes separados
+- [x] Música por mundo y efectos de sonido (sintetizados con `Herramientas/generar_sonidos.js`: 24 efectos, 5 notas de charango y 7 canciones; `GestorSonido`)
+- [x] Volúmenes separados de música y efectos (en Opciones de la pausa; se hizo por código en vez de Audio Mixer)
 - [ ] Partículas, temblor de cámara y bloom
 - [x] Intro y escena final (historia en páginas; textos provisionales)
 - [ ] Traducción al inglés

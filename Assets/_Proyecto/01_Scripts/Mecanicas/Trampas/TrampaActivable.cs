@@ -39,6 +39,7 @@ public abstract class TrampaActivable : TrampaBase
         }
 
         yaActivada = true;
+        GestorSonido.Reproducir(SonidoDeActivacion);
         AlActivarse(causante);
     }
 
@@ -46,6 +47,13 @@ public abstract class TrampaActivable : TrampaBase
     protected void Rearmar()
     {
         yaActivada = false;
+    }
+
+    // Sonido al dispararse. Por defecto, el "wah wah" de la trampa que se ríe;
+    // las trampas que caen o tiemblan lo cambian por uno más adecuado.
+    protected virtual Sonido SonidoDeActivacion
+    {
+        get { return Sonido.Trampa; }
     }
 
     protected abstract void AlActivarse(ControladorJugador causante);

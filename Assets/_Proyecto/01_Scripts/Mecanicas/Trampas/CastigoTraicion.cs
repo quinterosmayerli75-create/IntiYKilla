@@ -64,6 +64,7 @@ public class CastigoTraicion : MonoBehaviour
 
     private IEnumerator Ejecutar()
     {
+        GestorSonido.Reproducir(Sonido.Trampa);
         // El castigo apunta a donde estaba la víctima al empezar el aviso.
         Vector2 objetivo = victima.LimitesCuerpo.center;
         float pisoBajoVictima = victima.LimitesCuerpo.min.y;

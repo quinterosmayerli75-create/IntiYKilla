@@ -34,6 +34,11 @@ public class RocaGiganteQueRueda : TrampaActivable
         diametro = nuevoDiametro;
     }
 
+    protected override Sonido SonidoDeActivacion
+    {
+        get { return Sonido.Temblor; }
+    }
+
     protected override void AlActivarse(ControladorJugador causante)
     {
         if (causante != null)

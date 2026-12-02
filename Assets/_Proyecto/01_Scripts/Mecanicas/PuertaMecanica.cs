@@ -38,6 +38,7 @@ public class PuertaMecanica : ObjetoActivable
     protected override void CambiarEstado(bool activo)
     {
         debeEstarAbierta = activo;
+        GestorSonido.Reproducir(Sonido.Compuerta, 0.7f);
     }
 
     private void FixedUpdate()

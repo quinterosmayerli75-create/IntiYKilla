@@ -75,6 +75,11 @@ public class NubeAsesina : TrampaActivable
         return new Vector2(posicionOriginal.x, alturaDelPiso + alto / 2f);
     }
 
+    protected override Sonido SonidoDeActivacion
+    {
+        get { return Sonido.Rayo; }
+    }
+
     protected override void AlActivarse(ControladorJugador causante)
     {
         if (causante != null)

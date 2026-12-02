@@ -89,6 +89,11 @@ public class BloqueSorpresa : TrampaActivable
         }
     }
 
+    protected override Sonido SonidoDeActivacion
+    {
+        get { return Sonido.BloqueSorpresa; }
+    }
+
     protected override void AlActivarse(ControladorJugador causante)
     {
         if (signo != null)

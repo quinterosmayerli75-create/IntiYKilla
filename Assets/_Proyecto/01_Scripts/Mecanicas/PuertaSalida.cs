@@ -52,6 +52,10 @@ public class PuertaSalida : MonoBehaviour
         if (jugador != null && jugadoresDentro.Contains(jugador) == false)
         {
             jugadoresDentro.Add(jugador);
+            if (jugador.Elemento == elementoRequerido)
+            {
+                GestorSonido.Reproducir(Sonido.EntrarPuerta);
+            }
         }
     }
 

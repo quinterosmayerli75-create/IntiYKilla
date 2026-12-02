@@ -61,6 +61,7 @@ public class Palanca : MonoBehaviour
     private void Alternar()
     {
         estaEncendida = !estaEncendida;
+        GestorSonido.Reproducir(Sonido.Palanca);
 
         foreach (ObjetoActivable objetivo in objetivos)
         {

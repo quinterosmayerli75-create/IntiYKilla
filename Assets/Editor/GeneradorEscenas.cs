@@ -453,7 +453,10 @@ public static partial class GeneradorEscenas
 
     private static Scene CrearEscenaVacia()
     {
-        return EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+        Scene escena = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+        // Toda escena tiene su gestor de sonido (solo el primero sobrevive al jugar).
+        HerramientasEscena.CrearGestorSonido();
+        return escena;
     }
 
     // ================= Menú principal =================

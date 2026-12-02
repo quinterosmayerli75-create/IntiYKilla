@@ -122,6 +122,7 @@ public class BotonNivel : MonoBehaviour
         DatosNivel datos = DatosJuego.ObtenerNivel(GestorProgreso.MundoElegido, numeroEnMundo);
         if (datos != null)
         {
+            GestorSonido.Reproducir(Sonido.Clic);
             SceneManager.LoadScene(datos.nombreEscena);
         }
     }

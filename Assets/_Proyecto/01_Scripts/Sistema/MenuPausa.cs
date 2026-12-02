@@ -142,12 +142,29 @@ public class MenuPausa : MonoBehaviour
         estiloTexto.alignment = TextAnchor.MiddleCenter;
         estiloTexto.normal.textColor = Color.white;
 
+        // Tres barras: volumen general, música y efectos.
         int porcentaje = Mathf.RoundToInt(Opciones.Volumen * 100f);
-        GUI.Label(new Rect(0f, 370f, anchoVirtual, 60f), "Volumen: " + porcentaje + "%", estiloTexto);
-        float nuevoVolumen = GUI.HorizontalSlider(new Rect(posicionX, 450f, anchoBoton, 40f), Opciones.Volumen, 0f, 1f);
+        GUI.Label(new Rect(0f, 320f, anchoVirtual, 50f), "Volumen general: " + porcentaje + "%", estiloTexto);
+        float nuevoVolumen = GUI.HorizontalSlider(new Rect(posicionX, 375f, anchoBoton, 40f), Opciones.Volumen, 0f, 1f);
         if (Mathf.Approximately(nuevoVolumen, Opciones.Volumen) == false)
         {
             Opciones.Volumen = nuevoVolumen;
+        }
+
+        int porcentajeMusica = Mathf.RoundToInt(Opciones.VolumenMusica * 100f);
+        GUI.Label(new Rect(0f, 405f, anchoVirtual, 50f), "Música: " + porcentajeMusica + "%", estiloTexto);
+        float nuevaMusica = GUI.HorizontalSlider(new Rect(posicionX, 460f, anchoBoton, 40f), Opciones.VolumenMusica, 0f, 1f);
+        if (Mathf.Approximately(nuevaMusica, Opciones.VolumenMusica) == false)
+        {
+            Opciones.VolumenMusica = nuevaMusica;
+        }
+
+        int porcentajeEfectos = Mathf.RoundToInt(Opciones.VolumenEfectos * 100f);
+        GUI.Label(new Rect(0f, 490f, anchoVirtual, 50f), "Efectos: " + porcentajeEfectos + "%", estiloTexto);
+        float nuevosEfectos = GUI.HorizontalSlider(new Rect(posicionX, 545f, anchoBoton, 40f), Opciones.VolumenEfectos, 0f, 1f);
+        if (Mathf.Approximately(nuevosEfectos, Opciones.VolumenEfectos) == false)
+        {
+            Opciones.VolumenEfectos = nuevosEfectos;
         }
 
         string textoPantalla = "Pantalla completa: no";
@@ -155,12 +172,12 @@ public class MenuPausa : MonoBehaviour
         {
             textoPantalla = "Pantalla completa: sí";
         }
-        if (GUI.Button(new Rect(posicionX, 530f, anchoBoton, altoBoton), textoPantalla, estiloBoton) == true)
+        if (GUI.Button(new Rect(posicionX, 600f, anchoBoton, altoBoton), textoPantalla, estiloBoton) == true)
         {
             Opciones.PantallaCompleta = !Opciones.PantallaCompleta;
         }
 
-        if (GUI.Button(new Rect(posicionX, 650f, anchoBoton, altoBoton), "Volver", estiloBoton) == true)
+        if (GUI.Button(new Rect(posicionX, 710f, anchoBoton, altoBoton), "Volver", estiloBoton) == true)
         {
             Opciones.Guardar();
             mostrandoOpciones = false;

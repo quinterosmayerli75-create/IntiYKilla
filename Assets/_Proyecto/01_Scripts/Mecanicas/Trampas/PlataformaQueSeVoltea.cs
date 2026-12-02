@@ -50,6 +50,11 @@ public class PlataformaQueSeVoltea : TrampaActivable
         }
     }
 
+    protected override Sonido SonidoDeActivacion
+    {
+        get { return Sonido.Temblor; }
+    }
+
     protected override void AlActivarse(ControladorJugador causante)
     {
         StartCoroutine(TemblarVoltearYVolver(causante));

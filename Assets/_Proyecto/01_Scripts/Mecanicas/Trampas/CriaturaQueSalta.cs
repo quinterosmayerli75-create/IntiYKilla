@@ -103,6 +103,7 @@ public class CriaturaQueSalta : TrampaBase
     private IEnumerator Burbujear()
     {
         MostrarBurbujas(true);
+        GestorSonido.Reproducir(Sonido.Burbujas, 0.7f);
         float tiempo = 0f;
         while (tiempo < segundosDeAviso)
         {
@@ -123,6 +124,7 @@ public class CriaturaQueSalta : TrampaBase
         float velocidadInicial = Mathf.Sqrt(2f * gravedad * alturaDelSalto);
         float duracion = 2f * velocidadInicial / gravedad;
         MostrarCriatura(true);
+        GestorSonido.Reproducir(Sonido.Chapuzon, 0.8f);
         estaEnElAire = true;
         float tiempo = 0f;
         while (tiempo < duracion)

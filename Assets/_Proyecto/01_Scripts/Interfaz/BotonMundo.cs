@@ -69,6 +69,7 @@ public class BotonMundo : MonoBehaviour
 
         // La pantalla de niveles lee este dato para saber qué mundo mostrar.
         GestorProgreso.MundoElegido = numeroMundo;
+        GestorSonido.Reproducir(Sonido.Clic);
         SceneManager.LoadScene(DatosJuego.escenaSeleccionNivel);
     }
 }

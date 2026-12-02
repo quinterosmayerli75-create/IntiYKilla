@@ -50,6 +50,7 @@ public class MenuPrincipal : MonoBehaviour
 
     public void Jugar()
     {
+        GestorSonido.Reproducir(Sonido.Clic);
         if (yaSeContoLaHistoria == false && Application.CanStreamedLevelBeLoaded(DatosJuego.escenaIntro) == true)
         {
             yaSeContoLaHistoria = true;

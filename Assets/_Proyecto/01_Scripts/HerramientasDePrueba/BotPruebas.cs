@@ -2879,6 +2879,10 @@ public class BotPruebas : MonoBehaviour
         Verificar("Esc otra vez continúa", MenuPausa.EstaPausado == false && Time.timeScale == 1f);
         yield return Tecla(Key.H);
         Verificar("H muestra la pista", ((string)Dato("avisoTemporal")).Length > 10);
+        Verificar("En el Mundo 1 suena su música", GestorSonido.MusicaActual == "MusicaMundo1");
+        yield return Cargar("Mundo5_Nivel2");
+        Verificar("Al cambiar de mundo cambia la música", GestorSonido.MusicaActual == "MusicaMundo5");
+        Verificar("Hay un solo gestor de sonido", FindObjectsByType<GestorSonido>().Length == 1);
 
         SceneManager.LoadScene("Intro");
         yield return new WaitForSeconds(0.5f);

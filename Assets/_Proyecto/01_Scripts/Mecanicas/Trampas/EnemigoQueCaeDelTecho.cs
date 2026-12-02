@@ -70,6 +70,11 @@ public class EnemigoQueCaeDelTecho : TrampaActivable
         }
     }
 
+    protected override Sonido SonidoDeActivacion
+    {
+        get { return Sonido.Temblor; }
+    }
+
     protected override void AlActivarse(ControladorJugador causante)
     {
         float direccion = 1f;

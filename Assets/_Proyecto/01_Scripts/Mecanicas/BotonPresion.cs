@@ -74,6 +74,7 @@ public class BotonPresion : MonoBehaviour
         }
 
         estaPresionado = nuevoEstado;
+        GestorSonido.Reproducir(Sonido.Boton);
 
         foreach (ObjetoActivable objetivo in objetivos)
         {

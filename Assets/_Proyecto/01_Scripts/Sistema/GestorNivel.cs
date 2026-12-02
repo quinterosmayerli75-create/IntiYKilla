@@ -249,6 +249,7 @@ public class GestorNivel : MonoBehaviour
         mensajeCentral = mensajeDeMuerte;
         mensajeDeLaUltimaMuerte = mensajeDeMuerte;
         vidasRestantes = vidasRestantes - 1;
+        GestorSonido.Reproducir(Sonido.Muerte);
 
         // La pantalla se oscurece mientras se espera: así se nota el reinicio.
         // Nivel final: solo al perder las 3 vidas se vuelve al comienzo del mundo.
@@ -310,6 +311,7 @@ public class GestorNivel : MonoBehaviour
     {
         nivelTerminado = true;
         estrellasGanadas = CalcularEstrellas();
+        GestorSonido.Reproducir(Sonido.Victoria);
 
         // Si repiten el nivel después de ganarlo, las muertes empiezan de cero.
         escenaDelContador = "";
@@ -321,6 +323,10 @@ public class GestorNivel : MonoBehaviour
             // Logros: el nivel cuenta como perfecto si no se perdió ninguna vida.
             nivelPerfecto = vidasRestantes == vidasPorNivel;
             logrosNuevos = GestorLogros.RegistrarVictoria(datosNivel.numeroMundo, datosNivel.numeroEnMundo, nivelPerfecto);
+            if (logrosNuevos.Count > 0)
+            {
+                GestorSonido.Reproducir(Sonido.Logro);
+            }
             mundoCompletado = datosNivel.numeroEnMundo == DatosJuego.nivelesPorMundo;
         }
 
