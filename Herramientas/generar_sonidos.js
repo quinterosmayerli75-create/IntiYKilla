@@ -372,18 +372,70 @@ function crearCancion(nombre, ajustes) {
   guardarWav('Musica', nombre, b, 0.45);
 }
 
-function crearMusica() {
-  crearCancion('MusicaMenu', { semilla: 11, pulsos: 80, transporte: 0, octavaMelodia: 0, instrumento: 'flauta', colchon: true, eco: 0.3 });
-  crearCancion('MusicaMundo1', { semilla: 21, pulsos: 86, transporte: 0, octavaMelodia: 0, instrumento: 'flauta', colchon: true, eco: 0.25 });
-  crearCancion('MusicaMundo2', { semilla: 32, pulsos: 92, transporte: -2, octavaMelodia: -12, instrumento: 'cuerda', bajoPulsado: true, bombo: true, eco: 0.35 });
-  crearCancion('MusicaMundo3', { semilla: 43, pulsos: 96, transporte: 2, octavaMelodia: 0, instrumento: 'flauta', colchon: true, maraca: true, eco: 0.3 });
-  crearCancion('MusicaMundo4', { semilla: 54, pulsos: 122, transporte: 3, octavaMelodia: 0, instrumento: 'marimba', bombo: true, maraca: true, eco: 0.15 });
-  crearCancion('MusicaMundo5', { semilla: 65, pulsos: 112, transporte: 0, octavaMelodia: 0, instrumento: 'cuerda', rasgueo: true, bombo: true, eco: 0.15 });
-  crearCancion('MusicaMundo6', { semilla: 76, pulsos: 100, transporte: -3, octavaMelodia: 0, instrumento: 'flauta', colchon: true, bombo: true, bajoPulsado: true, eco: 0.3 });
+// Estilo elegido por Mayerli: HUAYÑO ALEGRE (muestra "A" de opciones_musica.js).
+// Quena con la melodía, charango rasgueado (largo-corto-corto), bajo pulsado y
+// bombo. Cada mundo tiene su propia melodía, tono y velocidad.
+const melodiasHuayno = [
+  [76, 76, 74, 72, 74, 72, 69, null, 72, 74, 76, 79, 76, 74, 72, null, 76, 76, 74, 72, 74, 72, 69, 67, 69, 72, 69, 67, 69, null, 69, null],
+  [69, 72, 74, 76, 74, 72, 74, null, 76, 79, 76, 74, 72, 69, 72, null, 69, 72, 74, 76, 79, 81, 79, 76, 74, 72, 74, 72, 69, null, 69, null],
+  [81, 79, 76, 79, 76, 74, 72, null, 74, 76, 74, 72, 69, 72, 74, null, 81, 79, 76, 74, 76, 74, 72, 69, 67, 69, 72, 69, 69, null, 69, null],
+  [72, null, 72, 74, 76, 74, 72, 69, 72, null, 72, 74, 76, 79, 76, null, 79, 81, 79, 76, 74, 76, 74, 72, 69, 72, 74, 72, 69, null, 69, null]
+];
+
+function crearHuayno(nombre, numeroMelodia, pulsos, transporte, semilla, conColchon) {
+  const azar = crearAzar(semilla);
+  const paso = 60 / pulsos / 2;
+  const melodia = melodiasHuayno[numeroMelodia];
+  const total = melodia.length * 2;
+  const b = crearBuffer(total * paso + 0.01);
+  const acordes = [45, 48, 43, 45];
+  for (let i = 0; i < total; i++) {
+    const nota = melodia[i % melodia.length];
+    if (nota === null) { continue; }
+    sumarTono(b, i * paso, paso * 1.8, { forma: 'flauta', frecuencia: frecuenciaDeNota(nota + transporte), ataque: 0.03, caida: 0.6, volumen: 0.3, vibrato: true, cola: true });
+  }
+  for (let compas = 0; compas < total / 8; compas++) {
+    const raizNota = acordes[compas % 4] + transporte;
+    const t0 = compas * 8 * paso;
+    // Rasgueo de charango del huayño: largo-corto-corto.
+    [0, 3, 4, 6].forEach(function (corchea) {
+      [12, 19, 24, 27].forEach(function (intervalo, cuerda) {
+        sumarCuerda(b, t0 + corchea * paso + cuerda * 0.012, frecuenciaDeNota(raizNota + intervalo), 0.5, 0.16, azar);
+      });
+    });
+    [0, 3, 4].forEach(function (corchea) {
+      sumarTono(b, t0 + corchea * paso, 0.25, { forma: 'seno', frecuencia: 100, frecuenciaFinal: 45, caida: 0.08, volumen: 0.7, cola: true });
+    });
+    sumarCuerda(b, t0, frecuenciaDeNota(raizNota), paso * 3, 0.44, azar);
+    sumarCuerda(b, t0 + 4 * paso, frecuenciaDeNota(raizNota + 7), paso * 3, 0.44, azar);
+    if (conColchon) {
+      [12, 19, 24].forEach(function (intervalo) {
+        sumarTono(b, t0, 8 * paso, { forma: 'seno', frecuencia: frecuenciaDeNota(raizNota + intervalo), ataque: 0.3, caida: 2, volumen: 0.1, cola: true });
+      });
+    }
+  }
+  aplicarEco(b, paso * 1.5, 0.15);
+  guardarWav('Musica', nombre, b, 0.45);
 }
 
-console.log('Creando efectos...');
-crearEfectos();
-console.log('Creando música...');
-crearMusica();
-console.log('Listo.');
+function crearMusica() {
+  crearHuayno('MusicaMenu', 0, 112, 0, 11, true);
+  crearHuayno('MusicaMundo1', 0, 124, 0, 21, false);
+  crearHuayno('MusicaMundo2', 1, 116, -2, 32, true);
+  crearHuayno('MusicaMundo3', 2, 120, 2, 43, false);
+  crearHuayno('MusicaMundo4', 3, 132, 3, 54, false);
+  crearHuayno('MusicaMundo5', 1, 128, 0, 65, false);
+  crearHuayno('MusicaMundo6', 2, 136, -3, 76, true);
+}
+
+// Las funciones se comparten con opciones_musica.js (las muestras para elegir).
+module.exports = { crearAzar, crearBuffer, frecuenciaDeNota, sumarTono, sumarRuido, sumarCuerda, aplicarEco, frecuenciaMuestreo };
+
+// Solo se crean los archivos si se corre este programa directamente.
+if (require.main === module) {
+  console.log('Creando efectos...');
+  crearEfectos();
+  console.log('Creando música...');
+  crearMusica();
+  console.log('Listo.');
+}

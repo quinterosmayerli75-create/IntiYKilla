@@ -861,6 +861,11 @@ public static partial class HerramientasEscena
         // Ondas que corren, brillo y burbujas: el charco parece un río vivo.
         AnimacionLiquido animacion = charco.AddComponent<AnimacionLiquido>();
         animacion.Configurar(tipo, spriteCirculo, spriteCuadrado, ObtenerMaterialSinLuces());
+
+        // Por encima: llamitas (lava), gotitas (agua) o humo verde (veneno), para
+        // que se distinga de lejos qué es cada charco.
+        EfectoEncimaDelLiquido efecto = charco.AddComponent<EfectoEncimaDelLiquido>();
+        efecto.Configurar(tipo, spriteCirculo, ObtenerMaterialSinLuces());
         return charco;
     }
 

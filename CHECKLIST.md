@@ -147,7 +147,8 @@ Marca cada tarea con [x] al terminarla. Orden según el cronograma del GDD. Plaz
 ## Semana 6: arte y sonido (2 – 8 dic)
 - [ ] Animaciones finales de los personajes
 - [ ] Fondos con parallax de los 6 mundos
-- [x] Música por mundo y efectos de sonido (sintetizados con `Herramientas/generar_sonidos.js`: 24 efectos, 5 notas de charango y 7 canciones; `GestorSonido`)
+- [x] Música por mundo y efectos de sonido (sintetizados con `Herramientas/generar_sonidos.js`: 24 efectos, 5 notas de charango y 7 canciones en estilo huayño, elegido entre 5 muestras; `GestorSonido`)
+- [x] Charcos que se distinguen de lejos: llamitas y chispas en la lava, gotitas en el agua y humo verde en el veneno (`EfectoEncimaDelLiquido`)
 - [x] Volúmenes separados de música y efectos (en Opciones de la pausa; se hizo por código en vez de Audio Mixer)
 - [ ] Partículas, temblor de cámara y bloom
 - [x] Intro y escena final (historia en páginas; textos provisionales)
