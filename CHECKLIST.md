@@ -142,6 +142,8 @@ Marca cada tarea con [x] al terminarla. Orden según el cronograma del GDD. Plaz
 - [x] HUD nuevo: panel del nivel con gemas y vidas, y tarjetas de Inti y Killa con sus corazones
 - [x] Pantalla de inicio animada (`AnimacionMenu`): título que flota, sol y luna del eclipse, chispas y personajes grandes
 - [x] Neblina morada de bordes suaves y humo del veneno más chico
+- [x] Globos de diálogo más largos (Enter: seguir, H: repetir); 3-1 sin neblina morada en el primer salto y niebla más liviana
+- [x] Historia del inicio y del final como cuento ilustrado (`IlustracionHistoria`): paisajes, eclipse y los hermanos animados
 
 ## Semana 5: Mundos 5 y 6 e interfaz (25 nov – 1 dic)
 - [x] Armar los niveles 5-1 a 5-5 con más trampas (Aiquile; traición en 5-4 y 5-5)

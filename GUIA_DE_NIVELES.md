@@ -105,7 +105,7 @@ Tampoco hay trampas sorpresa: la dificultad está en la luz, las vagonetas y los
 Aparecen pocas trampas, siempre con aviso, y botones o palancas de "traición" (ayudan a uno pero castigan al otro).
 
 **3-1 Camino en la niebla**
-1. La niebla deja ver poco. Al empezar hay neblina morada (izquierda y derecha al revés).
+1. La niebla deja ver poco. Caminen a la derecha hasta la orilla del veneno y salten hacia arriba al primer tramo.
 2. Abajo, cada uno pisa el lado del charco que no le hace daño y salta el otro.
 3. Al llegar al tramo 4 hay un derrumbe que tiembla antes: esperen que caiga.
 4. Vuelta por arriba: la plataforma que se da vuelta tira a quien se queda encima; crúcela rápido.

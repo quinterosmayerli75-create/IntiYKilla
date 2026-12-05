@@ -27,6 +27,11 @@ public class GloboDeDialogo : MonoBehaviour
         tiempoTotal = segundos;
     }
 
+    public void Ocultar()
+    {
+        tiempoRestante = 0f;
+    }
+
     public bool EstaMostrando
     {
         get { return tiempoRestante > 0f; }
@@ -68,7 +73,7 @@ public class GloboDeDialogo : MonoBehaviour
         GUIStyle estiloTexto = EstiloVisual.CrearEstilo(false, 24, new Color(0.18f, 0.1f, 0.22f), TextAnchor.UpperLeft);
         estiloTexto.wordWrap = true;
         float altoTexto = estiloTexto.CalcHeight(new GUIContent(texto), anchoGlobo - 36f);
-        float altoGlobo = altoTexto + 58f;
+        float altoGlobo = altoTexto + 86f;
 
         // El globo aparece y desaparece suave, y se queda dentro de la pantalla.
         float aparicion = Mathf.Clamp01(Mathf.Min(tiempoTotal - tiempoRestante, tiempoRestante) / 0.25f);
@@ -88,6 +93,8 @@ public class GloboDeDialogo : MonoBehaviour
         EstiloVisual.DibujarPanel(globo, new Color(1f, 0.98f, 0.93f, aparicion), new Color(colorDelPersonaje.r, colorDelPersonaje.g, colorDelPersonaje.b, aparicion), 18f);
         GUI.Label(new Rect(globo.x + 18f, globo.y + 10f, anchoGlobo - 36f, 32f), quienHabla.NombreJugador, estiloNombre);
         GUI.Label(new Rect(globo.x + 18f, globo.y + 42f, anchoGlobo - 36f, altoTexto + 4f), texto, estiloTexto);
+        GUIStyle estiloAyuda = EstiloVisual.CrearEstilo(false, 18, new Color(0.45f, 0.35f, 0.5f), TextAnchor.MiddleRight);
+        GUI.Label(new Rect(globo.x + 18f, globo.yMax - 30f, anchoGlobo - 36f, 24f), "Enter: seguir     H: repetir", estiloAyuda);
         GUI.color = anterior;
     }
 }

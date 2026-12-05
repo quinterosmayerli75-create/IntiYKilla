@@ -21,10 +21,10 @@ public class Niebla : MonoBehaviour
     [Header("Visibilidad (en unidades del juego)")]
     // Hasta aquí se ve perfecto. Es más que un salto a media altura, para que
     // el jugador siempre alcance a ver dónde va a caer (regla de justicia).
-    [SerializeField] private float radioClaro = 4f;
+    [SerializeField] private float radioClaro = 6.5f;
     // Desde aquí la niebla ya está en su punto más espeso.
-    [SerializeField] private float radioEspeso = 7f;
-    [SerializeField] private float opacidadMaxima = 0.96f;
+    [SerializeField] private float radioEspeso = 11f;
+    [SerializeField] private float opacidadMaxima = 0.82f;
 
     [Header("Aspecto")]
     [SerializeField] private Color32 colorNiebla = new Color32(226, 234, 230, 255);

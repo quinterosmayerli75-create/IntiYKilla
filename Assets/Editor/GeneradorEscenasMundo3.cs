@@ -47,7 +47,7 @@ public static partial class GeneradorEscenas
 
         Camera camaraPrincipal = HerramientasEscena.CrearCamara(colorFondoYungas);
         HerramientasEscena.CrearLuzGlobal(colorLuzYungas, 1f);
-        HerramientasEscena.CrearGestorNivel("La niebla solo deja ver de cerca. Avancen con calma... y no pisen sin mirar.");
+        HerramientasEscena.CrearGestorNivel("La niebla solo deja ver de cerca. Suban al primer tramo saltando desde la orilla y avancen con calma.");
         HerramientasEscena.CrearFondoYungas();
 
         Transform escenario = HerramientasEscena.CrearSueloYParedes(HerramientasEscena.colorSueloYungas);
@@ -95,11 +95,6 @@ public static partial class GeneradorEscenas
         GameObject killa = HerramientasEscena.CrearKilla(new Vector2(-11.5f, suelo));
         HerramientasEscena.CrearCamaraCooperativa(camaraPrincipal, inti.transform, killa.transform);
 
-        // ===== VERSIÓN DIFÍCIL =====
-        // Neblina violeta sobre el primer tramo: ahí los controles van al revés.
-        // En el último tramo de ida, donde se aterriza, aparece lava. Y las puertas
-        // se cambian de lugar.
-        HerramientasEscena.CrearZonaControlesInvertidos("Neblina engañosa", new Vector2(-7f, 1f), new Vector2(3f, 2.5f), trampas);
         // DESAFÍO: derrumbe en la ladera. Las sombras avisan dónde cae cada roca.
         HerramientasEscena.CrearLluviaDeRocas("Derrumbe de la ladera", 10f, 12.5f, pisoUnoYungas + 3f, pisoUnoYungas, 2, true, trampas);
 
@@ -108,7 +103,7 @@ public static partial class GeneradorEscenas
             new string[] { "Killa" },
             new string[]
             {
-            "La niebla no deja ver lejos. Y la neblina MORADA cambia izquierda por derecha."
+            "La niebla no deja ver lejos: avancen juntos y con calma. Para subir al primer tramo, salten desde la orilla, justo antes del veneno."
             });
 
         string ruta = RutaNivel(3, 1);

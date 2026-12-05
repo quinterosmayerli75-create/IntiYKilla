@@ -22,6 +22,8 @@ public class PantallaHistoria : MonoBehaviour
     [SerializeField] private string[] paginas;
     [SerializeField] private string escenaSiguiente = "MenuPrincipal";
     [SerializeField] private float segundosDeAparicion = 0.8f;
+    // Opcional: los dibujos de cada página (paisaje, personajes y eclipse).
+    [SerializeField] private IlustracionHistoria ilustracion;
 
     private int paginaActual = 0;
     private float tiempoEnPagina = 0f;
@@ -32,6 +34,11 @@ public class PantallaHistoria : MonoBehaviour
         textoAyuda = nuevoTextoAyuda;
         paginas = nuevasPaginas;
         escenaSiguiente = nuevaEscenaSiguiente;
+    }
+
+    public void ConfigurarIlustracion(IlustracionHistoria nuevaIlustracion)
+    {
+        ilustracion = nuevaIlustracion;
     }
 
     private void Start()
@@ -95,6 +102,10 @@ public class PantallaHistoria : MonoBehaviour
         paginaActual = numero;
         tiempoEnPagina = 0f;
         textoPagina.text = ReemplazarDatos(paginas[numero]);
+        if (ilustracion != null)
+        {
+            ilustracion.MostrarEscena(numero);
+        }
 
         string ayuda = "Enter: seguir     Esc: saltar";
         if (paginaActual == paginas.Length - 1)
