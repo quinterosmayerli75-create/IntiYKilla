@@ -82,7 +82,12 @@ public static partial class HerramientasEscena
         objeto.transform.SetParent(padre);
         objeto.transform.position = new Vector3(centro.x, centro.y, 0f);
 
-        GameObject neblina = CrearDibujoHijo("Neblina", objeto.transform, Vector2.zero, tamano, colorNeblinaInvertida, 6);
+        // Nube de bordes suaves (no un rectángulo): se ve como niebla y no como un error.
+        GameObject neblina = CrearDibujoHijo("Neblina", objeto.transform, Vector2.zero, tamano * 1.45f, colorNeblinaInvertida, 6);
+        if (spriteResplandor != null)
+        {
+            neblina.GetComponent<SpriteRenderer>().sprite = spriteResplandor;
+        }
 
         ZonaControlesInvertidos trampa = objeto.AddComponent<ZonaControlesInvertidos>();
         trampa.Configurar(tamano, neblina.GetComponent<SpriteRenderer>());

@@ -456,6 +456,7 @@ public static partial class GeneradorEscenas
         Scene escena = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         // Toda escena tiene su gestor de sonido (solo el primero sobrevive al jugar).
         HerramientasEscena.CrearGestorSonido();
+        HerramientasEscena.CrearEstiloVisual();
         return escena;
     }
 
@@ -470,34 +471,62 @@ public static partial class GeneradorEscenas
         HerramientasEscena.CrearLuzGlobal(new Color(1f, 0.93f, 0.86f), 1f);
         HerramientasEscena.CrearFondoUyuni(0f);
 
-        // Suelo de sal y los dos protagonistas como decoración.
+        // Suelo de sal y los dos protagonistas, grandes, a cada lado del título.
         Transform decoracion = HerramientasEscena.CrearGrupo("Decoracion");
         HerramientasEscena.CrearSuelo(HerramientasEscena.colorSal, decoracion);
-        HerramientasEscena.CrearFiguraPersonaje("Inti", HerramientasEscena.imagenInti, ColoresElemento.colorFuego, new Vector2(-1.6f, HerramientasEscena.alturaSuelo + 0.6f), decoracion);
-        HerramientasEscena.CrearFiguraPersonaje("Killa", HerramientasEscena.imagenKilla, ColoresElemento.colorAgua, new Vector2(1.6f, HerramientasEscena.alturaSuelo + 0.6f), decoracion);
+        float escalaPersonajes = 2.2f;
+        float alturaPersonajes = HerramientasEscena.alturaSuelo + 0.6f * escalaPersonajes;
+        HerramientasEscena.CrearFiguraPersonaje("Inti", HerramientasEscena.imagenInti, ColoresElemento.colorFuego, new Vector2(-6.8f, alturaPersonajes), decoracion);
+        HerramientasEscena.CrearFiguraPersonaje("Killa", HerramientasEscena.imagenKilla, ColoresElemento.colorAgua, new Vector2(6.8f, alturaPersonajes), decoracion);
+        Transform figuraInti = decoracion.Find("Inti");
+        Transform figuraKilla = decoracion.Find("Killa");
+        figuraInti.localScale = figuraInti.localScale * escalaPersonajes;
+        figuraKilla.localScale = figuraKilla.localScale * escalaPersonajes;
 
         // ----- Interfaz -----
         Transform canvas = HerramientasEscena.CrearCanvas();
         HerramientasEscena.CrearEventSystem();
 
         // El eclipse, que es la historia del juego, detrás del título.
-        HerramientasInterfaz.CrearImagen(canvas, "Corona", HerramientasEscena.spriteResplandor, new Color(1f, 0.82f, 0.50f, 0.85f), new Vector2(0f, 335f), new Vector2(640f, 640f));
-        HerramientasInterfaz.CrearImagen(canvas, "Luna", HerramientasEscena.spriteDisco, new Color(0.10f, 0.09f, 0.20f), new Vector2(0f, 335f), new Vector2(240f, 240f));
+        Image corona = HerramientasInterfaz.CrearImagen(canvas, "Corona", HerramientasEscena.spriteResplandor, new Color(1f, 0.82f, 0.50f, 0.85f), new Vector2(0f, 300f), new Vector2(720f, 720f));
+        Image luna = HerramientasInterfaz.CrearImagen(canvas, "Luna", HerramientasEscena.spriteDisco, new Color(0.12f, 0.08f, 0.24f), new Vector2(0f, 300f), new Vector2(250f, 250f));
 
-        HerramientasInterfaz.CrearTitulo(canvas, "INTI y KILLA", 150, new Vector2(0f, 310f));
-        Text subtitulo = HerramientasEscena.CrearTexto(canvas, "Subtitulo", "No confíes en nada... ni en tu compañero", 44, new Vector2(0f, 200f), new Vector2(1400f, 60f), Color.white);
+        // Capa de chispas de luz que suben (las crea AnimacionMenu al jugar).
+        GameObject objetoChispas = new GameObject("Chispas", typeof(RectTransform));
+        objetoChispas.transform.SetParent(canvas, false);
+        RectTransform capaChispas = objetoChispas.GetComponent<RectTransform>();
+        capaChispas.sizeDelta = new Vector2(1920f, 1080f);
+
+        Text titulo = HerramientasInterfaz.CrearTitulo(canvas, "INTI y KILLA", 190, new Vector2(0f, 290f));
+        titulo.color = new Color(1f, 0.93f, 0.72f);
+        Outline contornoTitulo = titulo.GetComponent<Outline>();
+        contornoTitulo.effectColor = new Color(0.25f, 0.08f, 0.3f, 1f);
+        contornoTitulo.effectDistance = new Vector2(5f, -5f);
+        // Outline también es un Shadow: se busca la sombra que es solo Shadow.
+        Shadow sombraTitulo = null;
+        foreach (Shadow efecto in titulo.GetComponents<Shadow>())
+        {
+            if (efecto.GetType() == typeof(Shadow))
+            {
+                sombraTitulo = efecto;
+            }
+        }
+        sombraTitulo.effectColor = new Color(0.9f, 0.35f, 0.1f, 0.6f);
+        sombraTitulo.effectDistance = new Vector2(0f, -12f);
+
+        Text subtitulo = HerramientasEscena.CrearTexto(canvas, "Subtitulo", "No confíes en nada... ni en tu compañero", 40, new Vector2(0f, 160f), new Vector2(1400f, 60f), new Color(1f, 0.97f, 0.9f));
         subtitulo.raycastTarget = false;
 
         GameObject objetoMenu = new GameObject("MenuPrincipal");
         MenuPrincipal menu = objetoMenu.AddComponent<MenuPrincipal>();
 
-        Button botonJugar = HerramientasEscena.CrearBoton(canvas, "Boton Jugar", "JUGAR", new Vector2(0f, 20f), new Vector2(560f, 180f), colorBotonPrincipal, 92);
-        botonJugar.transform.Find("Texto").GetComponent<Text>().fontStyle = FontStyle.Bold;
+        Button botonJugar = HerramientasEscena.CrearBoton(canvas, "Boton Jugar", "JUGAR", new Vector2(0f, -10f), new Vector2(520f, 150f), colorBotonPrincipal, 96);
         botonJugar.gameObject.AddComponent<EscalaAlPasarMouse>();
-        Button botonBorrar = HerramientasEscena.CrearBoton(canvas, "Boton Borrar progreso", "Borrar progreso", new Vector2(680f, -420f), new Vector2(380f, 80f), colorBotonSecundario, 34);
-        Button botonSalir = HerramientasEscena.CrearBoton(canvas, "Boton Salir", "Salir", new Vector2(-680f, -420f), new Vector2(380f, 80f), colorBotonSalir, 34);
-        // Logros: premian pasar los niveles con las 3 vidas intactas.
-        Button botonLogros = HerramientasEscena.CrearBoton(canvas, "Boton Logros", "Logros", new Vector2(0f, -200f), new Vector2(380f, 80f), colorBotonSecundario, 38);
+        // Logros: premian pasar los niveles sin perder vidas.
+        Button botonLogros = HerramientasEscena.CrearBoton(canvas, "Boton Logros", "Logros", new Vector2(0f, -175f), new Vector2(340f, 90f), colorBotonSecundario, 46);
+        botonLogros.gameObject.AddComponent<EscalaAlPasarMouse>();
+        Button botonBorrar = HerramientasEscena.CrearBoton(canvas, "Boton Borrar progreso", "Borrar progreso", new Vector2(700f, -440f), new Vector2(330f, 72f), colorBotonSecundario, 32);
+        Button botonSalir = HerramientasEscena.CrearBoton(canvas, "Boton Salir", "Salir", new Vector2(-700f, -440f), new Vector2(330f, 72f), colorBotonSalir, 32);
         PantallaLogros pantallaLogros = objetoMenu.AddComponent<PantallaLogros>();
 
         // Conexiones guardadas en la escena (se ven en el Inspector, sección On Click).
@@ -506,9 +535,13 @@ public static partial class GeneradorEscenas
         UnityEventTools.AddPersistentListener(botonSalir.onClick, new UnityAction(menu.Salir));
         UnityEventTools.AddPersistentListener(botonLogros.onClick, new UnityAction(menu.AbrirLogros));
 
-        Text textoMensaje = HerramientasEscena.CrearTexto(canvas, "Mensaje", "", 30, new Vector2(0f, -120f), new Vector2(1200f, 50f), new Color(1f, 1f, 0.8f));
+        Text textoMensaje = HerramientasEscena.CrearTexto(canvas, "Mensaje", "", 30, new Vector2(0f, -270f), new Vector2(1200f, 50f), new Color(1f, 1f, 0.8f));
         textoMensaje.raycastTarget = false;
         menu.Configurar(textoMensaje, pantallaLogros);
+
+        // Movimiento: título que flota, sol que late, luna que pasa, chispas.
+        AnimacionMenu animacion = objetoMenu.AddComponent<AnimacionMenu>();
+        animacion.Configurar(titulo.rectTransform, botonJugar.GetComponent<RectTransform>(), corona.rectTransform, luna.rectTransform, new Transform[] { figuraInti, figuraKilla }, capaChispas, HerramientasEscena.spriteResplandor);
 
         HerramientasInterfaz.CrearFranjaAyuda(canvas, "2 jugadores en el mismo teclado     Inti: A D W + S     Killa: Flechas + Flecha abajo");
 
@@ -677,10 +710,9 @@ public static partial class GeneradorEscenas
         HerramientasEscena.CrearPlataforma("Piso 1 derecha", new Vector2(8f, pisoUno - mitadGrosor), new Vector2(6f, grosor), HerramientasEscena.colorSal, escenario);
         HerramientasEscena.CrearPlataforma("Piso 2 central", new Vector2(0f, pisoDos - mitadGrosor), new Vector2(6f, grosor), HerramientasEscena.colorSal, escenario);
         HerramientasEscena.CrearPlataforma("Piso 3 izquierda", new Vector2(-9f, pisoTres - mitadGrosor), new Vector2(8f, grosor), HerramientasEscena.colorSal, escenario);
-        // TRAMPA: el tramo justo después de los cristales es falso. Quien aterriza
-        // ahí cae un piso; quien ya lo sabe salta más lejos, hasta la puerta.
+        // Piso 3 derecho, en tres tramos (sin trampas: el Mundo 1 enseña a jugar).
         HerramientasEscena.CrearPlataforma("Piso 3 derecha", new Vector2(7.45f, pisoTres - mitadGrosor), new Vector2(4.9f, grosor), HerramientasEscena.colorSal, escenario);
-        HerramientasEscena.CrearSueloFalso("Tramo de suelo", new Vector2(10.45f, pisoTres - mitadGrosor), new Vector2(1.1f, grosor), HerramientasEscena.colorSal, escenario);
+        HerramientasEscena.CrearPlataforma("Tramo de suelo", new Vector2(10.45f, pisoTres - mitadGrosor), new Vector2(1.1f, grosor), HerramientasEscena.colorSal, escenario);
         HerramientasEscena.CrearPlataforma("Piso 3 derecha final", new Vector2(12f, pisoTres - mitadGrosor), new Vector2(2f, grosor), HerramientasEscena.colorSal, escenario);
 
         // Premio arriesgado: dos gemas sobre un bloque que se rompe, justo encima
@@ -704,12 +736,7 @@ public static partial class GeneradorEscenas
         HerramientasEscena.CrearGema("Gema fuego 1", TipoElemento.Fuego, new Vector2(-5.5f, -2.4f), gemas);
         HerramientasEscena.CrearGema("Gema agua 1", TipoElemento.Agua, new Vector2(5.5f, -2.4f), gemas);
 
-        // TRAMPA: una gema regalada junto a Killa. Al tocarla cae el bloque de arriba;
-        // quien no se detiene se salva, y quien ya lo sabe la salta.
-        TechoQueCae bloqueDeLaGema = HerramientasEscena.CrearTechoQueCae("Bloque del techo", new Vector2(2.3f, pisoDos - grosor - mitadGrosor), new Vector2(1.5f, grosor), suelo, false, HerramientasEscena.colorSal, escenario);
-        List<TrampaActivable> trampasDeLaGema = new List<TrampaActivable>();
-        trampasDeLaGema.Add(bloqueDeLaGema);
-        HerramientasEscena.CrearGemaTrampa("Gema regalada", TipoElemento.Agua, new Vector2(3f, -2.4f), trampasDeLaGema, gemas);
+        HerramientasEscena.CrearGema("Gema agua 4", TipoElemento.Agua, new Vector2(3f, -2.4f), gemas);
         HerramientasEscena.CrearGema("Gema fuego 2", TipoElemento.Fuego, new Vector2(-0.6f, 7.2f), gemas);
         HerramientasEscena.CrearGema("Gema agua 2", TipoElemento.Agua, new Vector2(0.6f, 7.2f), gemas);
         HerramientasEscena.CrearGema("Gema fuego 3", TipoElemento.Fuego, new Vector2(8.5f, 8.6f), gemas);
@@ -726,29 +753,16 @@ public static partial class GeneradorEscenas
         // La cámara se crea al final porque necesita a los dos jugadores.
         HerramientasEscena.CrearCamaraCooperativa(camaraPrincipal, inti.transform, killa.transform);
 
-        // ===== VERSIÓN DIFÍCIL =====
-        // Primer nivel: pocas trampas nuevas para no espantar. En el piso 1 de Inti,
-        // púas donde se aterriza después del agua.
-        // DESAFÍO: cuando Killa llega cerca de su puerta, un bloque sube detrás de
-        // ella y cierra el camino de vuelta. No hace falta volver: es solo el susto
-        // de "ya no hay vuelta atrás". Nunca se cierra encima de nadie.
-        BloqueQueCierraElRegreso bloqueDelRegreso = HerramientasEscena.CrearBloqueQueCierraElRegreso("Bloque del regreso", new Vector2(-5.5f, pisoTres + 0.7f), new Vector2(0.8f, 1.4f), HerramientasEscena.colorSal, trampas);
-        List<TrampaActivable> trampasDelSensor = new List<TrampaActivable>();
-        trampasDelSensor.Add(bloqueDelRegreso);
-        HerramientasEscena.CrearSensorTrampa("Sensor junto a la puerta", new Vector2(-10.8f, pisoTres + 0.6f), new Vector2(1.2f, 1.2f), CondicionSensor.AlEntrar, 0f, trampasDelSensor, trampas);
-        HerramientasEscena.CrearPuasOcultas("Piso tranquilo", -6f, 1f, pisoUno, true, trampas);
-
-        // MÁS TRAMPAS: una nube "de adorno" sobre el piso 1 de Inti suelta un rayo.
-        HerramientasEscena.CrearNubeAsesina("Nube del salar", new Vector2(-11f, pisoUno + 3f), pisoUno, trampas);
-
-        // ESTILO "GATO TROLL": en el agua y la lava del piso 1 vive un bicho que salta cuando
-        // alguien se acerca. Antes de saltar salen burbujas: hay que esperar a que
-        // vuelva a caer y recién cruzar.
-        HerramientasEscena.CrearCriaturaQueSalta("Bicho del agua", -8f, pisoUno, TipoZona.Agua, 3.4f, trampas);
-        HerramientasEscena.CrearCriaturaQueSalta("Bicho de la lava", 8f, pisoUno, TipoZona.Lava, 3.4f, trampas);
-        // Un bloque "?" sobre las gemas del bloque que se rompe: quien salta a buscarlas
-        // se golpea la cabeza y suelta un bichito.
-        HerramientasEscena.CrearBloqueSorpresa("Bloque sorpresa", new Vector2(0f, pisoTres + 3.6f), 1f, trampas);
+        // TUTORIAL: Inti y Killa explican lo nuevo de este nivel con globos de diálogo.
+        HerramientasEscena.CrearTutorial(
+            new string[] { "Inti", "Killa", "Inti", "Killa" },
+            new string[]
+            {
+            "¡Hola! Soy Inti, el fuego. Puedo caminar sobre la lava, pero el agua me apaga.",
+            "Y yo soy Killa, el agua. Nado tranquila, pero la lava me quema. El veneno verde nos daña a los dos.",
+            "Aguantamos dos golpes: si nos lastiman, perdemos un corazón y parpadeamos un momento.",
+            "Cada 3 gemas recuperamos un corazón. ¡Y si juntamos todas, ganamos una vida! Cada uno entra por la puerta de su color."
+            });
 
         string ruta = RutaNivel(1, 1);
         EditorSceneManager.SaveScene(escena, ruta);
@@ -788,10 +802,8 @@ public static partial class GeneradorEscenas
         HerramientasEscena.CrearPlataforma("Piso 2 central", new Vector2(0f, pisoDos - mitadGrosor), new Vector2(7f, grosor), HerramientasEscena.colorSal, escenario);
         HerramientasEscena.CrearPlataforma("Piso 3 izquierda", new Vector2(-9f, pisoTres - mitadGrosor), new Vector2(8f, grosor), HerramientasEscena.colorSal, escenario);
         HerramientasEscena.CrearPlataforma("Piso 3 derecha", new Vector2(9f, pisoTres - mitadGrosor), new Vector2(8f, grosor), HerramientasEscena.colorSal, escenario);
-        // DESAFÍO: el piso de la salida tiene grietas finas. Se puede caminar, pero
-        // si alguien SALTA estando encima, desaparece un momento y se cae al piso
-        // de abajo (no se muere: hay que volver a subir).
-        HerramientasEscena.CrearSueloQueDesapareceAlSaltar("Piso de salida", new Vector2(0f, pisoSalida - mitadGrosor), new Vector2(7f, grosor), HerramientasEscena.colorSal, escenario);
+        // Piso de la salida, entre las dos compuertas altas.
+        HerramientasEscena.CrearPlataforma("Piso de salida", new Vector2(0f, pisoSalida - mitadGrosor), new Vector2(7f, grosor), HerramientasEscena.colorSal, escenario);
 
         Transform mecanismos = HerramientasEscena.CrearGrupo("Mecanismos");
 
@@ -810,13 +822,6 @@ public static partial class GeneradorEscenas
         abreCompuertaInti.Add(compuertaInti);
         HerramientasEscena.CrearBotonPresion("Boton de Killa", new Vector2(11.5f, suelo), abreCompuertaInti, mecanismos);
 
-        // TRAMPA: un botón en el camino de Inti que parece abrir su compuerta, pero
-        // suelta el bloque de arriba. Quien sigue corriendo se salva.
-        TechoQueCae bloqueDelBoton = HerramientasEscena.CrearTechoQueCae("Bloque del techo", new Vector2(-11.6f, pisoUno - grosor - mitadGrosor), new Vector2(1.5f, grosor), suelo, false, HerramientasEscena.colorSal, escenario);
-        List<TrampaActivable> trampasDelBoton = new List<TrampaActivable>();
-        trampasDelBoton.Add(bloqueDelBoton);
-        HerramientasEscena.CrearBotonEnganoso("Boton de Inti falso", new Vector2(-11f, suelo), trampasDelBoton, mecanismos);
-
         List<ObjetoActivable> abreCompuertaKilla = new List<ObjetoActivable>();
         abreCompuertaKilla.Add(compuertaKilla);
         HerramientasEscena.CrearBotonPresion("Boton de Inti", new Vector2(-10f, pisoUno), abreCompuertaKilla, mecanismos);
@@ -834,9 +839,6 @@ public static partial class GeneradorEscenas
         abreSalida.Add(cierreDerecho);
         HerramientasEscena.CrearPalanca("Palanca izquierda", new Vector2(-11.5f, pisoTres), abreSalida, mecanismos);
         HerramientasEscena.CrearPalanca("Palanca derecha", new Vector2(11.5f, pisoTres), abreSalida, mecanismos);
-
-        // TRAMPA: una "salida" al lado de la palanca, que sale volando si te acercas.
-        HerramientasEscena.CrearPuertaFalsa("Puerta sospechosa", TipoElemento.Fuego, new Vector2(12.6f, pisoTres), new Vector2(0f, 9f), mecanismos);
 
         Transform trampas = HerramientasEscena.CrearGrupo("Trampas");
         // Bajo techo el salto es corto (unas 2.6 unidades). Con 1 de ancho hay margen
@@ -863,19 +865,14 @@ public static partial class GeneradorEscenas
         // La cámara se crea al final porque necesita a los dos jugadores.
         HerramientasEscena.CrearCamaraCooperativa(camaraPrincipal, inti.transform, killa.transform);
 
-        // ===== VERSIÓN DIFÍCIL =====
-        // Donde cada uno aterriza al subir al piso 3, el piso se vuelve de lo que
-        // mata a ese personaje.
-        HerramientasEscena.CrearPisoQueSeCalienta("Piso que se calienta izquierdo", TipoZona.Agua, -6f, 1.2f, pisoTres, trampas);
-        HerramientasEscena.CrearPisoQueSeCalienta("Piso que se calienta derecho", TipoZona.Lava, 6f, 1.2f, pisoTres, trampas);
-        // DESAFÍO: una botellita brillante flota sobre el punto de encuentro. Parece
-        // un premio, pero marea: 4 segundos con izquierda y derecha al revés.
-        HerramientasEscena.CrearPocionEnganosa("Pocion brillante", new Vector2(0f, pisoDos + 1.9f), trampas);
-
-        // ESTILO "GATO TROLL": en la lava y el agua del piso 3 (donde está cada palanca)
-        // vive un bicho que salta. Hay que cruzar después de que caiga.
-        HerramientasEscena.CrearCriaturaQueSalta("Bicho de la lava", -9f, pisoTres, TipoZona.Lava, 3.4f, trampas);
-        HerramientasEscena.CrearCriaturaQueSalta("Bicho del agua", 9f, pisoTres, TipoZona.Agua, 3.4f, trampas);
+        // TUTORIAL: Inti y Killa explican lo nuevo de este nivel con globos de diálogo.
+        HerramientasEscena.CrearTutorial(
+            new string[] { "Killa", "Inti" },
+            new string[]
+            {
+            "Si piso este botón, se abre la compuerta de Inti. ¡Hay que turnarse!",
+            "Las palancas se usan con S (Killa usa la flecha abajo). Arriba tenemos que encender las dos."
+            });
 
         string ruta = RutaNivel(1, 2);
         EditorSceneManager.SaveScene(escena, ruta);
@@ -923,12 +920,6 @@ public static partial class GeneradorEscenas
         HerramientasEscena.CrearCharco("Veneno final", TipoZona.Veneno, -2f, 2f, pisoTres, trampas);
         HerramientasEscena.CrearCristalesDeSal("Cristales finales", -6f, 2f, pisoTres, trampas);
 
-        // TRAMPA: púas escondidas justo antes de las puertas. Se pueden saltar.
-        HerramientasEscena.CrearPuasOcultas("Piso tranquilo", -8.7f, 1.2f, pisoTres, true, trampas);
-
-        // TRAMPA: un bloque del techo cae sobre el primer río. Quien no se detiene pasa.
-        HerramientasEscena.CrearTechoQueCae("Bloque del techo", new Vector2(-5f, pisoUno - grosor - mitadGrosor), new Vector2(1.5f, grosor), suelo, true, HerramientasEscena.colorSal, escenario);
-
         Transform altares = HerramientasEscena.CrearGrupo("Altares");
         HerramientasEscena.CrearAltarEclipse("Altar de eclipse 1", new Vector2(-12f, suelo), new Vector2(12f, suelo), colorAltarUno, altares);
         HerramientasEscena.CrearAltarEclipse("Altar de eclipse 2", new Vector2(10f, pisoUno), new Vector2(-10f, pisoUno), colorAltarDos, altares);
@@ -951,23 +942,14 @@ public static partial class GeneradorEscenas
         // La cámara se crea al final porque necesita a los dos jugadores.
         HerramientasEscena.CrearCamaraCooperativa(camaraPrincipal, inti.transform, killa.transform);
 
-        // ===== VERSIÓN DIFÍCIL =====
-        // Sobre la placa derecha del tercer altar hay un bloque que cae cuando alguien
-        // pasa por debajo. Cae una sola vez: quien lo conoce pasa, retrocede, espera
-        // a que caiga y recién entonces se para en la placa.
-        HerramientasEscena.CrearTechoQueCae("Bloque sobre la placa", new Vector2(10.5f, pisoTres - grosor - mitadGrosor), new Vector2(1.5f, grosor), pisoDos, true, HerramientasEscena.colorSal, escenario);
-        // DESAFÍO: al llegar al piso 3 empiezan a caer rocas del cielo, de a una y
-        // desde donde se aterriza hacia donde se camina (van detrás del jugador). Cada
-        // roca muestra antes su sombra en el piso: quien sigue caminando se salva;
-        // quien se detiene a mirar, no.
-        HerramientasEscena.CrearLluviaDeRocas("Lluvia de rocas", 10.5f, 8f, pisoTres + 4f, pisoTres, 3, true, trampas);
-
-        // MÁS TRAMPAS: una gema imán flotando sobre el camino de arriba.
-        HerramientasEscena.CrearGemaIman("Gema brillante", TipoElemento.Agua, new Vector2(-8f, pisoTres + 2.4f), trampas);
-
-        // ESTILO "GATO TROLL": del veneno final salta un bicho justo cuando uno quiere
-        // saltarlo. Las burbujas avisan: se salta cuando ya cayó.
-        HerramientasEscena.CrearCriaturaQueSalta("Bicho del veneno", -2f, pisoTres, TipoZona.Veneno, 3.6f, trampas);
+        // TUTORIAL: Inti y Killa explican lo nuevo de este nivel con globos de diálogo.
+        HerramientasEscena.CrearTutorial(
+            new string[] { "Killa", "Inti" },
+            new string[]
+            {
+            "¿Ves las placas de colores? Si cada uno se para en una del MISMO color...",
+            "...¡hacemos un eclipse y cambiamos de poderes! Así cruzamos los ríos que antes nos mataban."
+            });
 
         string ruta = RutaNivel(1, 3);
         EditorSceneManager.SaveScene(escena, ruta);
@@ -1045,14 +1027,6 @@ public static partial class GeneradorEscenas
         HerramientasEscena.CrearAltarEclipse("Altar de eclipse 1", new Vector2(-2.7f, suelo), new Vector2(2.7f, suelo), colorAltarUno, altares);
         AltarEclipse altarDeArriba = HerramientasEscena.CrearAltarEclipse("Altar de eclipse 2", new Vector2(-10f, pisoDos), new Vector2(0f, pisoTres), colorAltarDos, altares);
 
-        // TRAICIÓN: después del eclipse, el primero que se baja le saca púas al otro.
-        HerramientasEscena.CrearPlacaVinculada(altarDeArriba, TipoCastigo.SalenPuas);
-
-        // TRAICIÓN: para llegar a su gema, Killa tiene que pisar este botón, y a Inti le
-        // cae lava. Con el aviso, Inti tiene tiempo de quitarse. Se puede saltar subiendo
-        // directo al piso 2, pero entonces se pierde la gema.
-        HerramientasEscena.CrearBotonTraicion("Boton del piso 1", new Vector2(10.6f, pisoUno), TipoCastigo.CaeLava, altares);
-
         Transform gemas = HerramientasEscena.CrearGrupo("Gemas");
         HerramientasEscena.CrearGema("Gema agua 1", TipoElemento.Agua, new Vector2(-6.5f, -2.4f), gemas);
         HerramientasEscena.CrearGema("Gema fuego 1", TipoElemento.Fuego, new Vector2(6.5f, -2.4f), gemas);
@@ -1071,19 +1045,13 @@ public static partial class GeneradorEscenas
         // La cámara se crea al final porque necesita a los dos jugadores.
         HerramientasEscena.CrearCamaraCooperativa(camaraPrincipal, inti.transform, killa.transform);
 
-        // ===== VERSIÓN DIFÍCIL =====
-        // Al subir por el hueco izquierdo del piso 1 sale un enemigo del suelo; se
-        // puede pisar para aturdirlo. Y en el piso alto las puertas se cambian.
-        HerramientasEscena.CrearEnemigoSorpresa("Enemigo del piso 1", new Vector2(-9.5f, pisoUno), trampas);
-
-
-        // MÁS TRAMPAS: una gema imán sobre la placa del centro, entre las puertas.
-        HerramientasEscena.CrearGemaIman("Gema brillante", TipoElemento.Fuego, new Vector2(0f, pisoTres + 2.4f), trampas);
-
-        // ESTILO "GATO TROLL": los charquitos de veneno del piso 1 tienen bicho. Para
-        // subir y bajar del piso 2 hay que saltarlos cuando el bicho ya cayó.
-        HerramientasEscena.CrearCriaturaQueSalta("Bicho del veneno izquierdo", -7.3f, pisoUno, TipoZona.Veneno, 2.4f, trampas);
-        HerramientasEscena.CrearCriaturaQueSalta("Bicho del veneno derecho", 7.3f, pisoUno, TipoZona.Veneno, 2.4f, trampas);
+        // TUTORIAL: Inti y Killa explican lo nuevo de este nivel con globos de diálogo.
+        HerramientasEscena.CrearTutorial(
+            new string[] { "Inti" },
+            new string[]
+            {
+            "Esos remolinos de sal nos empujan. Salta con cuidado."
+            });
 
         string ruta = RutaNivel(1, 4);
         EditorSceneManager.SaveScene(escena, ruta);
@@ -1155,9 +1123,8 @@ public static partial class GeneradorEscenas
         List<ObjetoActivable> abrePisoUno = new List<ObjetoActivable>();
         abrePisoUno.Add(compuertaPisoUno);
         HerramientasEscena.CrearBotonPresion("Boton de abajo", new Vector2(8.5f, suelo), abrePisoUno, mecanismos);
-        // TRAICIÓN: la palanca sí abre la compuerta, pero le abre el suelo a quien
-        // sostiene el botón. Con el aviso le alcanza para moverse.
-        HerramientasEscena.CrearPalancaSospechosa("Palanca del piso 1", new Vector2(5.7f, pisoUno), abrePisoUno, TipoCastigo.SeAbreElSuelo, mecanismos);
+        // La palanca deja la compuerta abierta para que suba el compañero.
+        HerramientasEscena.CrearPalanca("Palanca del piso 1", new Vector2(5.7f, pisoUno), abrePisoUno, mecanismos);
 
         // Compuerta final: tan alta que no se puede saltar. Funciona igual.
         Vector2 tamanoCierre = new Vector2(0.7f, 4.5f);
@@ -1167,9 +1134,6 @@ public static partial class GeneradorEscenas
         abreFinal.Add(compuertaFinal);
         HerramientasEscena.CrearBotonPresion("Boton de arriba", new Vector2(10.2f, pisoTres), abreFinal, mecanismos);
 
-        // TRAICIÓN: junto al veneno de arriba, un botón que le saca púas a quien sostiene
-        // la compuerta. Está donde no hay techo, para que siempre se pueda saltar.
-        HerramientasEscena.CrearBotonTraicion("Boton del piso 3", new Vector2(7.9f, pisoTres), TipoCastigo.SalenPuas, mecanismos);
         HerramientasEscena.CrearPalanca("Palanca final", new Vector2(-6.5f, pisoTres), abreFinal, mecanismos);
 
         Transform altares = HerramientasEscena.CrearGrupo("Altares");
@@ -1194,21 +1158,13 @@ public static partial class GeneradorEscenas
         // La cámara se crea al final porque necesita a los dos jugadores.
         HerramientasEscena.CrearCamaraCooperativa(camaraPrincipal, inti.transform, killa.transform);
 
-        // ===== VERSIÓN DIFÍCIL =====
-        // Justo después de los cristales del piso 3, donde se aterriza camino a la
-        // palanca, el piso se inunda (mata a quien tiene el fuego). Y las puertas
-        // del final se cambian de lugar.
-        HerramientasEscena.CrearPisoQueSeCalienta("Piso que se inunda", TipoZona.Agua, -1.5f, 1.2f, pisoTres, trampas);
-        // DESAFÍO: camino a la palanca, una mancha en el techo es un bicho. Al pasar
-        // debajo se asoma temblando y se deja caer: quien no se detiene, pasa.
-        HerramientasEscena.CrearEnemigoQueCaeDelTecho("Bicho del techo", new Vector2(-4f, pisoTres + 2.9f), pisoTres, new Color(0.55f, 0.42f, 0.6f), trampas);
-
-        // PSICOLÓGICA: una nube "de adorno" sobre el veneno de arriba. Si alguien
-        // pasa debajo, se oscurece y suelta un rayo: hay que seguir de largo.
-        HerramientasEscena.CrearNubeAsesina("Nube del salar", new Vector2(6f, pisoTres + 3.6f), pisoTres, trampas);
-
-        // ESTILO "GATO TROLL": del veneno de arriba salta un bicho, bajo la nube.
-        HerramientasEscena.CrearCriaturaQueSalta("Bicho del veneno", 6f, pisoTres, TipoZona.Veneno, 3.4f, trampas);
+        // TUTORIAL: Inti y Killa explican lo nuevo de este nivel con globos de diálogo.
+        HerramientasEscena.CrearTutorial(
+            new string[] { "Killa" },
+            new string[]
+            {
+            "Los bloques rojizos se rompen al pisarlos: ¡crúzalos sin detenerte!"
+            });
 
         string ruta = RutaNivel(1, 5);
         EditorSceneManager.SaveScene(escena, ruta);
@@ -1297,18 +1253,7 @@ public static partial class GeneradorEscenas
         HerramientasEscena.CrearGema("Gema agua 1", TipoElemento.Agua, new Vector2(6.5f, 0.7f), gemas);
         HerramientasEscena.CrearGema("Gema agua 2", TipoElemento.Agua, new Vector2(11.9f, 2.1f), gemas);
 
-        // TRAMPA: bloque invisible en el salto natural hacia el piso alto. Se queda
-        // ahí, pero se rodea saltando desde más lejos.
-        HerramientasEscena.CrearBloqueInvisible("Bloque escondido", new Vector2(9.9f, 2.65f), new Vector2(1f, grosor), colorSueloMina, escenario);
-
-        // TRAMPA: algo sale del suelo antes de la lava y persigue a quien pasa.
-        HerramientasEscena.CrearEnemigoSorpresa("Habitante de la mina", new Vector2(2.6f, suelo), mecanismos);
-
-        // TRAMPA: la última gema, justo antes de las puertas, saca púas del piso.
-        PuasOcultas puasDeLaGema = HerramientasEscena.CrearPuasOcultas("Piso tranquilo", -9.2f, 1.5f, pisoAlto, false, trampas);
-        List<TrampaActivable> trampasDeLaGema = new List<TrampaActivable>();
-        trampasDeLaGema.Add(puasDeLaGema);
-        HerramientasEscena.CrearGemaTrampa("Gema regalada", TipoElemento.Fuego, new Vector2(-9.2f, 5.5f), trampasDeLaGema, gemas);
+        HerramientasEscena.CrearGema("Gema fuego 3", TipoElemento.Fuego, new Vector2(-9.2f, 5.5f), gemas);
 
         Transform puertas = HerramientasEscena.CrearGrupo("Puertas");
         HerramientasEscena.CrearPuertaSalida("Puerta fuego", TipoElemento.Fuego, new Vector2(-13.2f, pisoAlto), puertas);
@@ -1324,18 +1269,14 @@ public static partial class GeneradorEscenas
         // La cámara se crea al final porque necesita a los dos jugadores.
         HerramientasEscena.CrearCamaraCooperativa(camaraPrincipal, inti.transform, killa.transform);
 
-        // ===== VERSIÓN DIFÍCIL =====
-        // DESAFÍO: derrumbe en la galería. Camino a las puertas caen rocas del techo
-        // una tras otra, hacia donde se camina. Las sombras avisan dónde caerá cada una.
-        HerramientasEscena.CrearLluviaDeRocas("Derrumbe", -5f, -8f, pisoAlto + 3.5f, pisoAlto, 3, true, trampas);
-
-        // PSICOLÓGICA: una gema de más, con un anillo gris. Es un imán: al tomarla
-        // llegan piedras desde los dos lados hacia donde estaba el jugador.
-        HerramientasEscena.CrearGemaIman("Gema brillante", TipoElemento.Fuego, new Vector2(5.5f, pisoAlto + 2.2f), trampas);
-
-        // ESTILO "GATO TROLL": del veneno alto salta un bicho entre dos cristales.
-        // Se cruza al cristal siguiente cuando el bicho ya cayó.
-        HerramientasEscena.CrearCriaturaQueSalta("Bicho del veneno", -1f, pisoAlto, TipoZona.Veneno, 3.4f, trampas);
+        // TUTORIAL: Inti y Killa explican lo nuevo de este nivel con globos de diálogo.
+        HerramientasEscena.CrearTutorial(
+            new string[] { "Inti", "Killa" },
+            new string[]
+            {
+            "La mina está oscura. Si mantengo S, mi luz crece y hace aparecer los cristales.",
+            "Entonces tú alumbras quieto y yo cruzo. ¡No te muevas!"
+            });
 
         string ruta = RutaNivel(2, 1);
         EditorSceneManager.SaveScene(escena, ruta);
@@ -1372,9 +1313,7 @@ public static partial class GeneradorEscenas
         HerramientasEscena.CrearCharco("Lava del piso 2", TipoZona.Lava, -8f, 1.6f, pisoDos, trampas);
         HerramientasEscena.CrearCharco("Agua del piso 2", TipoZona.Agua, -2f, 1.6f, pisoDos, trampas);
 
-        // TRAMPA suave: la "salida" a la derecha del piso 1 se escapa al acercarse.
         Transform mecanismos = HerramientasEscena.CrearGrupo("Mecanismos");
-        HerramientasEscena.CrearPuertaFalsa("Puerta sospechosa", TipoElemento.Agua, new Vector2(10.3f, pisoUno), new Vector2(0f, 9f), mecanismos);
 
         // La vagoneta va de lado a lado; cualquiera de los dos botones la mueve.
         PlataformaMovil vagoneta = HerramientasEscena.CrearVagoneta("Vagoneta", new Vector2(-8.8f, -2.5f), 17.6f, 4f, false, mecanismos);
@@ -1408,26 +1347,13 @@ public static partial class GeneradorEscenas
 
         HerramientasEscena.CrearCamaraCooperativa(camaraPrincipal, inti.transform, killa.transform);
 
-        // ===== VERSIÓN DIFÍCIL =====
-        // Bloque invisible en el salto natural del piso 1 al piso 2 (se rodea
-        // saltando desde más cerca del borde), veneno que aparece en el piso 2
-        // donde se aterriza, y puertas que se cambian de lugar.
-        HerramientasEscena.CrearBloqueInvisible("Bloque escondido", new Vector2(5.8f, 2.1f), new Vector2(1f, grosor), colorSueloMina, escenario);
-        HerramientasEscena.CrearPisoQueSeCalienta("Piso que se envenena", TipoZona.Veneno, 2f, 1.2f, pisoDos, trampas);
-        // DESAFÍO: un tramo del piso 2 es una cinta de la mina que arrastra hacia
-        // atrás, justo bajo el murciélago. Las marcas muestran hacia dónde corre.
-        HerramientasEscena.CrearSueloEnContra("Cinta de la mina", -6f, 3f, pisoDos, 2.2f, trampas);
-
-        // PSICOLÓGICA: una antorcha de la pared, junto a las puertas. Parece luz
-        // del fondo, pero tiembla y escupe fuego a quien camina cerca (a quien ya
-        // espera en su puerta no le dispara).
-        HerramientasEscena.CrearAntorchaQueDispara("Antorcha de la galeria", new Vector2(-14.6f, pisoDos + 2.2f), 3f, 3.5f, trampas);
-
-        // MÁS TRAMPAS: una gema imán en lo alto de la galería.
-        HerramientasEscena.CrearGemaIman("Gema brillante", TipoElemento.Agua, new Vector2(-1f, pisoDos + 2.4f), trampas);
-
-        // ESTILO "GATO TROLL": un bloque "?" sobre la cinta de la mina. Tienta...
-        HerramientasEscena.CrearBloqueSorpresa("Bloque sorpresa", new Vector2(-4.6f, pisoDos + 3.9f), -1f, trampas);
+        // TUTORIAL: Inti y Killa explican lo nuevo de este nivel con globos de diálogo.
+        HerramientasEscena.CrearTutorial(
+            new string[] { "Killa" },
+            new string[]
+            {
+            "La vagoneta solo avanza mientras alguien pisa un botón. Uno viaja y el otro empuja."
+            });
 
         string ruta = RutaNivel(2, 2);
         EditorSceneManager.SaveScene(escena, ruta);
@@ -1471,15 +1397,8 @@ public static partial class GeneradorEscenas
         Transform trampas = HerramientasEscena.CrearGrupo("Trampas");
         HerramientasEscena.CrearCharco("Rio de lava", TipoZona.Lava, -2f, 14f, pisoFinal, trampas);
 
-        // TRAMPA: un tramo del piso alto es falso (se ve venir saltando).
-        HerramientasEscena.CrearPuasOcultas("Piso tranquilo", 12f, 1f, pisoAlto, true, trampas);
-
-        // TRAMPA: una gema regalada en el piso final, junto a la placa.
-        PuasOcultas puasDeLaGema = HerramientasEscena.CrearPuasOcultas("Piso con gema", 8f, 1.5f, pisoFinal, false, trampas);
-        List<TrampaActivable> trampasDeLaGema = new List<TrampaActivable>();
-        trampasDeLaGema.Add(puasDeLaGema);
         Transform gemas = HerramientasEscena.CrearGrupo("Gemas");
-        HerramientasEscena.CrearGemaTrampa("Gema regalada", TipoElemento.Agua, new Vector2(8f, 5.5f), trampasDeLaGema, gemas);
+        HerramientasEscena.CrearGema("Gema agua 3", TipoElemento.Agua, new Vector2(8f, 5.5f), gemas);
 
         Transform altares = HerramientasEscena.CrearGrupo("Altares");
         HerramientasEscena.CrearAltarEclipse("Altar de eclipse", new Vector2(6.2f, pisoFinal), new Vector2(-11f, pisoFinal), colorAltarUno, altares);
@@ -1507,18 +1426,17 @@ public static partial class GeneradorEscenas
 
         HerramientasEscena.CrearCamaraCooperativa(camaraPrincipal, inti.transform, killa.transform);
 
-        // ===== VERSIÓN DIFÍCIL =====
         // Una gema de Inti al final del piso alto: al acercarse huye al piso final,
-        // donde se recoge después. Y las puertas se cambian de lugar.
+        // donde se recoge después.
         HerramientasEscena.CrearGemaQueHuye("Gema fuego 3", TipoElemento.Fuego, new Vector2(13.5f, 2.1f), new Vector2(11f, 5.4f), gemas);
-        // DESAFÍO: una mancha en el techo del piso final es un bicho de la mina.
-        HerramientasEscena.CrearEnemigoQueCaeDelTecho("Bicho de la mina", new Vector2(-5.5f, pisoFinal + 2.8f), pisoFinal, new Color(0.5f, 0.45f, 0.4f), trampas);
 
-        // BUCLE: la sala se repite tres veces y cada vez cambia una regla.
-        ConvertirEnSalaQueSeRepite(trampas, new Vector2(-7f, pisoFinal + 1.2f), new Vector2(3f, 2.4f));
-
-        // ESTILO "GATO TROLL": un bloque "?" sobre la gema del río de lava. Es tentador...
-        HerramientasEscena.CrearBloqueSorpresa("Bloque sorpresa", new Vector2(-2f, pisoFinal + 4.4f), 1f, trampas);
+        // TUTORIAL: Inti y Killa explican lo nuevo de este nivel con globos de diálogo.
+        HerramientasEscena.CrearTutorial(
+            new string[] { "Inti" },
+            new string[]
+            {
+            "¡Una caja pesada! Si la empujamos juntos hasta la marca amarilla, podemos subir por ella."
+            });
 
         string ruta = RutaNivel(2, 3);
         EditorSceneManager.SaveScene(escena, ruta);
@@ -1559,10 +1477,8 @@ public static partial class GeneradorEscenas
         List<ObjetoActivable> mueveVagoneta = new List<ObjetoActivable>();
         mueveVagoneta.Add(vagoneta);
 
-        // TRAICIÓN: enciende la vagoneta de verdad, pero le saca púas al compañero.
-        HerramientasEscena.CrearPalancaSospechosa("Palanca de la vagoneta", new Vector2(-11f, suelo), mueveVagoneta, TipoCastigo.SalenPuas, mecanismos);
-        // TRAICIÓN: en el camino del piso 2. Se puede saltar, porque no hay techo.
-        HerramientasEscena.CrearBotonTraicion("Boton del piso 2", new Vector2(5f, pisoDos), TipoCastigo.CaeLava, mecanismos);
+        // La palanca enciende la vagoneta, que desde ahí va y viene sola.
+        HerramientasEscena.CrearPalanca("Palanca de la vagoneta", new Vector2(-11f, suelo), mueveVagoneta, mecanismos);
 
         // Cristal para subir al piso 1, y cristales sobre el veneno alto.
         Transform cristales = HerramientasEscena.CrearGrupo("Cristales de luz");
@@ -1599,16 +1515,13 @@ public static partial class GeneradorEscenas
 
         HerramientasEscena.CrearCamaraCooperativa(camaraPrincipal, inti.transform, killa.transform);
 
-        // ===== VERSIÓN DIFÍCIL =====
-        // Donde se aterriza al subir del piso 1 al piso 2 aparece lava (mata a
-        // Killa). Y las puertas se cambian de lugar.
-        HerramientasEscena.CrearPisoQueSeCalienta("Piso que se calienta", TipoZona.Lava, 7.2f, 1.2f, pisoDos, trampas);
-        // DESAFÍO: un bloque del techo baja de golpe a aplastar. Tiembla antes: quien
-        // sigue corriendo pasa; quien se detiene debajo, no. Después sube despacio.
-        HerramientasEscena.CrearParedAplastadora("Bloque que aplasta", new Vector2(-6.5f, pisoDos + 3.2f), new Vector2(1.4f, 1f), new Vector2(0f, -2.65f), true, colorSueloMina, trampas);
-
-        // ESTILO "GATO TROLL": del veneno alto salta un bicho entre dos cristales.
-        HerramientasEscena.CrearCriaturaQueSalta("Bicho del veneno", -2.5f, pisoDos, TipoZona.Veneno, 3.4f, trampas);
+        // TUTORIAL: Inti y Killa explican lo nuevo de este nivel con globos de diálogo.
+        HerramientasEscena.CrearTutorial(
+            new string[] { "Inti" },
+            new string[]
+            {
+            "Con esta palanca, la vagoneta va y viene sola. ¡Súbete primero, Killa!"
+            });
 
         string ruta = RutaNivel(2, 4);
         EditorSceneManager.SaveScene(escena, ruta);
@@ -1651,13 +1564,11 @@ public static partial class GeneradorEscenas
         HerramientasEscena.CrearFlechaGuia("Flecha de la caja 2", new Vector2(1f, -1.6f), true, mecanismos);
         HerramientasEscena.CrearDecoracion("Marca de la caja", HerramientasEscena.spriteCuadrado, new Vector2(5.2f, suelo + 0.04f), new Vector2(1.4f, 0.08f), new Color(1f, 0.85f, 0.25f), 1, false, mecanismos);
 
-        // TRAICIÓN: la palanca enciende la vagoneta y le abre el suelo al compañero.
+        // La palanca enciende la vagoneta.
         PlataformaMovil vagoneta = HerramientasEscena.CrearVagoneta("Vagoneta", new Vector2(6.8f, 3.9f), -14.6f, 4f, false, mecanismos);
         List<ObjetoActivable> mueveVagoneta = new List<ObjetoActivable>();
         mueveVagoneta.Add(vagoneta);
-        HerramientasEscena.CrearPalancaSospechosa("Palanca de la vagoneta", new Vector2(10f, pisoDos), mueveVagoneta, TipoCastigo.SeAbreElSuelo, mecanismos);
-        // TRAICIÓN: antes de las puertas. Se puede saltar, porque no hay techo.
-        HerramientasEscena.CrearBotonTraicion("Boton de la salida", new Vector2(7.2f, pisoTres), TipoCastigo.SalenPuas, mecanismos);
+        HerramientasEscena.CrearPalanca("Palanca de la vagoneta", new Vector2(10f, pisoDos), mueveVagoneta, mecanismos);
 
         // Cristales de luz entre los dos tramos del piso 3.
         Transform cristales = HerramientasEscena.CrearGrupo("Cristales de luz");
@@ -1667,14 +1578,8 @@ public static partial class GeneradorEscenas
         HerramientasEscena.CrearPlataformaOculta("Cristal 3", new Vector2(2.6f, pisoTres - 0.2f), tamanoCristal, cristales);
 
         Transform trampas = HerramientasEscena.CrearGrupo("Trampas");
-        // TRAMPA: púas en el piso 1, antes del salto al piso 2.
-        HerramientasEscena.CrearPuasOcultas("Piso tranquilo", 11f, 1.5f, pisoUno, true, trampas);
-        // TRAMPA: gema regalada antes de la salida, con un bloque arriba.
-        TechoQueCae bloqueDeLaGema = HerramientasEscena.CrearTechoQueCae("Bloque del techo", new Vector2(9.5f, 10.5f), new Vector2(1.5f, grosor), pisoTres, false, colorSueloMina, escenario);
-        List<TrampaActivable> trampasDeLaGema = new List<TrampaActivable>();
-        trampasDeLaGema.Add(bloqueDeLaGema);
         Transform gemas = HerramientasEscena.CrearGrupo("Gemas");
-        HerramientasEscena.CrearGemaTrampa("Gema regalada", TipoElemento.Fuego, new Vector2(9.5f, 8.75f), trampasDeLaGema, gemas);
+        HerramientasEscena.CrearGema("Gema fuego 4", TipoElemento.Fuego, new Vector2(9.5f, 8.75f), gemas);
 
         Transform peligros = HerramientasEscena.CrearGrupo("Peligros");
         HerramientasEscena.CrearRocaQueCae("Roca del piso 2", new Vector2(-12f, 7f), pisoDos, 0.8f, peligros);
@@ -1704,14 +1609,6 @@ public static partial class GeneradorEscenas
         HerramientasEscena.AgregarLuzPersonaje(killa);
 
         HerramientasEscena.CrearCamaraCooperativa(camaraPrincipal, inti.transform, killa.transform);
-
-        // ===== VERSIÓN DIFÍCIL =====
-        // Final del mundo: las puertas de la salida se cambian de lugar justo al final.
-        CambiarPuertasDeLugar(trampas);
-
-        // ESTILO "GATO TROLL": desde el hueco de los cristales sube un bicho. Se salta al
-        // cristal siguiente cuando ya volvió a bajar.
-        HerramientasEscena.CrearCriaturaQueSalta("Bicho del hueco", -1.4f, pisoDos, TipoZona.CristalesSal, 4.6f, trampas);
 
         string ruta = RutaNivel(2, 5);
         EditorSceneManager.SaveScene(escena, ruta);

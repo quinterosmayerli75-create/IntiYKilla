@@ -114,7 +114,16 @@ public static class HerramientasInterfaz
     private static Text CrearTextoFuerte(Transform padre, string nombre, string contenido, int tamanoLetra, Vector2 posicion, Vector2 tamanoCaja, Color color)
     {
         Text texto = HerramientasEscena.CrearTexto(padre, nombre, contenido, tamanoLetra, posicion, tamanoCaja, color);
-        texto.fontStyle = FontStyle.Bold;
+        // Títulos con Lilita One (ya es gruesa: no hace falta negrita).
+        Font fuenteTitulo = HerramientasEscena.CargarFuenteTitulo();
+        if (fuenteTitulo != null)
+        {
+            texto.font = fuenteTitulo;
+        }
+        else
+        {
+            texto.fontStyle = FontStyle.Bold;
+        }
         texto.raycastTarget = false;
 
         // El contorno mantiene la letra legible sobre cualquier parte del paisaje.

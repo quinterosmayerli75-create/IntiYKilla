@@ -93,6 +93,8 @@ public class TransicionReinicio : MonoBehaviour
 
     private void OnGUI()
     {
+        // Tipografía del juego (Varela Round) para todos los textos de esta pantalla.
+        EstiloVisual.AplicarFuenteAlSkin();
         if (opacidad <= 0f)
         {
             return;

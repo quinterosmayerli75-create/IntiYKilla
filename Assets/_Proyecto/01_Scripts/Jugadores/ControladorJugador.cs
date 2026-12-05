@@ -75,6 +75,15 @@ public class ControladorJugador : MonoBehaviour
     private bool estaVivo = true;
     private bool puedeMoverse = true;
 
+    // Salud: cada personaje aguanta DOS toques. El primero le quita un corazón,
+    // lo hace saltar hacia arriba y lo deja parpadeando (sin recibir daño) un
+    // momento, para que pueda salir del peligro. El segundo toque lo vence.
+    private const int corazonesMaximos = 2;
+    private const float segundosInvulnerable = 1.6f;
+    private const float fuerzaDelGolpe = 11f;
+    private int corazones = corazonesMaximos;
+    private float invulnerableHasta = -10f;
+
     // Lo activa la ZonaControlesInvertidos: izquierda y derecha al revés.
     private bool controlesInvertidos = false;
 
@@ -101,6 +110,32 @@ public class ControladorJugador : MonoBehaviour
     public bool EstaVivo
     {
         get { return estaVivo; }
+    }
+
+    public int Corazones
+    {
+        get { return corazones; }
+    }
+
+    public int CorazonesMaximos
+    {
+        get { return corazonesMaximos; }
+    }
+
+    public bool EstaInvulnerable
+    {
+        get { return Time.time < invulnerableHasta; }
+    }
+
+    // Recupera un corazón (premio por juntar gemas). Devuelve si hacía falta.
+    public bool RecuperarCorazon()
+    {
+        if (estaVivo == false || corazones >= corazonesMaximos)
+        {
+            return false;
+        }
+        corazones = corazones + 1;
+        return true;
     }
 
     // Las trampas usan estos datos para saber dónde está y si va saltando.
@@ -391,6 +426,9 @@ public class ControladorJugador : MonoBehaviour
     {
         if (transform.position.y < alturaLimiteCaida)
         {
+            // Caer al vacío no se puede "aguantar": se pierde la vida enseguida.
+            corazones = 1;
+            invulnerableHasta = -10f;
             Morir(MensajesDeMuerte.DeVacio(nombreJugador));
         }
     }
@@ -447,8 +485,16 @@ public class ControladorJugador : MonoBehaviour
     // Lo llaman las zonas peligrosas (lava, agua, veneno) o la caída.
     public void Morir(string mensajeDeMuerte)
     {
-        if (estaVivo == false)
+        if (estaVivo == false || EstaInvulnerable == true)
         {
+            return;
+        }
+
+        // Primer toque: pierde un corazón pero sigue jugando.
+        corazones = corazones - 1;
+        if (corazones > 0)
+        {
+            RecibirGolpe();
             return;
         }
 
@@ -473,6 +519,36 @@ public class ControladorJugador : MonoBehaviour
         if (GestorNivel.Instancia != null)
         {
             GestorNivel.Instancia.JugadorMurio(mensajeDeMuerte);
+        }
+    }
+
+    private void RecibirGolpe()
+    {
+        invulnerableHasta = Time.time + segundosInvulnerable;
+        lianaActual = null;
+        // Salta hacia arriba: así sale de la lava, del agua o del veneno.
+        cuerpoFisico.linearVelocity = new Vector2(cuerpoFisico.linearVelocity.x * 0.3f, fuerzaDelGolpe);
+        GestorSonido.Reproducir(Sonido.Golpe);
+        if (GestorNivel.Instancia != null)
+        {
+            GestorNivel.Instancia.MostrarAviso("¡Ay! " + nombreJugador + " perdió un corazón. Le queda " + corazones + ".", 2f);
+        }
+    }
+
+    // Mientras es invulnerable, el dibujo parpadea.
+    private void LateUpdate()
+    {
+        if (dibujo == null)
+        {
+            return;
+        }
+        if (estaVivo == true && EstaInvulnerable == true)
+        {
+            dibujo.enabled = Mathf.Repeat(Time.time * 10f, 1f) > 0.35f;
+        }
+        else if (dibujo.enabled == false)
+        {
+            dibujo.enabled = true;
         }
     }
 

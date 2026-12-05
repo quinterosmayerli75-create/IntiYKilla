@@ -75,7 +75,7 @@ public static partial class GeneradorEscenas
         HerramientasEscena.CrearCharco("Lava del camino", TipoZona.Lava, -1.75f, 1.5f, pisoUnoYungas, trampas);
         HerramientasEscena.CrearCharco("Agua del camino", TipoZona.Agua, 4.25f, 1.5f, pisoUnoYungas, trampas);
         // TRAMPA: en la niebla parece la continuación del tramo siguiente.
-        HerramientasEscena.CrearSueloFalso("Tramo de niebla", AlturaDeBloque(-0.55f, pisoTresYungas), new Vector2(1.1f, 0.5f), HerramientasEscena.colorSueloYungas, escenario);
+        HerramientasEscena.CrearPlataforma("Tramo de niebla", AlturaDeBloque(-0.55f, pisoTresYungas), new Vector2(1.1f, 0.5f), HerramientasEscena.colorSueloYungas, escenario);
 
         Transform gemas = HerramientasEscena.CrearGrupo("Gemas");
         HerramientasEscena.CrearGema("Gema fuego 1", TipoElemento.Fuego, new Vector2(-1.75f, 1f), gemas);
@@ -103,8 +103,13 @@ public static partial class GeneradorEscenas
         // DESAFÍO: derrumbe en la ladera. Las sombras avisan dónde cae cada roca.
         HerramientasEscena.CrearLluviaDeRocas("Derrumbe de la ladera", 10f, 12.5f, pisoUnoYungas + 3f, pisoUnoYungas, 2, true, trampas);
 
-        // PSICOLÓGICA: una nube de la niebla que suelta un rayo sobre el agua.
-        HerramientasEscena.CrearNubeAsesina("Nube de lluvia", new Vector2(4.25f, pisoUnoYungas + 3.2f), pisoUnoYungas, trampas);
+        // TUTORIAL: Inti y Killa explican lo nuevo de este nivel con globos de diálogo.
+        HerramientasEscena.CrearTutorial(
+            new string[] { "Killa" },
+            new string[]
+            {
+            "La niebla no deja ver lejos. Y la neblina MORADA cambia izquierda por derecha."
+            });
 
         string ruta = RutaNivel(3, 1);
         EditorSceneManager.SaveScene(escena, ruta);
@@ -176,14 +181,14 @@ public static partial class GeneradorEscenas
         GameObject killa = HerramientasEscena.CrearKilla(new Vector2(-10f, suelo));
         HerramientasEscena.CrearCamaraCooperativa(camaraPrincipal, inti.transform, killa.transform);
 
-        // ===== VERSIÓN DIFÍCIL =====
-        // Las púas que había en la planta baja se quitaron: bajo ese techo no hay
-        // altura para saltarlas y la trampa no se podía superar (regla de justicia).
-        // DESAFÍO: entre las hojas mojadas se esconde un bicho que se deja caer.
-        HerramientasEscena.CrearEnemigoQueCaeDelTecho("Bicho de las hojas", new Vector2(-1f, pisoDosYungas + 2.8f), pisoDosYungas, new Color(0.35f, 0.5f, 0.3f), trampas);
-
-        // BUCLE: la sala se repite tres veces y cada vez cambia una regla.
-        ConvertirEnSalaQueSeRepite(trampas, new Vector2(-10f, pisoTresYungas + 1.2f), new Vector2(4f, 2.4f));
+        // TUTORIAL: Inti y Killa explican lo nuevo de este nivel con globos de diálogo.
+        HerramientasEscena.CrearTutorial(
+            new string[] { "Inti", "Killa" },
+            new string[]
+            {
+            "La lluvia me apaga: tengo que cruzar bajo los techos cuando no llueve.",
+            "Yo puedo congelar el agua con la flecha abajo. ¡Te hago un puente de hielo!"
+            });
 
         string ruta = RutaNivel(3, 2);
         EditorSceneManager.SaveScene(escena, ruta);
@@ -235,9 +240,6 @@ public static partial class GeneradorEscenas
 
         // TRAMPA: una puerta que parece la salida, y una gema regalada en el mirador.
         HerramientasEscena.CrearPuertaFalsa("Puerta de mentira", TipoElemento.Agua, new Vector2(-9.5f, pisoDosYungas), new Vector2(0f, 4f), trampas);
-        TechoQueCae bloqueDeLaGema = HerramientasEscena.CrearTechoQueCae("Bloque del mirador", new Vector2(0f, 3.2f), new Vector2(1.5f, 0.5f), pisoUnoYungas, false, HerramientasEscena.colorSueloYungas, escenario);
-        List<TrampaActivable> trampasDeLaGema = new List<TrampaActivable>();
-        trampasDeLaGema.Add(bloqueDeLaGema);
 
         Transform peligros = HerramientasEscena.CrearGrupo("Peligros");
         // Pasa por donde empiezan: hay que salir de ahí pronto.
@@ -245,7 +247,7 @@ public static partial class GeneradorEscenas
         HerramientasEscena.CrearCondor("Condor", new Vector2(-10f, 11.5f), 2f, 8.5f, peligros);
 
         Transform gemas = HerramientasEscena.CrearGrupo("Gemas");
-        HerramientasEscena.CrearGemaTrampa("Gema regalada", TipoElemento.Fuego, new Vector2(0f, 0.9f), trampasDeLaGema, gemas);
+        HerramientasEscena.CrearGema("Gema regalada", TipoElemento.Fuego, new Vector2(0f, 0.9f), gemas);
         HerramientasEscena.CrearGema("Gema fuego 1", TipoElemento.Fuego, new Vector2(-9f, -2.4f), gemas);
         HerramientasEscena.CrearGema("Gema agua 1", TipoElemento.Agua, new Vector2(9f, -2.4f), gemas);
         HerramientasEscena.CrearGema("Gema fuego 2", TipoElemento.Fuego, new Vector2(-2f, 0.9f), gemas);
@@ -260,10 +262,13 @@ public static partial class GeneradorEscenas
         GameObject killa = HerramientasEscena.CrearKilla(new Vector2(1.5f, suelo));
         HerramientasEscena.CrearCamaraCooperativa(camaraPrincipal, inti.transform, killa.transform);
 
-        // ===== VERSIÓN DIFÍCIL =====
-        // En el mirador, junto a la gema de Inti, el piso se llena de veneno. Y en
-        // la salida las puertas se cambian de lugar.
-        HerramientasEscena.CrearPisoQueSeCalienta("Piso que se envenena", TipoZona.Veneno, -2f, 1.2f, pisoUnoYungas, trampas);
+        // TUTORIAL: Inti y Killa explican lo nuevo de este nivel con globos de diálogo.
+        HerramientasEscena.CrearTutorial(
+            new string[] { "Killa" },
+            new string[]
+            {
+            "Las plataformas doradas solo existen de día y las azules solo de noche. ¡Salta cuando cambie la luz!"
+            });
 
         string ruta = RutaNivel(3, 3);
         EditorSceneManager.SaveScene(escena, ruta);
@@ -335,11 +340,13 @@ public static partial class GeneradorEscenas
         GameObject killa = HerramientasEscena.CrearKilla(new Vector2(-13f, suelo));
         HerramientasEscena.CrearCamaraCooperativa(camaraPrincipal, inti.transform, killa.transform);
 
-        // ===== VERSIÓN DIFÍCIL =====
-        // Púas en el borde del inicio, justo donde uno espera el cambio de luz:
-        // hay que esperar un paso más atrás. Lava que aparece en el descanso, y
-        // puertas que se cambian de lugar.
-        HerramientasEscena.CrearPuasOcultas("Borde tranquilo", -9.6f, 1f, pisoUnoYungas, true, trampas);
+        // TUTORIAL: Inti y Killa explican lo nuevo de este nivel con globos de diálogo.
+        HerramientasEscena.CrearTutorial(
+            new string[] { "Inti" },
+            new string[]
+            {
+            "Cuidado: algunos botones y palancas ayudan a uno pero castigan al otro. ¡Avisa antes de usarlos!"
+            });
 
         string ruta = RutaNivel(3, 4);
         EditorSceneManager.SaveScene(escena, ruta);
@@ -419,13 +426,6 @@ public static partial class GeneradorEscenas
         GameObject inti = HerramientasEscena.CrearInti(new Vector2(11f, suelo));
         GameObject killa = HerramientasEscena.CrearKilla(new Vector2(9.5f, suelo));
         HerramientasEscena.CrearCamaraCooperativa(camaraPrincipal, inti.transform, killa.transform);
-
-        // ===== VERSIÓN DIFÍCIL =====
-        // Agua que aparece en el camino alto (apaga a Inti) y, como final del mundo,
-        // puertas que se cambian de lugar. Las púas de la terraza se quitaron: salían
-        // antes de que se terminara de aterrizar y no se podían esquivar.
-        HerramientasEscena.CrearPisoQueSeCalienta("Piso que se inunda", TipoZona.Agua, 6f, 1.2f, pisoTresYungas, trampas);
-        CambiarPuertasDeLugar(trampas);
 
         string ruta = RutaNivel(3, 5);
         EditorSceneManager.SaveScene(escena, ruta);

@@ -58,10 +58,6 @@ public static partial class GeneradorEscenas
         HerramientasEscena.CrearCharco("Agua del piso 2", TipoZona.Agua, 6.5f, 7f, pisoDosYungas, trampas);
         HerramientasEscena.CrearCharco("Lava del piso 2", TipoZona.Lava, -3.5f, 7f, pisoDosYungas, trampas);
 
-        // TRAMPA: una gema regalada abajo; al tocarla cae el bloque pegado al piso 1.
-        TechoQueCae bloqueDeLaGema = HerramientasEscena.CrearTechoQueCae("Bloque del techo", new Vector2(10f, pisoUnoYungas - 0.75f), new Vector2(1.5f, 0.5f), suelo, false, HerramientasEscena.colorSueloIsla, escenario);
-        List<TrampaActivable> trampasDeLaGema = new List<TrampaActivable>();
-        trampasDeLaGema.Add(bloqueDeLaGema);
         // TRAMPA: en la salida, una puerta de Killa de más; se escapa al acercarse.
         HerramientasEscena.CrearPuertaFalsa("Puerta sospechosa", TipoElemento.Agua, new Vector2(-6.8f, pisoTresYungas), new Vector2(0f, 9f), trampas);
 
@@ -69,7 +65,7 @@ public static partial class GeneradorEscenas
         HerramientasEscena.CrearLlama("Llama", new Vector2(-5.4f, pisoTresYungas + 0.5f), 3f, 4f, peligros);
 
         Transform gemas = HerramientasEscena.CrearGrupo("Gemas");
-        HerramientasEscena.CrearGemaTrampa("Gema regalada", TipoElemento.Fuego, new Vector2(10f, -2.4f), trampasDeLaGema, gemas);
+        HerramientasEscena.CrearGema("Gema regalada", TipoElemento.Fuego, new Vector2(10f, -2.4f), gemas);
         HerramientasEscena.CrearGema("Gema fuego 1", TipoElemento.Fuego, new Vector2(-3.5f, 0.9f), gemas);
         HerramientasEscena.CrearGema("Gema agua 1", TipoElemento.Agua, new Vector2(6.5f, 0.9f), gemas);
         HerramientasEscena.CrearGema("Gema fuego 2", TipoElemento.Fuego, new Vector2(-3.5f, 4.15f), gemas);
@@ -92,13 +88,15 @@ public static partial class GeneradorEscenas
         // DESAFÍO: en el piso 2 caen rocas del templo; las sombras avisan.
         HerramientasEscena.CrearLluviaDeRocas("Piedras del templo", 0.5f, 2.5f, pisoDosYungas + 3f, pisoDosYungas, 2, true, trampas);
         HerramientasEscena.CrearZonaControlesInvertidos("Neblina engañosa", new Vector2(-12f, 4.2f), new Vector2(3f, 2.4f), trampas);
-        HerramientasEscena.CrearEnemigoSorpresa("Enemigo del piso 1", new Vector2(12f, pisoUnoYungas), trampas);
 
-        // PSICOLÓGICA: una gema de más con anillo gris: es un imán de piedras.
-        HerramientasEscena.CrearGemaIman("Gema del templo", TipoElemento.Agua, new Vector2(-12f, pisoDosYungas + 2.4f), trampas);
-
-        // MÁS TRAMPAS: una nube del templo sobre la salida del agua.
-        HerramientasEscena.CrearNubeAsesina("Nube del templo", new Vector2(11f, pisoUnoYungas + 3f), pisoUnoYungas, trampas);
+        // TUTORIAL: Inti y Killa explican lo nuevo de este nivel con globos de diálogo.
+        HerramientasEscena.CrearTutorial(
+            new string[] { "Killa", "Inti" },
+            new string[]
+            {
+            "Aquí el eclipse llega solo: mira la cuenta. Cuando llega a cero, cambiamos de poderes.",
+            "Nunca te quedes en un charco cuando la cuenta se acaba."
+            });
 
         string ruta = RutaNivel(6, 1);
         EditorSceneManager.SaveScene(escena, ruta);
@@ -139,17 +137,12 @@ public static partial class GeneradorEscenas
         }
         CrearPisoIsla("Cima", 0f, 10f, pisoAltoAiquile, escenario);
 
-        // TRAMPA: una gema regalada entre los dos al empezar; al tocarla salen púas debajo.
-        PuasOcultas puasDeLaGema = HerramientasEscena.CrearPuasOcultas("Piso con gema", 0f, 1.5f, suelo, false, trampas);
-        List<TrampaActivable> trampasDeLaGema = new List<TrampaActivable>();
-        trampasDeLaGema.Add(puasDeLaGema);
-
         Transform peligros = HerramientasEscena.CrearGrupo("Peligros");
         CrearPisoIsla("Roca de la llama", 0f, 1.5f, 11.6f, escenario);
         HerramientasEscena.CrearLlama("Llama", new Vector2(0f, 12.05f), 3f, 4f, peligros);
 
         Transform gemas = HerramientasEscena.CrearGrupo("Gemas");
-        HerramientasEscena.CrearGemaTrampa("Gema regalada", TipoElemento.Agua, new Vector2(0f, -2.4f), trampasDeLaGema, gemas);
+        HerramientasEscena.CrearGema("Gema regalada", TipoElemento.Agua, new Vector2(0f, -2.4f), gemas);
         HerramientasEscena.CrearGema("Gema fuego 1", TipoElemento.Fuego, new Vector2(-10f, 0.9f), gemas);
         HerramientasEscena.CrearGema("Gema agua 1", TipoElemento.Agua, new Vector2(10f, 0.9f), gemas);
         HerramientasEscena.CrearGema("Gema fuego 2", TipoElemento.Fuego, new Vector2(6f, 4.15f), gemas);
@@ -173,10 +166,6 @@ public static partial class GeneradorEscenas
         HerramientasEscena.CrearGemaQueHuye("Gema agua 3", TipoElemento.Agua, new Vector2(10f, 7.5f), new Vector2(3f, 10.5f), gemas);
         HerramientasEscena.CrearZonaControlesInvertidos("Neblina engañosa izquierda", new Vector2(-6f, 4.2f), new Vector2(3f, 2.4f), trampas);
         HerramientasEscena.CrearZonaControlesInvertidos("Neblina engañosa derecha", new Vector2(6f, 4.2f), new Vector2(3f, 2.4f), trampas);
-        HerramientasEscena.CrearPuasOcultas("Cima tranquila", 0f, 1.2f, pisoAltoAiquile, true, trampas);
-
-        // MÁS TRAMPAS: una gema imán sobre la cima.
-        HerramientasEscena.CrearGemaIman("Gema de la cima", TipoElemento.Fuego, new Vector2(0f, pisoAltoAiquile + 2.4f), trampas);
 
         string ruta = RutaNivel(6, 2);
         EditorSceneManager.SaveScene(escena, ruta);
@@ -241,18 +230,18 @@ public static partial class GeneradorEscenas
         HerramientasEscena.AgregarLuzPersonaje(killa);
         HerramientasEscena.CrearCamaraCooperativa(camaraPrincipal, inti.transform, killa.transform);
 
-        // ===== VERSIÓN DIFÍCIL =====
-        // Púas en el borde del pozo, donde se espera la luz (hay que esperar un paso
-        // atrás). Veneno donde se aterriza en los pisos 2 y 3, y puertas que se cambian.
-        HerramientasEscena.CrearPuasOcultas("Borde tranquilo", -9.2f, 0.8f, suelo, true, trampas);
-        HerramientasEscena.CrearPisoQueSeCalienta("Piso 2 que se envenena", TipoZona.Veneno, 8.2f, 1f, pisoDosYungas, trampas);
-        HerramientasEscena.CrearPisoQueSeCalienta("Piso 3 que se envenena", TipoZona.Veneno, -0.8f, 1f, pisoTresYungas, trampas);
-
         // PSICOLÓGICA: púas que parecen mortales al final del piso 1, pero son
         // de goma. Y en el piso 3, púas que caen del techo en fila (con sombra).
         HerramientasEscena.CrearPuasDeGoma("Puas raras", 13.5f, 1.5f, pisoUnoYungas, trampas);
         HerramientasEscena.CrearPuasQueCaenDelTecho("Puas del techo", -1f, -5f, pisoTresYungas + 3.2f, pisoTresYungas, 3, trampas);
 
+        // TUTORIAL: Inti y Killa explican lo nuevo de este nivel con globos de diálogo.
+        HerramientasEscena.CrearTutorial(
+            new string[] { "Inti" },
+            new string[]
+            {
+            "En el templo, los cristales solo existen en la luz de quien tiene el fuego."
+            });
 
         string ruta = RutaNivel(6, 3);
         EditorSceneManager.SaveScene(escena, ruta);
@@ -326,13 +315,6 @@ public static partial class GeneradorEscenas
         // central lo haría imposible.)
         HerramientasEscena.CrearGemaQueHuye("Gema fuego 3", TipoElemento.Fuego, new Vector2(-5f, 5.5f), new Vector2(-12f, 4.15f), gemas);
         HerramientasEscena.CrearGemaQueHuye("Gema agua 3", TipoElemento.Agua, new Vector2(5f, 5.5f), new Vector2(12f, 4.15f), gemas);
-        HerramientasEscena.CrearPisoQueSeCalienta("Rama que se inunda", TipoZona.Agua, -7f, 1.2f, pisoDosYungas, trampas);
-        HerramientasEscena.CrearPisoQueSeCalienta("Rama que se calienta", TipoZona.Lava, 7f, 1.2f, pisoDosYungas, trampas);
-        HerramientasEscena.CrearEnemigoSorpresa("Enemigo de la rama izquierda", new Vector2(-10f, pisoDosYungas), trampas);
-        HerramientasEscena.CrearEnemigoSorpresa("Enemigo de la rama derecha", new Vector2(10f, pisoDosYungas), trampas);
-
-        // BUCLE: la sala se repite tres veces y cada vez cambia una regla.
-        ConvertirEnSalaQueSeRepite(trampas, new Vector2(0f, pisoTresYungas + 1.2f), new Vector2(5f, 2.4f));
 
         // PRESIÓN: 1 minuto para pasar cada vuelta de la sala.
         HerramientasEscena.CrearTiempoLimite(60f);
@@ -388,16 +370,19 @@ public static partial class GeneradorEscenas
         // En el camino hacia cada botón (nunca encima) el piso se llena de veneno,
         // y al final las puertas del altar se cambian de lugar.
         Transform trampas = HerramientasEscena.CrearGrupo("Trampas");
-        HerramientasEscena.CrearPisoQueSeCalienta("Camino izquierdo que se envenena", TipoZona.Veneno, -8f, 1f, suelo, trampas);
-        HerramientasEscena.CrearPisoQueSeCalienta("Camino derecho que se envenena", TipoZona.Veneno, 8f, 1f, suelo, trampas);
         CambiarPuertasDeLugar(trampas);
 
-        // PRESIÓN: 1 minuto para vencer al Guardián, y si pierden, vuelven al 6-1.
+        // PRESIÓN: 1 minuto para vencer al Guardián.
         HerramientasEscena.CrearTiempoLimite(60f);
-        HerramientasEscena.CrearVolverAlPerder("Mundo6_Nivel1", "El eclipse los devolvió al comienzo de la Isla del Sol.");
 
-        // MÁS TRAMPAS: una nube sobre el centro de la arena del Guardián.
-        HerramientasEscena.CrearNubeAsesina("Nube del eclipse", new Vector2(0f, suelo + 5f), suelo, trampas);
+        // TUTORIAL: Inti y Killa explican lo nuevo de este nivel con globos de diálogo.
+        HerramientasEscena.CrearTutorial(
+            new string[] { "Killa", "Inti" },
+            new string[]
+            {
+            "¡El Guardián del Eclipse! Hay que pisar a la vez los botones de los extremos, tres veces.",
+            "Corre justo después de que dispare, y no te detengas. ¡Tenemos un minuto!"
+            });
 
         string ruta = RutaNivel(6, 5);
         EditorSceneManager.SaveScene(escena, ruta);

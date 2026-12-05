@@ -114,6 +114,12 @@ public class BotPruebas : MonoBehaviour
                 yield return new WaitForSeconds(0.6f);
                 Log(escena + ": trampas disparadas antes de morir = " + trampasDisparadas);
 
+                // Dos toques: el primero quita un corazón; después del parpadeo, el segundo.
+                if (inti.control != null && inti.control.EstaVivo == true)
+                {
+                    inti.control.Morir("Prueba de reinicio");
+                    yield return new WaitForSeconds(1.8f);
+                }
                 if (inti.control != null && inti.control.EstaVivo == true)
                 {
                     inti.control.Morir("Prueba de reinicio");
@@ -498,7 +504,13 @@ public class BotPruebas : MonoBehaviour
 
     private bool ColliderActivo(string nombre)
     {
-        return GameObject.Find(nombre).GetComponent<Collider2D>().enabled;
+        // Si la pieza ya no existe (se quitó del nivel), cuenta como apagada.
+        GameObject objeto = GameObject.Find(nombre);
+        if (objeto == null)
+        {
+            return false;
+        }
+        return objeto.GetComponent<Collider2D>().enabled;
     }
 
     // ---------- Prueba de cada trampa ----------
@@ -2661,55 +2673,40 @@ public class BotPruebas : MonoBehaviour
 
     private IEnumerator ProbarPiezasPsicologicas()
     {
-        Log("===== PIEZAS PSICOLÓGICAS =====");
-        bool[] murio = new bool[1];
+        Log("===== SALUD, VIDAS Y PREMIOS =====");
 
-        // Cartel que cae (4-4): quien se para bajo las letras, muere.
-        yield return Cargar("Mundo4_Nivel4");
-        Teletransportar(inti, -1f, 9.5f);
-        yield return EsperarMuerte(4f, murio);
-        Verificar("Cartel: las letras caen sobre quien se queda debajo", murio[0]);
+        // Dos toques: el primero quita un corazón y deja parpadeando; mientras
+        // parpadea no recibe daño; el segundo (después) le quita la vida.
+        yield return Cargar("Mundo1_Nivel1");
+        yield return new WaitForSeconds(0.5f);
+        inti.control.Morir("Prueba de golpe");
+        yield return null;
+        Verificar("Primer toque: sigue vivo con 1 corazón", Vivo(inti) && inti.control.Corazones == 1 && inti.control.EstaInvulnerable);
+        inti.control.Morir("Prueba de golpe");
+        Verificar("Mientras parpadea no recibe daño", Vivo(inti) && inti.control.Corazones == 1);
 
-        // Nube asesina (1-5): quien se queda bajo la nube recibe el rayo.
-        yield return Cargar("Mundo1_Nivel5");
-        Teletransportar(inti, 6f, 6.25f);
-        yield return EsperarMuerte(3f, murio);
-        Verificar("Nube: el rayo alcanza a quien se queda debajo", murio[0]);
+        // Premio: cada 3 gemas, los dos recuperan un corazón.
+        GestorNivel.Instancia.RegistrarGema(TipoElemento.Fuego);
+        GestorNivel.Instancia.RegistrarGema(TipoElemento.Fuego);
+        GestorNivel.Instancia.RegistrarGema(TipoElemento.Agua);
+        Verificar("Con 3 gemas se recupera un corazón", inti.control.Corazones == 2);
 
-        // Gema imán (2-1): quien la toma y se queda quieto, recibe las piedras.
-        yield return Cargar("Mundo2_Nivel1");
-        // La gema está en el aire: se toma con un salto y salen las piedras hacia ese punto.
-        Teletransportar(inti, 5.5f, 5.65f);
-        bool salieronPiedras = false;
-        float limitePiedras = Time.time + 1f;
-        while (Time.time < limitePiedras && salieronPiedras == false) { salieronPiedras = GameObject.Find("Piedra atraida") != null; yield return null; }
-        Verificar("Gema imán: al tomarla salen las piedras hacia ese lugar", salieronPiedras);
-
-        // Arbusto trampa (4-1): quien se acerca y se queda, es mordido.
-        yield return Cargar("Mundo4_Nivel1");
-        Teletransportar(inti, -13.3f, -0.25f);
-        yield return EsperarMuerte(3f, murio);
-        Verificar("Arbusto: muerde a quien se queda al lado", murio[0]);
-
-        // Trampolín catapulta (4-2): lanza contra las púas del techo.
-        yield return Cargar("Mundo4_Nivel2");
-        yield return Caminar(inti, 0f);
-        yield return EsperarMuerte(3f, murio);
-        Verificar("Catapulta: la hoja del centro lanza contra las púas", murio[0]);
-
-        // Arena movediza (5-3): quien se queda adentro, se hunde.
-        yield return Cargar("Mundo5_Nivel3");
-        Teletransportar(killa, 12.5f, -3.5f);
-        yield return EsperarMuerte(4f, murio);
-        Verificar("Arena movediza: se traga a quien se queda", murio[0]);
-
-        // Poción de peso (5-4): el piso se rompe y se cae, sin morir.
-        yield return Cargar("Mundo5_Nivel4");
-        Teletransportar(inti, -12.25f, 1.5f);
-        yield return new WaitForSeconds(0.4f);
-        yield return Caminar(inti, -11.5f);
-        yield return new WaitForSeconds(1.2f);
-        Verificar("Poción de peso: el piso se rompe y cae al suelo", inti.cuerpo.position.y < 0f && Vivo(inti));
+        // Vidas: al perderlas todas, el MISMO nivel empieza de cero (1-2 y el final).
+        string[] niveles = new string[] { "Mundo1_Nivel2", "Mundo6_Nivel5" };
+        foreach (string nivel in niveles)
+        {
+            yield return Cargar(nivel);
+            for (int vida = 1; vida <= 3; vida++)
+            {
+                yield return new WaitForSeconds(0.5f);
+                ControladorJugador victima = GameObject.Find("Inti").GetComponent<ControladorJugador>();
+                victima.Morir("Prueba de vidas");
+                yield return new WaitForSeconds(1.8f);
+                victima.Morir("Prueba de vidas");
+                yield return new WaitForSeconds(2f);
+                Verificar("Vidas: perder la vida " + vida + " en " + nivel + " repite el mismo nivel", SceneManager.GetActiveScene().name == nivel);
+            }
+        }
 
         // Púas de goma (6-3): rebotan hacia arriba sin matar.
         yield return Cargar("Mundo6_Nivel3");
@@ -2719,75 +2716,35 @@ public class BotPruebas : MonoBehaviour
         while (Time.time < limiteGoma) { alturaMaxima = Mathf.Max(alturaMaxima, inti.cuerpo.position.y); yield return null; }
         Verificar("Púas de goma: rebotan alto y no matan", alturaMaxima > 3f && Vivo(inti));
 
-        // Vidas (6-5): las dos primeras muertes repiten el nivel; con la tercera
-        // se vuelve al comienzo del mundo (6-1).
-        yield return Cargar("Mundo6_Nivel5");
-        for (int muerte = 1; muerte <= 3; muerte++)
-        {
-            yield return new WaitForSeconds(0.5f);
-            GameObject.Find("Inti").GetComponent<ControladorJugador>().Morir("Prueba de vidas");
-            yield return new WaitForSeconds(2f);
-            if (muerte < 3)
-            {
-                Verificar("Vidas: la muerte " + muerte + " en el final repite el 6-5", SceneManager.GetActiveScene().name == "Mundo6_Nivel5");
-            }
-        }
-        Verificar("Vidas: al perder las 3 en el final se vuelve al 6-1", SceneManager.GetActiveScene().name == "Mundo6_Nivel1");
-
-        // Vidas (1-2): al perder las 3 se vuelve al nivel 1 del mundo.
-        yield return Cargar("Mundo1_Nivel2");
-        for (int muerte = 1; muerte <= 3; muerte++)
-        {
-            yield return new WaitForSeconds(0.5f);
-            GameObject.Find("Inti").GetComponent<ControladorJugador>().Morir("Prueba de vidas");
-            yield return new WaitForSeconds(2f);
-        }
-        Verificar("Vidas: al perder las 3 en el 1-2 se vuelve al 1-1", SceneManager.GetActiveScene().name == "Mundo1_Nivel1");
-
-        // Sala que se repite (5-1): la misma escena vuelve a empezar en la vuelta 2.
-        yield return Cargar("Mundo5_Nivel1");
+        // Sala que se repite: solo queda en el 6-4.
+        yield return Cargar("Mundo6_Nivel4");
         Verificar("Bucle: empieza en la vuelta 1", SalaQueSeRepite.VueltaActual == 0);
     }
 
     private IEnumerator ProbarPiezasDesafio()
     {
         Log("===== PIEZAS DEL DESAFÍO =====");
-        // Suelo que desaparece al saltar (1-2): caminar encima no hace nada; saltar sí.
-        yield return Cargar("Mundo1_Nivel2");
-        Collider2D pisoSalida = GameObject.Find("Piso de salida").GetComponent<Collider2D>();
-        Teletransportar(inti, -2.5f, 9.5f);
-        yield return new WaitForSeconds(0.6f);
-        yield return Caminar(inti, -0.5f);
-        Verificar("Caminar sobre el suelo agrietado no lo hace desaparecer", pisoSalida.enabled == true && inti.cuerpo.position.y > 9.5f);
-        teclas.Add(inti.salto);
-        yield return new WaitForSeconds(0.15f);
-        teclas.Remove(inti.salto);
-        yield return new WaitForSeconds(1.2f);
-        Verificar("Saltar encima lo hace desaparecer y se cae", inti.cuerpo.position.y < 9f && Vivo(inti));
-        yield return new WaitForSeconds(2.5f);
-        Verificar("El suelo vuelve a aparecer", pisoSalida.enabled == true);
+        // Pez del charco (5-1): salta cuando alguien anda cerca (con burbujas antes).
+        yield return Cargar("Mundo5_Nivel1");
+        CriaturaQueSalta pez = GameObject.Find("Pez de la lava").GetComponent<CriaturaQueSalta>();
+        Teletransportar(inti, -5.5f, -3.5f);
+        bool salto = false;
+        float limitePez = Time.time + 4f;
+        while (Time.time < limitePez && salto == false) { salto = pez.EstaEnElAire; yield return null; }
+        Verificar("El pez salta cuando alguien está cerca", salto);
 
-        // Sensor y bloque que cierra el regreso (1-1).
-        yield return Cargar("Mundo1_Nivel1");
-        Collider2D bloque = GameObject.Find("Bloque del regreso").GetComponent<Collider2D>();
-        Verificar("El bloque empieza escondido", bloque.enabled == false);
-        Teletransportar(killa, -12.3f, 6.25f);
-        yield return new WaitForSeconds(0.4f);
-        Verificar("Sin pasar por el sensor no sube", bloque.enabled == false);
-        yield return Caminar(killa, -10.9f);
-        yield return new WaitForSeconds(1f);
-        Verificar("Al pasar por el sensor el bloque sube y cierra el regreso", bloque.enabled == true && Vivo(killa));
-        // Bloque invisible (2-1): aparece al saltar debajo y se esconde a los 3 s.
-        yield return Cargar("Mundo2_Nivel1");
-        Teletransportar(inti, 10.2f, 1.7f);
+        // Bloque "?" (5-3): al golpearlo de cabeza suelta un bichito.
+        yield return Cargar("Mundo5_Nivel3");
+        BloqueSorpresa bloque = GameObject.Find("Bloque sorpresa izquierdo").GetComponent<BloqueSorpresa>();
+        Teletransportar(inti, -14.15f, 4.2f);
         yield return new WaitForSeconds(0.5f);
         teclas.Add(inti.salto);
         yield return new WaitForSeconds(0.1f);
         teclas.Remove(inti.salto);
-        yield return new WaitForSeconds(0.4f);
-        Verificar("El bloque invisible aparece al saltar debajo", ColliderActivo("Bloque escondido"));
-        yield return new WaitForSeconds(3f);
-        Verificar("El bloque invisible se vuelve a esconder (nadie queda atascado)", ColliderActivo("Bloque escondido") == false);
+        bool salioBichito = false;
+        float limiteBloque = Time.time + 2f;
+        while (Time.time < limiteBloque && salioBichito == false) { salioBichito = bloque.BichitoAfuera; yield return null; }
+        Verificar("El bloque \"?\" suelta un bichito al golpearlo", salioBichito);
     }
 
     private IEnumerator RutaPorNombre(string escena)

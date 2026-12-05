@@ -77,6 +77,8 @@ public class MenuPausa : MonoBehaviour
 
     private void OnGUI()
     {
+        // Tipografía del juego (Varela Round) para todos los textos de esta pantalla.
+        EstiloVisual.AplicarFuenteAlSkin();
         if (estaPausado == false)
         {
             return;
@@ -94,7 +96,7 @@ public class MenuPausa : MonoBehaviour
 
         GUIStyle estiloTitulo = new GUIStyle(GUI.skin.label);
         estiloTitulo.fontSize = 72;
-        estiloTitulo.fontStyle = FontStyle.Bold;
+        estiloTitulo.font = EstiloVisual.FuenteTitulo;
         estiloTitulo.alignment = TextAnchor.MiddleCenter;
         estiloTitulo.normal.textColor = new Color(1f, 0.88f, 0.4f);
 

@@ -148,6 +148,8 @@ public class SalaQueSeRepite : MonoBehaviour
     // que "algo pasó" aunque la sala se vea igual.
     private void OnGUI()
     {
+        // Tipografía del juego (Varela Round) para todos los textos de esta pantalla.
+        EstiloVisual.AplicarFuenteAlSkin();
         if (cambiandoDeVuelta == false)
         {
             return;

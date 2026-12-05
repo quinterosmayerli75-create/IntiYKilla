@@ -40,13 +40,13 @@ public static class GestorLogros
     public static List<DatosLogro> ObtenerTodos()
     {
         List<DatosLogro> lista = new List<DatosLogro>();
-        lista.Add(new DatosLogro(logroSinRasguno, "Sin un rasguño", "Pasa un nivel con las 3 vidas intactas."));
+        lista.Add(new DatosLogro(logroSinRasguno, "Sin un rasguño", "Pasa un nivel sin perder ninguna vida."));
         for (int numeroMundo = 1; numeroMundo <= DatosJuego.CantidadDeMundos(); numeroMundo++)
         {
             string nombreMundo = DatosJuego.ObtenerNombreMundo(numeroMundo);
-            lista.Add(new DatosLogro(ClaveLogroMundo(numeroMundo), nombreMundo + " perfecto", "Pasa los 5 niveles de " + nombreMundo + " con las 3 vidas intactas."));
+            lista.Add(new DatosLogro(ClaveLogroMundo(numeroMundo), nombreMundo + " perfecto", "Pasa los 5 niveles de " + nombreMundo + " sin perder ninguna vida."));
         }
-        lista.Add(new DatosLogro(logroLeyenda, "Leyenda del Sol y la Luna", "Pasa los 30 niveles con las 3 vidas intactas."));
+        lista.Add(new DatosLogro(logroLeyenda, "Leyenda del Sol y la Luna", "Pasa los 30 niveles sin perder ninguna vida."));
         return lista;
     }
 

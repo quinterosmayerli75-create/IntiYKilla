@@ -1818,6 +1818,11 @@ public static partial class HerramientasEscena
 
     private static Font ObtenerFuente()
     {
+        // Varela Round (Google Fonts, licencia OFL); si faltara, la de Unity.
+        if (fuenteInterfaz == null)
+        {
+            fuenteInterfaz = CargarFuenteTexto();
+        }
         if (fuenteInterfaz == null)
         {
             fuenteInterfaz = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
@@ -1923,6 +1928,17 @@ public static partial class HerramientasEscena
 
         Text texto = CrearTexto(objetoBoton.transform, "Texto", contenido, tamanoLetra, Vector2.zero, tamano, Color.white);
         texto.raycastTarget = false;
+        // Los botones usan la letra de títulos (Lilita One), redonda y gruesa.
+        Font fuenteTitulo = CargarFuenteTitulo();
+        if (fuenteTitulo != null)
+        {
+            texto.font = fuenteTitulo;
+        }
+
+        // Sombra debajo del botón: parece una pieza que se puede apretar.
+        Shadow sombraBoton = objetoBoton.AddComponent<Shadow>();
+        sombraBoton.effectColor = new Color(0.15f, 0.05f, 0.2f, 0.45f);
+        sombraBoton.effectDistance = new Vector2(0f, -7f);
 
         return boton;
     }

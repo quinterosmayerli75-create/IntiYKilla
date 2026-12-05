@@ -59,6 +59,8 @@ public class PantallaLogros : MonoBehaviour
 
     private void OnGUI()
     {
+        // Tipografía del juego (Varela Round) para todos los textos de esta pantalla.
+        EstiloVisual.AplicarFuenteAlSkin();
         if (estaAbierta == false)
         {
             return;
@@ -82,7 +84,7 @@ public class PantallaLogros : MonoBehaviour
 
         GUIStyle estiloTitulo = new GUIStyle(GUI.skin.label);
         estiloTitulo.fontSize = 56;
-        estiloTitulo.fontStyle = FontStyle.Bold;
+        estiloTitulo.font = EstiloVisual.FuenteTitulo;
         estiloTitulo.alignment = TextAnchor.MiddleCenter;
         estiloTitulo.normal.textColor = new Color(1f, 0.85f, 0.3f);
         GUI.Label(new Rect(ventana.x, ventana.y, anchoVentana, 70f), "LOGROS  (" + GestorLogros.CantidadDesbloqueados() + " de " + logros.Count + ")", estiloTitulo);
@@ -105,15 +107,19 @@ public class PantallaLogros : MonoBehaviour
         {
             bool ganado = GestorLogros.LogroDesbloqueado(logro.clave);
             Color colorTexto = new Color(0.55f, 0.55f, 0.55f);
-            string marca = "[  ]";
             if (ganado == true)
             {
                 colorTexto = new Color(1f, 0.85f, 0.3f);
-                marca = "[★]";
             }
             estiloNombre.normal.textColor = colorTexto;
             estiloDescripcion.normal.textColor = colorTexto;
-            GUI.Label(new Rect(ventana.x + 40f, y, 120f, 40f), marca, estiloNombre);
+            // Una gema dorada si está ganado; gris si todavía falta.
+            Color colorMarca = new Color(0.4f, 0.4f, 0.45f, 0.8f);
+            if (ganado == true)
+            {
+                colorMarca = EstiloVisual.colorDorado;
+            }
+            EstiloVisual.DibujarSprite(new Rect(ventana.x + 50f, y + 2f, 56f, 56f), EstiloVisual.Gema, colorMarca);
             GUI.Label(new Rect(ventana.x + 140f, y, anchoVentana - 180f, 40f), logro.nombre, estiloNombre);
             GUI.Label(new Rect(ventana.x + 140f, y + 36f, anchoVentana - 180f, 32f), logro.descripcion, estiloDescripcion);
             y = y + altoFila;

@@ -133,6 +133,16 @@ Marca cada tarea con [x] al terminarla. Orden según el cronograma del GDD. Plaz
 - [x] Al perder las 3 vidas en los niveles 2 a 5 de un mundo, se vuelve al nivel 1 de ese mundo
 - [x] Bloque del techo más rápido (cae a 60) y tiembla antes de caer; el que suelta un botón o una gema cae a los 0,3 s
 
+## Ajustes del 4 dic (juego más amable y mejor presentado)
+- [x] Dos toques para perder una vida (2 corazones por personaje, parpadeo sin daño); cada 3 gemas se recupera un corazón y todas las gemas dan una vida extra
+- [x] Sin vidas se repite el mismo nivel (se quitó volver al nivel 1 del mundo y al 6-1)
+- [x] Menos trampas sorpresa: ninguna en los mundos 1 y 2, pocas del 3 al 6; la sala que se repite solo queda en el 6-4
+- [x] Globos de diálogo (`TutorialDelNivel`, `GloboDeDialogo`) que explican cada mecánica nueva en 23 niveles
+- [x] Tipografías Lilita One y Varela Round (Google Fonts, licencia OFL, en `UI/Fuentes`) y `EstiloVisual` para toda la interfaz
+- [x] HUD nuevo: panel del nivel con gemas y vidas, y tarjetas de Inti y Killa con sus corazones
+- [x] Pantalla de inicio animada (`AnimacionMenu`): título que flota, sol y luna del eclipse, chispas y personajes grandes
+- [x] Neblina morada de bordes suaves y humo del veneno más chico
+
 ## Semana 5: Mundos 5 y 6 e interfaz (25 nov – 1 dic)
 - [x] Armar los niveles 5-1 a 5-5 con más trampas (Aiquile; traición en 5-4 y 5-5)
 - [x] Armar los niveles 6-1 a 6-5 (Isla del Sol; traición en 6-4; jefe en 6-5)

@@ -58,9 +58,6 @@ public static partial class GeneradorEscenas
         Transform trampas = HerramientasEscena.CrearGrupo("Trampas");
         HerramientasEscena.CrearCharco("Lava", TipoZona.Lava, -9.5f, 11f, trampas);
         HerramientasEscena.CrearCharco("Agua", TipoZona.Agua, 9.5f, 11f, trampas);
-        PuasOcultas puasDeLaGema = HerramientasEscena.CrearPuasOcultas("Piso con gema", 0f, 1.2f, pisoAltoAiquile, false, trampas);
-        List<TrampaActivable> trampasDeLaGema = new List<TrampaActivable>();
-        trampasDeLaGema.Add(puasDeLaGema);
 
         Transform cuerdas = HerramientasEscena.CrearGrupo("Cuerdas");
         HerramientasEscena.CrearCuerda("Cuerda izquierda baja", -10f, suelo, 0, MomentoCuerda.Siempre, cuerdas);
@@ -69,7 +66,7 @@ public static partial class GeneradorEscenas
         HerramientasEscena.CrearCuerda("Cuerda derecha alta", 5.3f, pisoDosYungas, 3, MomentoCuerda.Siempre, cuerdas);
 
         Transform gemas = HerramientasEscena.CrearGrupo("Gemas");
-        HerramientasEscena.CrearGemaTrampa("Gema regalada", TipoElemento.Agua, new Vector2(0f, 10.6f), trampasDeLaGema, gemas);
+        HerramientasEscena.CrearGema("Gema regalada", TipoElemento.Agua, new Vector2(0f, 10.6f), gemas);
         HerramientasEscena.CrearGema("Gema fuego 1", TipoElemento.Fuego, new Vector2(-7f, -2.4f), gemas);
         HerramientasEscena.CrearGema("Gema agua 1", TipoElemento.Agua, new Vector2(7f, -2.4f), gemas);
         HerramientasEscena.CrearGema("Gema fuego 2", TipoElemento.Fuego, new Vector2(-13.5f, 4.15f), gemas);
@@ -89,16 +86,6 @@ public static partial class GeneradorEscenas
         // vuelve de lo que mata a quien llega por ahí. Y las puertas se cambian.
         HerramientasEscena.CrearGemaQueHuye("Gema fuego 3", TipoElemento.Fuego, new Vector2(-10f, 2.5f), new Vector2(-12.2f, 4.15f), gemas);
         HerramientasEscena.CrearGemaQueHuye("Gema agua 3", TipoElemento.Agua, new Vector2(10f, 2.5f), new Vector2(12.2f, 4.15f), gemas);
-        HerramientasEscena.CrearPisoQueSeCalienta("Cima que se inunda", TipoZona.Agua, -4.2f, 1.2f, pisoAltoAiquile, trampas);
-        HerramientasEscena.CrearPisoQueSeCalienta("Cima que se calienta", TipoZona.Lava, 4.2f, 1.2f, pisoAltoAiquile, trampas);
-
-        // BUCLE: la sala se repite tres veces y cada vez cambia una regla.
-        // (Sin cambio de puertas: cruzar obligaría a pisar la gema trampa del centro.)
-        ConvertirEnSalaQueSeRepite(trampas, new Vector2(0f, pisoAltoAiquile + 1.2f), new Vector2(7f, 2.4f), false);
-
-        // MÁS TRAMPAS: en el borde de cada loma, un arbusto que muerde si uno se queda.
-        HerramientasEscena.CrearArbustoTrampa("Arbusto de la loma izquierda", -14.6f, pisoDosYungas, trampas);
-        HerramientasEscena.CrearArbustoTrampa("Arbusto de la loma derecha", 14.6f, pisoDosYungas, trampas);
 
         // ESTILO "GATO TROLL": en la lava y el agua vive un pez que salta muy alto,
         // hasta la altura de las lomas. Antes salen burbujas: se salta de la loma al
@@ -113,6 +100,14 @@ public static partial class GeneradorEscenas
         HerramientasEscena.CrearGema("Gema agua 4", TipoElemento.Agua, new Vector2(14.25f, 7.4f), gemas);
         HerramientasEscena.CrearBloqueSorpresa("Bloque sorpresa izquierdo", new Vector2(-14.25f, 9.7f), 1f, trampas);
         HerramientasEscena.CrearBloqueSorpresa("Bloque sorpresa derecho", new Vector2(14.25f, 9.7f), -1f, trampas);
+
+        // TUTORIAL: Inti y Killa explican lo nuevo de este nivel con globos de diálogo.
+        HerramientasEscena.CrearTutorial(
+            new string[] { "Killa" },
+            new string[]
+            {
+            "Estas son cuerdas de charango: cada una suena distinto y nos lanza muy alto."
+            });
 
         string ruta = RutaNivel(5, 1);
         EditorSceneManager.SaveScene(escena, ruta);
@@ -149,7 +144,6 @@ public static partial class GeneradorEscenas
 
         // TRAMPA: púas escondidas entre la reja y el escalón; quien las conoce las salta.
         Transform trampas = HerramientasEscena.CrearGrupo("Trampas");
-        HerramientasEscena.CrearPuasOcultas("Piso tranquilo", 4f, 1.2f, suelo, true, trampas);
 
         Transform gemas = HerramientasEscena.CrearGrupo("Gemas");
         HerramientasEscena.CrearGema("Gema fuego 1", TipoElemento.Fuego, new Vector2(-11.5f, -2.4f), gemas);
@@ -172,12 +166,8 @@ public static partial class GeneradorEscenas
         // atrás), un enemigo junto a las puertas y puertas que se cambian.
         HerramientasEscena.CrearZonaControlesInvertidos("Neblina engañosa", new Vector2(-5.5f, -1.5f), new Vector2(3f, 4f), trampas);
         HerramientasEscena.CrearGemaQueHuye("Gema agua 3", TipoElemento.Agua, new Vector2(-8.5f, 3.5f), new Vector2(-10f, 2.5f), gemas);
-        HerramientasEscena.CrearBloqueInvisible("Bloque escondido", new Vector2(8f, 2.5f), new Vector2(1f, 0.5f), HerramientasEscena.colorSueloAiquile, escenario);
         // (El enemigo sorpresa que había en la salida se quitó: salía justo donde se
         // aterriza y no daba tiempo a esquivarlo. Regla de justicia.)
-
-        // MÁS TRAMPAS: una nube sobre el camino a las puertas suelta un rayo.
-        HerramientasEscena.CrearNubeAsesina("Nube del camino", new Vector2(10.5f, pisoDosYungas + 3.4f), pisoDosYungas, trampas);
 
         // ESTRUCTURA: sobre la salida hay dos balcones del pueblo. El de arriba se
         // rompe al pisarlo y guarda una gema; un bloque "?" tienta en el camino.
@@ -185,6 +175,14 @@ public static partial class GeneradorEscenas
         HerramientasEscena.CrearPlataformaQuebradiza("Balcon que se rompe", new Vector2(9f, 9.25f), new Vector2(2.4f, 0.5f), escenario);
         HerramientasEscena.CrearGema("Gema fuego 3", TipoElemento.Fuego, new Vector2(9f, 10.4f), gemas);
         HerramientasEscena.CrearBloqueSorpresa("Bloque sorpresa del balcon", new Vector2(11.3f, 9.7f), -1f, trampas);
+
+        // TUTORIAL: Inti y Killa explican lo nuevo de este nivel con globos de diálogo.
+        HerramientasEscena.CrearTutorial(
+            new string[] { "Inti" },
+            new string[]
+            {
+            "Las luces de la reja dicen qué cuerdas tocar y en qué orden. Para no tocar una, sáltala."
+            });
 
         string ruta = RutaNivel(5, 2);
         EditorSceneManager.SaveScene(escena, ruta);
@@ -252,14 +250,6 @@ public static partial class GeneradorEscenas
         // salida, y puertas que se cambian de lugar.
         HerramientasEscena.CrearZonaControlesInvertidos("Neblina engañosa izquierda", new Vector2(-5.3f, -1.5f), new Vector2(2f, 4f), trampas);
         HerramientasEscena.CrearZonaControlesInvertidos("Neblina engañosa derecha", new Vector2(9f, -1.5f), new Vector2(2f, 4f), trampas);
-        HerramientasEscena.CrearPisoQueSeCalienta("Salida que se inunda", TipoZona.Agua, -3.6f, 0.8f, pisoDosYungas, trampas);
-        HerramientasEscena.CrearPisoQueSeCalienta("Salida que se calienta", TipoZona.Lava, 3.6f, 0.8f, pisoDosYungas, trampas);
-
-        // PSICOLÓGICA: a la derecha, un "charco de agua" que es arena movediza.
-        HerramientasEscena.CrearArenaMovediza("Charco raro", 12.5f, 2f, suelo, trampas);
-
-        // MÁS TRAMPAS: una gema imán en el aire, sobre el muro central.
-        HerramientasEscena.CrearGemaIman("Gema del concierto", TipoElemento.Fuego, new Vector2(0f, 5.5f), trampas);
 
         // ESTRUCTURA: una repisa en cada orilla, con una gema y un bloque "?" encima.
         // Se llega rebotando en la cuerda de la orilla.
@@ -269,6 +259,14 @@ public static partial class GeneradorEscenas
         HerramientasEscena.CrearGema("Gema agua 3", TipoElemento.Agua, new Vector2(14.15f, 4.4f), gemas);
         HerramientasEscena.CrearBloqueSorpresa("Bloque sorpresa izquierdo", new Vector2(-14.15f, 6.7f), 1f, trampas);
         HerramientasEscena.CrearBloqueSorpresa("Bloque sorpresa derecho", new Vector2(14.15f, 6.7f), -1f, trampas);
+
+        // TUTORIAL: Inti y Killa explican lo nuevo de este nivel con globos de diálogo.
+        HerramientasEscena.CrearTutorial(
+            new string[] { "Killa" },
+            new string[]
+            {
+            "Ahora la melodía es a dúo: yo tengo mis cuerdas y tú las tuyas. ¡Nos turnamos!"
+            });
 
         string ruta = RutaNivel(5, 3);
         EditorSceneManager.SaveScene(escena, ruta);
@@ -329,15 +327,6 @@ public static partial class GeneradorEscenas
         Transform trampas = HerramientasEscena.CrearGrupo("Trampas");
         HerramientasEscena.CrearZonaControlesInvertidos("Neblina engañosa", new Vector2(-7f, -1.5f), new Vector2(2.5f, 4f), trampas);
         HerramientasEscena.CrearGemaQueHuye("Gema agua 3", TipoElemento.Agua, new Vector2(-5.5f, 3.5f), new Vector2(-4f, 2.5f), gemas);
-        HerramientasEscena.CrearPuasOcultas("Piso tranquilo", 0.8f, 1f, suelo, true, trampas);
-        HerramientasEscena.CrearPisoQueSeCalienta("Salida que se calienta", TipoZona.Lava, 9.5f, 0.8f, pisoDosYungas, trampas);
-
-        // PSICOLÓGICA: una botella gris "de fuerza" sobre un piso agrietado: al
-        // tomarla, el que la toma pesa tanto que el piso se rompe.
-        HerramientasEscena.CrearPocionDePeso("Pocion de fuerza", new Vector2(-11.5f, 1.25f), new Vector2(2f, 0.5f), HerramientasEscena.colorSueloAiquile, trampas);
-
-        // MÁS TRAMPAS: una gema imán flotando sobre el camino del medio.
-        HerramientasEscena.CrearGemaIman("Gema de la serenata", TipoElemento.Agua, new Vector2(1f, 3.2f), trampas);
 
         // ESTRUCTURA: sobre la salida hay dos balcones del pueblo. El de arriba se
         // rompe al pisarlo y guarda una gema; un bloque "?" tienta en el camino.
@@ -345,6 +334,14 @@ public static partial class GeneradorEscenas
         HerramientasEscena.CrearPlataformaQuebradiza("Balcon que se rompe", new Vector2(9f, 9.25f), new Vector2(2.4f, 0.5f), escenario);
         HerramientasEscena.CrearGema("Gema fuego 3", TipoElemento.Fuego, new Vector2(9f, 10.4f), gemas);
         HerramientasEscena.CrearBloqueSorpresa("Bloque sorpresa del balcon", new Vector2(11.3f, 9.7f), -1f, trampas);
+
+        // TUTORIAL: Inti y Killa explican lo nuevo de este nivel con globos de diálogo.
+        HerramientasEscena.CrearTutorial(
+            new string[] { "Inti" },
+            new string[]
+            {
+            "Algunas cuerdas suenan solo de día y otras solo de noche. Hay que esperar el momento."
+            });
 
         string ruta = RutaNivel(5, 4);
         EditorSceneManager.SaveScene(escena, ruta);
@@ -405,14 +402,6 @@ public static partial class GeneradorEscenas
         // a cada uno en la salida, y puertas que se cambian de lugar.
         HerramientasEscena.CrearZonaControlesInvertidos("Neblina engañosa izquierda", new Vector2(-9f, -1.5f), new Vector2(2f, 4f), trampas);
         HerramientasEscena.CrearZonaControlesInvertidos("Neblina engañosa derecha", new Vector2(5.3f, -1.5f), new Vector2(2f, 4f), trampas);
-        HerramientasEscena.CrearPuasOcultas("Orilla tranquila izquierda", -13.2f, 0.8f, suelo, true, trampas);
-        HerramientasEscena.CrearPuasOcultas("Orilla tranquila derecha", 12.6f, 0.8f, suelo, true, trampas);
-        HerramientasEscena.CrearPisoQueSeCalienta("Salida que se inunda", TipoZona.Agua, -3.6f, 0.8f, pisoDosYungas, trampas);
-        HerramientasEscena.CrearPisoQueSeCalienta("Salida que se calienta", TipoZona.Lava, 3.6f, 0.8f, pisoDosYungas, trampas);
-        CambiarPuertasDeLugar(trampas);
-
-        // MÁS TRAMPAS: una nube sobre el centro.
-        HerramientasEscena.CrearNubeAsesina("Nube del gran concierto", new Vector2(0f, pisoDosYungas + 3.6f), pisoDosYungas, trampas);
 
         // ESTRUCTURA: una repisa en cada orilla, con una gema y un bloque "?" encima.
         // Se llega rebotando en la cuerda de la orilla.

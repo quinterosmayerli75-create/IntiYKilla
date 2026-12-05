@@ -50,6 +50,8 @@ public class TiempoLimite : MonoBehaviour
 
     private void OnGUI()
     {
+        // Tipografía del juego (Varela Round) para todos los textos de esta pantalla.
+        EstiloVisual.AplicarFuenteAlSkin();
         if (GestorNivel.Instancia != null && GestorNivel.Instancia.NivelTerminado == true)
         {
             return;

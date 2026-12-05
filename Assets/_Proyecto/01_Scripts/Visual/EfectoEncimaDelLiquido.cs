@@ -58,7 +58,13 @@ public class EfectoEncimaDelLiquido : MonoBehaviour
         raiz = objetoRaiz.transform;
         raiz.SetParent(transform.parent);
 
-        int cantidad = Mathf.Clamp(Mathf.CeilToInt(dibujoLiquido.bounds.size.x * piezasPorUnidad), 3, 60);
+        // El humo es más grande que las llamas o las gotas: va más espaciado.
+        float densidad = piezasPorUnidad;
+        if (tipoLiquido == TipoZona.Veneno)
+        {
+            densidad = piezasPorUnidad * 0.45f;
+        }
+        int cantidad = Mathf.Clamp(Mathf.CeilToInt(dibujoLiquido.bounds.size.x * densidad), 3, 40);
         for (int indice = 0; indice < cantidad; indice++)
         {
             GameObject objeto = new GameObject("Pieza " + (indice + 1));
@@ -169,10 +175,10 @@ public class EfectoEncimaDelLiquido : MonoBehaviour
         }
         else
         {
-            // Humo tóxico: sube despacio, se agranda y se desvanece.
-            pieza.vida = Random.Range(1.4f, 2f);
-            pieza.velocidad = new Vector2(Random.Range(-0.15f, 0.15f), Random.Range(0.55f, 0.85f));
-            pieza.tamano = Random.Range(0.25f, 0.38f);
+            // Humo tóxico: volutas chicas que suben poco y se desvanecen.
+            pieza.vida = Random.Range(1.1f, 1.5f);
+            pieza.velocidad = new Vector2(Random.Range(-0.1f, 0.1f), Random.Range(0.35f, 0.55f));
+            pieza.tamano = Random.Range(0.12f, 0.2f);
         }
     }
 
@@ -222,10 +228,10 @@ public class EfectoEncimaDelLiquido : MonoBehaviour
             pieza.posicion = pieza.posicion + pieza.velocidad * Time.deltaTime;
             float vaiven = Mathf.Sin(Time.time * 2f + pieza.fase) * 0.1f;
             forma.position = new Vector3(pieza.posicion.x + vaiven, pieza.posicion.y, 0f);
-            float tamanoHumo = pieza.tamano * (1f + progreso * 1.6f);
+            float tamanoHumo = pieza.tamano * (1f + progreso * 0.9f);
             forma.localScale = new Vector3(tamanoHumo, tamanoHumo * 0.8f, 1f);
             Color colorHumo = Color.Lerp(new Color(0.55f, 0.95f, 0.25f), new Color(0.3f, 0.45f, 0.1f), progreso);
-            colorHumo.a = 0.55f * Mathf.Sin(progreso * Mathf.PI);
+            colorHumo.a = 0.4f * Mathf.Sin(progreso * Mathf.PI);
             pieza.dibujo.color = colorHumo;
         }
     }

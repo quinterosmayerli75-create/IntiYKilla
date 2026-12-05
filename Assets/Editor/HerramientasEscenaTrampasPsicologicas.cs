@@ -40,15 +40,6 @@ public static partial class HerramientasEscena
         return tiempo;
     }
 
-    // Al perder en este nivel se vuelve a otra escena en vez de repetirlo.
-    public static VolverAlPerder CrearVolverAlPerder(string escenaDestino, string mensaje)
-    {
-        GameObject objeto = new GameObject("Volver al perder");
-        VolverAlPerder volver = objeto.AddComponent<VolverAlPerder>();
-        volver.Configurar(escenaDestino, mensaje);
-        return volver;
-    }
-
     // ---------- Objetos de ayuda disfrazados ----------
 
     // Igual a una hoja trampolín, pero lanza contra las púas del techo. La pista:
