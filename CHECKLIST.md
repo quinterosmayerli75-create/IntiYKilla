@@ -169,6 +169,7 @@ Marca cada tarea con [x] al terminarla. Orden según el cronograma del GDD. Plaz
 ## Semana 7: pruebas y publicación (9 – 15 dic)
 - [ ] Poner `modoPruebaTodoAbierto` en false en GestorProgreso (ahora todo está desbloqueado para probar)
 - [ ] Pruebas con al menos 3 parejas de jugadores y corrección de errores
+- [x] Build para Windows (.exe) con el menú "Inti y Killa > Crear .exe para Windows" (`ConstructorDelJuego`)
 - [ ] Build WebGL optimizada
 - [ ] Página en itch.io con capturas, descripción y créditos
 - [ ] Preparar la presentación para la defensa
