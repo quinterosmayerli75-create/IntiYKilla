@@ -1166,6 +1166,9 @@ public static partial class GeneradorEscenas
             "Los bloques rojizos se rompen al pisarlos: ¡crúzalos sin detenerte!"
             });
 
+        // TRAMPAS JUSTAS: siempre avisan antes (burbujas, temblor, sombra, ojos o un "?").
+        HerramientasEscena.CrearCriaturaQueSalta("Bicho del veneno", 6f, pisoTres, TipoZona.Veneno, 3.4f, trampas);
+
         string ruta = RutaNivel(1, 5);
         EditorSceneManager.SaveScene(escena, ruta);
         return ruta;
@@ -1256,8 +1259,15 @@ public static partial class GeneradorEscenas
         HerramientasEscena.CrearGema("Gema fuego 3", TipoElemento.Fuego, new Vector2(-9.2f, 5.5f), gemas);
 
         Transform puertas = HerramientasEscena.CrearGrupo("Puertas");
-        HerramientasEscena.CrearPuertaSalida("Puerta fuego", TipoElemento.Fuego, new Vector2(-13.2f, pisoAlto), puertas);
-        HerramientasEscena.CrearPuertaSalida("Puerta agua", TipoElemento.Agua, new Vector2(-10.5f, pisoAlto), puertas);
+        // SUBIDA: las puertas están arriba, en un mirador. Se llega por un escalón
+        // flotante (con una gema) y un farol que lo alumbra.
+        Transform subida = HerramientasEscena.CrearGrupo("Subida a las puertas");
+        HerramientasEscena.CrearPlataforma("Escalon de la subida", new Vector2(-6.5f, 7.35f - 0.25f), new Vector2(2.4f, 0.5f), colorSueloMina, subida);
+        HerramientasEscena.CrearPlataforma("Mirador de las puertas", new Vector2(-12f, 10.2f - 0.25f), new Vector2(5f, 0.5f), colorSueloMina, subida);
+        HerramientasEscena.CrearFarol("Farol de la subida", new Vector2(-6.5f, 10f), 3.5f, subida);
+        HerramientasEscena.CrearGema("Gema agua 3", TipoElemento.Agua, new Vector2(-6.5f, 8.25f), subida);
+        HerramientasEscena.CrearPuertaSalida("Puerta fuego", TipoElemento.Fuego, new Vector2(-13.2f, 10.2f), puertas);
+        HerramientasEscena.CrearPuertaSalida("Puerta agua", TipoElemento.Agua, new Vector2(-10.5f, 10.2f), puertas);
 
         GameObject inti = HerramientasEscena.CrearInti(new Vector2(-11.5f, suelo));
         GameObject killa = HerramientasEscena.CrearKilla(new Vector2(-13.5f, suelo));
@@ -1277,6 +1287,9 @@ public static partial class GeneradorEscenas
             "La mina está oscura. Si mantengo S, mi luz crece y hace aparecer los cristales.",
             "Entonces tú alumbras quieto y yo cruzo. ¡No te muevas!"
             });
+
+        // TRAMPAS JUSTAS: siempre avisan antes (burbujas, temblor, sombra, ojos o un "?").
+        HerramientasEscena.CrearCriaturaQueSalta("Bicho del veneno", -1f, pisoAlto, TipoZona.Veneno, 3.4f, trampas);
 
         string ruta = RutaNivel(2, 1);
         EditorSceneManager.SaveScene(escena, ruta);
@@ -1339,8 +1352,16 @@ public static partial class GeneradorEscenas
         HerramientasEscena.CrearGema("Gema agua 2", TipoElemento.Agua, new Vector2(4f, -1.4f), gemas);
 
         Transform puertas = HerramientasEscena.CrearGrupo("Puertas");
-        HerramientasEscena.CrearPuertaSalida("Puerta fuego", TipoElemento.Fuego, new Vector2(-12.2f, pisoDos), puertas);
-        HerramientasEscena.CrearPuertaSalida("Puerta agua", TipoElemento.Agua, new Vector2(-10.4f, pisoDos), puertas);
+        // SUBIDA: desde la punta derecha del piso 2 se trepa por dos escalones
+        // flotantes hasta el mirador de las puertas, lejos del murciélago.
+        Transform subida = HerramientasEscena.CrearGrupo("Subida a las puertas");
+        HerramientasEscena.CrearPlataforma("Escalon 1 de la subida", new Vector2(6.8f, 5.9f - 0.25f), new Vector2(2.4f, 0.5f), colorSueloMina, subida);
+        HerramientasEscena.CrearPlataforma("Escalon 2 de la subida", new Vector2(3.2f, 8.8f - 0.25f), new Vector2(2.4f, 0.5f), colorSueloMina, subida);
+        HerramientasEscena.CrearPlataforma("Mirador de las puertas", new Vector2(-3f, 10.4f - 0.25f), new Vector2(5f, 0.5f), colorSueloMina, subida);
+        HerramientasEscena.CrearFarol("Farol de la subida", new Vector2(3f, 11.2f), 4f, subida);
+        HerramientasEscena.CrearGema("Gema fuego 3", TipoElemento.Fuego, new Vector2(3.2f, 9.7f), subida);
+        HerramientasEscena.CrearPuertaSalida("Puerta fuego", TipoElemento.Fuego, new Vector2(-4.3f, 10.4f), puertas);
+        HerramientasEscena.CrearPuertaSalida("Puerta agua", TipoElemento.Agua, new Vector2(-1.7f, 10.4f), puertas);
 
         GameObject inti = HerramientasEscena.CrearInti(new Vector2(-12.2f, suelo));
         GameObject killa = HerramientasEscena.CrearKilla(new Vector2(-10.8f, suelo));
@@ -1354,6 +1375,9 @@ public static partial class GeneradorEscenas
             {
             "La vagoneta solo avanza mientras alguien pisa un botón. Uno viaja y el otro empuja."
             });
+
+        // TRAMPAS JUSTAS: siempre avisan antes (burbujas, temblor, sombra, ojos o un "?").
+        HerramientasEscena.CrearBloqueSorpresa("Bloque sorpresa", new Vector2(-4.6f, pisoDos + 3.9f), -1f, trampas);
 
         string ruta = RutaNivel(2, 2);
         EditorSceneManager.SaveScene(escena, ruta);
@@ -1418,8 +1442,15 @@ public static partial class GeneradorEscenas
 
         // Tras el eclipse los poderes quedan cambiados: entran por la puerta del poder que tengan.
         Transform puertas = HerramientasEscena.CrearGrupo("Puertas");
-        HerramientasEscena.CrearPuertaSalida("Puerta fuego", TipoElemento.Fuego, new Vector2(-9.6f, pisoFinal), puertas);
-        HerramientasEscena.CrearPuertaSalida("Puerta agua", TipoElemento.Agua, new Vector2(-13f, pisoFinal), puertas);
+        // SUBIDA: un escalón junto a la orilla del río de lava (se salta desde la
+        // tierra firme) y, más arriba, el mirador de las puertas.
+        Transform subida = HerramientasEscena.CrearGrupo("Subida a las puertas");
+        HerramientasEscena.CrearPlataforma("Escalon de la subida", new Vector2(-8f, 7.35f - 0.25f), new Vector2(2.4f, 0.5f), colorSueloMina, subida);
+        HerramientasEscena.CrearPlataforma("Mirador de las puertas", new Vector2(-12f, 10.2f - 0.25f), new Vector2(4f, 0.5f), colorSueloMina, subida);
+        HerramientasEscena.CrearFarol("Farol de la subida", new Vector2(-8f, 10f), 3.5f, subida);
+        HerramientasEscena.CrearGema("Gema fuego 4", TipoElemento.Fuego, new Vector2(-8f, 8.25f), subida);
+        HerramientasEscena.CrearPuertaSalida("Puerta fuego", TipoElemento.Fuego, new Vector2(-11f, 10.2f), puertas);
+        HerramientasEscena.CrearPuertaSalida("Puerta agua", TipoElemento.Agua, new Vector2(-13f, 10.2f), puertas);
 
         GameObject inti = HerramientasEscena.CrearInti(new Vector2(-11f, suelo));
         GameObject killa = HerramientasEscena.CrearKilla(new Vector2(-13f, suelo));
@@ -1437,6 +1468,9 @@ public static partial class GeneradorEscenas
             {
             "¡Una caja pesada! Si la empujamos juntos hasta la marca amarilla, podemos subir por ella."
             });
+
+        // TRAMPAS JUSTAS: siempre avisan antes (burbujas, temblor, sombra, ojos o un "?").
+        HerramientasEscena.CrearBloqueSorpresa("Bloque sorpresa", new Vector2(-2f, pisoFinal + 4.4f), 1f, trampas);
 
         string ruta = RutaNivel(2, 3);
         EditorSceneManager.SaveScene(escena, ruta);
@@ -1505,8 +1539,15 @@ public static partial class GeneradorEscenas
         HerramientasEscena.CrearGema("Gema agua 2", TipoElemento.Agua, new Vector2(2f, 7f), gemas);
 
         Transform puertas = HerramientasEscena.CrearGrupo("Puertas");
-        HerramientasEscena.CrearPuertaSalida("Puerta fuego", TipoElemento.Fuego, new Vector2(-13f, pisoDos), puertas);
-        HerramientasEscena.CrearPuertaSalida("Puerta agua", TipoElemento.Agua, new Vector2(-11f, pisoDos), puertas);
+        // SUBIDA: un escalón junto a la pared izquierda y, más arriba, el mirador
+        // de las puertas (por encima del vuelo del murciélago).
+        Transform subida = HerramientasEscena.CrearGrupo("Subida a las puertas");
+        HerramientasEscena.CrearPlataforma("Escalon de la subida", new Vector2(-13.5f, 7.35f - 0.25f), new Vector2(2f, 0.5f), colorSueloMina, subida);
+        HerramientasEscena.CrearPlataforma("Mirador de las puertas", new Vector2(-8.5f, 10.2f - 0.25f), new Vector2(4f, 0.5f), colorSueloMina, subida);
+        HerramientasEscena.CrearFarol("Farol de la subida", new Vector2(-11f, 11f), 3.5f, subida);
+        HerramientasEscena.CrearGema("Gema agua 3", TipoElemento.Agua, new Vector2(-13.5f, 8.25f), subida);
+        HerramientasEscena.CrearPuertaSalida("Puerta fuego", TipoElemento.Fuego, new Vector2(-7.5f, 10.2f), puertas);
+        HerramientasEscena.CrearPuertaSalida("Puerta agua", TipoElemento.Agua, new Vector2(-9.5f, 10.2f), puertas);
 
         GameObject inti = HerramientasEscena.CrearInti(new Vector2(-13.5f, suelo));
         GameObject killa = HerramientasEscena.CrearKilla(new Vector2(-9.8f, suelo));
@@ -1522,6 +1563,9 @@ public static partial class GeneradorEscenas
             {
             "Con esta palanca, la vagoneta va y viene sola. ¡Súbete primero, Killa!"
             });
+
+        // TRAMPAS JUSTAS: siempre avisan antes (burbujas, temblor, sombra, ojos o un "?").
+        HerramientasEscena.CrearCriaturaQueSalta("Bicho del veneno", -2.5f, pisoDos, TipoZona.Veneno, 3.4f, trampas);
 
         string ruta = RutaNivel(2, 4);
         EditorSceneManager.SaveScene(escena, ruta);
@@ -1609,6 +1653,9 @@ public static partial class GeneradorEscenas
         HerramientasEscena.AgregarLuzPersonaje(killa);
 
         HerramientasEscena.CrearCamaraCooperativa(camaraPrincipal, inti.transform, killa.transform);
+
+        // TRAMPAS JUSTAS: siempre avisan antes (burbujas, temblor, sombra, ojos o un "?").
+        HerramientasEscena.CrearCriaturaQueSalta("Bicho del hueco", -1.4f, pisoDos, TipoZona.CristalesSal, 4.6f, trampas);
 
         string ruta = RutaNivel(2, 5);
         EditorSceneManager.SaveScene(escena, ruta);

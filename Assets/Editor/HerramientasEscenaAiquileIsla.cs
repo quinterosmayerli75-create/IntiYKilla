@@ -32,7 +32,7 @@ public static partial class HerramientasEscena
         GameObject cuerda = new GameObject(nombre);
         cuerda.transform.SetParent(padre);
         cuerda.transform.position = new Vector3(centroX, alturaPiso + 0.2f, 0f);
-        cuerda.transform.localScale = new Vector3(ancho, 0.14f, 1f);
+        cuerda.transform.localScale = new Vector3(ancho, 0.24f, 1f);
 
         SpriteRenderer dibujo = cuerda.AddComponent<SpriteRenderer>();
         dibujo.sprite = spriteCuadrado;
@@ -43,8 +43,57 @@ public static partial class HerramientasEscena
         CrearDecoracion(nombre + " clavija 1", spriteCuadrado, new Vector2(centroX - ancho / 2f - 0.1f, alturaPiso + 0.2f), new Vector2(0.15f, 0.4f), colorClavija, 2, false, padre);
         CrearDecoracion(nombre + " clavija 2", spriteCuadrado, new Vector2(centroX + ancho / 2f + 0.1f, alturaPiso + 0.2f), new Vector2(0.15f, 0.4f), colorClavija, 2, false, padre);
 
+        // Para que cada nota se reconozca de lejos: un haz de luz de su color que
+        // sube de la cuerda y, arriba, una insignia redonda con una nota musical.
+        Color colorNota = CuerdaCharango.ObtenerColorNota(nota);
+        GameObject haz = CrearDecoracion(nombre + " haz", spriteResplandor, new Vector2(centroX, alturaPiso + 1.1f), new Vector2(1.6f, 2.6f), new Color(colorNota.r, colorNota.g, colorNota.b, 0.45f), 1, false, padre);
+        GameObject insignia = new GameObject(nombre + " insignia");
+        insignia.transform.SetParent(padre);
+        insignia.transform.position = new Vector3(centroX, alturaPiso + 1.9f, 0f);
+        GameObject aro = CrearDecoracion("Aro", spriteDisco, new Vector2(centroX, alturaPiso + 1.9f), new Vector2(0.86f, 0.86f), Color.white, 5, false, insignia.transform);
+        GameObject circulo = CrearDecoracion("Color", spriteDisco, new Vector2(centroX, alturaPiso + 1.9f), new Vector2(0.7f, 0.7f), colorNota, 6, false, insignia.transform);
+
+        Font fuente = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        GameObject simbolo = new GameObject("Nota");
+        simbolo.transform.SetParent(insignia.transform);
+        simbolo.transform.position = new Vector3(centroX, alturaPiso + 1.9f, -0.1f);
+        TextMesh textoNota = simbolo.AddComponent<TextMesh>();
+        textoNota.text = "♪";
+        textoNota.font = fuente;
+        textoNota.fontSize = 64;
+        textoNota.characterSize = 0.09f;
+        textoNota.anchor = TextAnchor.MiddleCenter;
+        textoNota.color = new Color(1f, 1f, 1f, 0.95f);
+        MeshRenderer renderizadorNota = simbolo.GetComponent<MeshRenderer>();
+        renderizadorNota.sharedMaterial = fuente.material;
+        renderizadorNota.sortingOrder = 7;
+
+        // Las cuerdas de día o de noche lo dicen debajo de la insignia.
+        if (momento != MomentoCuerda.Siempre)
+        {
+            GameObject etiqueta = new GameObject("Momento");
+            etiqueta.transform.SetParent(insignia.transform);
+            etiqueta.transform.position = new Vector3(centroX, alturaPiso + 1.25f, -0.1f);
+            TextMesh textoMomento = etiqueta.AddComponent<TextMesh>();
+            textoMomento.text = "DE NOCHE";
+            if (momento == MomentoCuerda.SoloDeDia)
+            {
+                textoMomento.text = "DE DÍA";
+            }
+            textoMomento.font = fuente;
+            textoMomento.fontSize = 48;
+            textoMomento.characterSize = 0.05f;
+            textoMomento.anchor = TextAnchor.MiddleCenter;
+            textoMomento.color = Color.white;
+            MeshRenderer renderizadorMomento = etiqueta.GetComponent<MeshRenderer>();
+            renderizadorMomento.sharedMaterial = fuente.material;
+            renderizadorMomento.sortingOrder = 7;
+        }
+
         CuerdaCharango componente = cuerda.AddComponent<CuerdaCharango>();
         componente.Configurar(nota, momento, new Vector2(ancho, 0.45f));
+        SpriteRenderer[] adornos = new SpriteRenderer[] { haz.GetComponent<SpriteRenderer>(), circulo.GetComponent<SpriteRenderer>(), aro.GetComponent<SpriteRenderer>() };
+        componente.ConfigurarAdornos(adornos, insignia.transform);
     }
 
     // Barras que se abren con la melodía, y arriba una luz por nota.

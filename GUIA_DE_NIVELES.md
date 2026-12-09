@@ -62,43 +62,43 @@ Mundo de aprendizaje: no hay trampas sorpresa. Los globos de diálogo explican c
 1. Crucen el veneno por los bloques rojizos **sin detenerse** (se rompen al pisarlos).
 2. Killa pisa el botón de abajo; Inti sube y usa la palanca para dejar la compuerta abierta.
 3. Eclipses en los pisos 1 y 2 para cruzar el río de lava y el de agua.
-4. Piso 3: uno pisa el botón de la derecha; el otro salta el veneno y los cristales y enciende la palanca final.
+4. Piso 3: uno pisa el botón de la derecha; el otro salta el veneno (de ahí salta un bicho: esperen las burbujas) y los cristales, y enciende la palanca final.
 
 ## Mundo 2 · Minas de Potosí
 
-Tampoco hay trampas sorpresa: la dificultad está en la luz, las vagonetas y los saltos.
+Pocas trampas y siempre con aviso: la dificultad está en la luz, las vagonetas y los saltos. Al final de cada nivel, **las puertas están arriba**: hay que trepar por escalones flotantes (cada uno con una gema).
 
 **2-1 La luz de Inti**
 1. Los cristales solo existen dentro de la luz de Inti. **Inti mantiene S** (luz grande) y se queda quieto mientras Killa cruza.
 2. Crucen el veneno juntos por los cristales, Inti adelante.
 3. Inti espera junto a la lava alumbrando: Killa sube por los escalones de cristal y enciende la palanca de la repisa (abre el paso de Inti).
-4. Arriba cruzan otro veneno por cristales, igual que al principio, y llegan a las puertas.
+4. Arriba cruzan otro veneno por cristales (un bicho salta del veneno: esperen las burbujas). Después suben por el escalón al mirador de las puertas.
 
 **2-2 Vagonetas**
 1. Killa se sube a la vagoneta; Inti pisa el botón izquierdo y la vagoneta va y viene.
 2. Killa se baja a la derecha. Inti sigue pisando hasta que la vagoneta vuelve, y se sube.
 3. Killa pisa el botón de la derecha (junto a la pared, con farol) y lleva a Inti.
-4. Suban cuando la roca que tiembla ya cayó. Crucen el piso 2 cuando el murciélago está en su extremo izquierdo.
+4. Suban cuando la roca que tiembla ya cayó. Desde la punta derecha del piso 2, trepen por los dos escalones flotantes hasta el mirador de las puertas (arriba a la izquierda).
 
 **2-3 Cajas pesadas**
 1. Los dos se paran a la izquierda de la caja y la empujan **juntos** hasta la marca amarilla.
 2. Suban por la caja al piso alto y pasen la roca después de que caiga.
 3. Suban al piso final. El que tiene el fuego cruza el río de lava cuando el murciélago va alto (en el centro).
-4. El otro va a la placa: eclipse. Entren por la puerta de su poder.
+4. El otro va a la placa: eclipse. Desde la orilla izquierda del río de lava suban al escalón y al mirador, y entren por la puerta de su poder.
 
 **2-4 Galerías oscuras**
 1. **Killa se sube primero a la vagoneta.**
 2. Inti usa la palanca (S): desde ahí la vagoneta va y viene sola.
 3. Killa se baja del otro lado; Inti espera que vuelva la vagoneta y salta encima.
 4. Inti alumbra el cristal del pozo para Killa. Suban cuando la roca ya cayó.
-5. Arriba crucen el veneno por los cristales con Inti alumbrando, y vayan a las puertas.
+5. Arriba crucen el veneno por los cristales con Inti alumbrando. Las puertas están arriba: suban por el escalón junto a la pared izquierda al mirador.
 
 **2-5 El corazón del Cerro Rico**
 1. Empujen la caja juntos hasta la marca y suban por ella.
 2. Pasen la roca cuando cayó y suban a la palanca: Inti la usa y enciende la vagoneta.
 3. Viajen en la vagoneta de uno en uno.
 4. Suban al piso 3 cuando el murciélago de arriba esté lejos.
-5. Inti alumbra los cristales (S) mientras Killa cruza, y los dos llegan a las puertas.
+5. Inti alumbra los cristales (S) mientras Killa cruza; del hueco sube un bicho: salten cuando ya bajó. Después, a las puertas.
 
 ## Mundo 3 · Yungas
 
@@ -108,13 +108,13 @@ Aparecen pocas trampas, siempre con aviso, y botones o palancas de "traición" (
 1. La niebla deja ver poco. Caminen a la derecha hasta la orilla del veneno y salten hacia arriba al primer tramo.
 2. Abajo, cada uno pisa el lado del charco que no le hace daño y salta el otro.
 3. Al llegar al tramo 4 hay un derrumbe que tiembla antes: esperen que caiga.
-4. Vuelta por arriba: la plataforma que se da vuelta tira a quien se queda encima; crúcela rápido.
+4. Vuelta por arriba: la plataforma que se da vuelta tira a quien se queda encima; crúcela rápido. Una nube se oscurece y suelta un rayo: pasen sin detenerse.
 
 **3-2 Lluvia en la montaña**
 1. La lluvia apaga a Inti: él cruza solo cuando **no llueve**, de techo en techo.
 2. Killa se para junto al charco y lo **congela** con ↓: así Inti lo cruza.
 3. Cada uno pisa el botón que abre la compuerta del otro.
-4. Suban sin quedarse quietos (el cóndor vigila arriba) y vayan a las puertas. Una de ellas es de mentira.
+4. Suban sin quedarse quietos (el cóndor vigila arriba; un bicho cae de las hojas si se detienen debajo) y vayan a las puertas. Una de ellas es de mentira.
 
 **3-3 Día y noche**
 1. Las plataformas doradas existen **de día** y las azules **de noche**. Salta cuando cambie la luz.
@@ -139,7 +139,7 @@ Aparecen pocas trampas, siempre con aviso, y botones o palancas de "traición" (
 **4-1 Ríos y lianas**
 1. Killa puede nadar: cruza por el río (su gema está abajo) y va a su puerta.
 2. Inti cruza por las lianas: **salta hacia la liana** para agarrarse y **salta otra vez** para soltarse cuando va hacia adelante.
-3. El atajo de piedra sobre el río se rompe: no lo uses. Hay neblina morada cerca de la salida y una puerta de mentira.
+3. El atajo de piedra sobre el río se rompe: no lo uses. Cuidado con el arbusto con ojos. En la salida hay una puerta de mentira: las verdaderas están arriba, en la copa. Suban en zigzag por las dos ramas flotantes.
 
 **4-2 Hojas trampolín**
 1. Las hojas de los costados te lanzan alto: suban hasta las ramas.
@@ -155,7 +155,7 @@ Aparecen pocas trampas, siempre con aviso, y botones o palancas de "traición" (
 1. ¡El río sube! Suban en zigzag **sin detenerse**.
 2. Salten el botón de traición bajo el techo.
 3. Piso 2: crucen cuando la serpiente sale de su extremo y sáltenla por encima.
-4. Inti usa la palanca (el compañero se aparta) y los dos suben al último piso.
+4. Inti usa la palanca (el compañero se aparta) y los dos suben al último piso. Un mono cae del árbol y el cartel "META" se cae: sigan caminando.
 
 **4-5 El corazón del Chapare**
 1. Inti por la lava y Killa por el agua hasta las hojas; suban a las ramas.
@@ -165,7 +165,7 @@ Aparecen pocas trampas, siempre con aviso, y botones o palancas de "traición" (
 
 ## Mundo 5 · Aiquile
 
-Las cuerdas de colores del suelo son notas: **rojo, naranja, amarillo, verde, celeste** (de grave a agudo). Caminar sobre una cuerda la toca (y te lanza hacia arriba); para no tocarla, sáltala. Los puntitos de la reja dicen qué tocar y en qué orden. Una nota equivocada reinicia la melodía.
+Las cuerdas de colores del suelo son notas: **rojo, naranja, amarillo, verde, celeste** (de grave a agudo). Cada una tiene encima un **haz de luz y una insignia ♪ de su color**; las que solo suenan de día o de noche lo dicen debajo. Caminar sobre una cuerda la toca (y te lanza hacia arriba); para no tocarla, sáltala. Los puntitos de la reja dicen qué tocar y en qué orden. Una nota equivocada reinicia la melodía.
 
 **5-1 Cuerdas de charango**
 1. En la lava y el agua vive un pez: espera las burbujas, que salte y caiga, y rebota en la cuerda de tu lado hasta la loma.
@@ -175,7 +175,7 @@ Las cuerdas de colores del suelo son notas: **rojo, naranja, amarillo, verde, ce
 **5-2 La puerta melódica**
 1. Melodía: **naranja, celeste, amarillo**.
 2. Inti toca la naranja, salta por encima de las otras hasta la celeste, la toca, vuelve y toca la amarilla: la reja se abre.
-3. Esperen que la piedra que rueda se quede quieta, suban al escalón y a la salida.
+3. Esperen que la piedra que rueda se quede quieta, suban al escalón y a la salida. Pasen bajo la nube sin detenerse.
 4. Opcional: los balcones de arriba tienen una gema (el de arriba se rompe) y un bloque "?".
 
 **5-3 Melodía a dúo**
@@ -192,14 +192,14 @@ Las cuerdas de colores del suelo son notas: **rojo, naranja, amarillo, verde, ce
 **5-5 El gran concierto**
 1. Salten sus botones de traición al empezar.
 2. Melodía: **rojo (Inti), verde (Killa, de día), naranja (Inti, de noche), celeste (Killa), amarillo (Inti), verde (Killa, de día)**.
-3. Rebotan a la salida y entran por la puerta de su color.
+3. Rebotan a la salida y entran por la puerta de su color (cuidado con la nube del centro).
 
 ## Mundo 6 · Isla del Sol
 
 **6-1 Eclipse eterno**
 1. Los poderes se cambian **solos** cada 9 segundos (hay una cuenta en pantalla).
 2. Cruza tu charco (lava si tienes fuego, agua si tienes agua) y **sal antes de que la cuenta llegue a 0**.
-3. Después del eclipse cruza el otro. Igual en el piso 2 (las piedras tiemblan y caen a los costados).
+3. Después del eclipse cruza el otro. Igual en el piso 2 (las piedras tiemblan y caen a los costados). Hay una nube sobre el piso 1.
 
 **6-2 Las escalinatas de Yumani**
 1. **Inti sube solo por la izquierda y Killa solo por la derecha.**
@@ -218,5 +218,6 @@ Las cuerdas de colores del suelo son notas: **rojo, naranja, amarillo, verde, ce
 
 **6-5 El gran final** (1 minuto)
 1. Hay que pisar **a la vez** los dos botones de los extremos, **3 veces**.
-2. Truco: salgan **justo después de un disparo** del Guardián y no se detengan; sigan hasta la pared, esperen el siguiente disparo y vuelvan al centro.
-3. Al vencerlo, suban por el escalón al altar. Las puertas se cambian de lugar: entren por la de su color.
+2. El Guardián dispara bolas de fuego y agua y, cada tres disparos, una **ráfaga de bombas moradas** que dañan a los dos. Con cada golpe se pone más rápido.
+3. Truco: **nunca se queden quietos**. Salgan justo después de un disparo, sigan hasta la pared, esperen moviéndose y vuelvan. Cada golpe al Guardián les devuelve los corazones.
+4. Al vencerlo, suban por el escalón al altar. Las puertas se cambian de lugar: entren por la de su color.

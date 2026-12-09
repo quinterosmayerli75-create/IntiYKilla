@@ -66,14 +66,21 @@ public static partial class GeneradorEscenas
         HerramientasEscena.CrearGema("Gema agua 2", TipoElemento.Agua, new Vector2(-12f, 0.9f), gemas);
 
         Transform puertas = HerramientasEscena.CrearGrupo("Puertas");
-        HerramientasEscena.CrearPuertaSalida("Puerta fuego", TipoElemento.Fuego, new Vector2(12f, pisoUnoYungas), puertas);
-        HerramientasEscena.CrearPuertaSalida("Puerta agua", TipoElemento.Agua, new Vector2(14f, pisoUnoYungas), puertas);
+        // SUBIDA: desde la salida se trepa en zigzag por dos ramas flotantes hasta
+        // la copa, donde están las puertas. Cada rama tiene una gema.
+        Transform subida = HerramientasEscena.CrearGrupo("Subida a las puertas");
+        CrearPisoTropico("Rama 1 de la subida", 9f, 2.4f, 2.65f, subida);
+        CrearPisoTropico("Rama 2 de la subida", 13.2f, 2.4f, 5.55f, subida);
+        CrearPisoTropico("Copa de las puertas", 9f, 4f, 8.45f, subida);
+        HerramientasEscena.CrearGema("Gema fuego 3", TipoElemento.Fuego, new Vector2(9f, 3.55f), subida);
+        HerramientasEscena.CrearGema("Gema agua 3", TipoElemento.Agua, new Vector2(13.2f, 6.45f), subida);
+        HerramientasEscena.CrearPuertaSalida("Puerta fuego", TipoElemento.Fuego, new Vector2(8f, 8.45f), puertas);
+        HerramientasEscena.CrearPuertaSalida("Puerta agua", TipoElemento.Agua, new Vector2(10f, 8.45f), puertas);
 
         GameObject inti = HerramientasEscena.CrearInti(new Vector2(-13f, suelo));
         GameObject killa = HerramientasEscena.CrearKilla(new Vector2(-11f, suelo));
         HerramientasEscena.CrearCamaraCooperativa(camaraPrincipal, inti.transform, killa.transform);
 
-        HerramientasEscena.CrearZonaControlesInvertidos("Neblina engañosa", new Vector2(11.6f, 1f), new Vector2(1.6f, 2.2f), trampas);
 
         // DESAFÍO: sobre el río flota un "atajo" que se rompe apenas alguien lo pisa.
         HerramientasEscena.CrearPlataformaQuebradiza("Atajo sobre el rio", new Vector2(0f, -1.25f), new Vector2(2f, 0.5f), trampas);
@@ -85,6 +92,9 @@ public static partial class GeneradorEscenas
             {
             "Salta hacia una liana para colgarte, y salta otra vez para soltarte cuando vaya hacia adelante."
             });
+
+        // TRAMPAS JUSTAS: siempre avisan antes (burbujas, temblor, sombra, ojos o un "?").
+        HerramientasEscena.CrearArbustoTrampa("Arbusto de la rama", -14.6f, pisoUnoYungas, trampas);
 
         string ruta = RutaNivel(4, 1);
         EditorSceneManager.SaveScene(escena, ruta);
@@ -293,6 +303,10 @@ public static partial class GeneradorEscenas
             {
             "¡El río está subiendo! Sube en zigzag y no te detengas."
             });
+
+        // TRAMPAS JUSTAS: siempre avisan antes (burbujas, temblor, sombra, ojos o un "?").
+        HerramientasEscena.CrearEnemigoQueCaeDelTecho("Mono que cae", new Vector2(-4f, pisoTresYungas + 2.8f), pisoTresYungas, new Color(0.72f, 0.48f, 0.26f), trampas);
+        HerramientasEscena.CrearCartelQueCae("Cartel de meta", "META", new Vector2(-1f, pisoCuatro + 3.4f), pisoCuatro, trampas);
 
         string ruta = RutaNivel(4, 4);
         EditorSceneManager.SaveScene(escena, ruta);

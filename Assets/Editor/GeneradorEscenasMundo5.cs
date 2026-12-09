@@ -184,6 +184,9 @@ public static partial class GeneradorEscenas
             "Las luces de la reja dicen qué cuerdas tocar y en qué orden. Para no tocar una, sáltala."
             });
 
+        // TRAMPAS JUSTAS: siempre avisan antes (burbujas, temblor, sombra, ojos o un "?").
+        HerramientasEscena.CrearNubeAsesina("Nube del camino", new Vector2(10.5f, pisoDosYungas + 3.4f), pisoDosYungas, trampas);
+
         string ruta = RutaNivel(5, 2);
         EditorSceneManager.SaveScene(escena, ruta);
         return ruta;
@@ -411,6 +414,9 @@ public static partial class GeneradorEscenas
         HerramientasEscena.CrearGema("Gema agua 3", TipoElemento.Agua, new Vector2(14.15f, 4.4f), gemas);
         HerramientasEscena.CrearBloqueSorpresa("Bloque sorpresa izquierdo", new Vector2(-14.15f, 6.7f), 1f, trampas);
         HerramientasEscena.CrearBloqueSorpresa("Bloque sorpresa derecho", new Vector2(14.15f, 6.7f), -1f, trampas);
+
+        // TRAMPAS JUSTAS: siempre avisan antes (burbujas, temblor, sombra, ojos o un "?").
+        HerramientasEscena.CrearNubeAsesina("Nube del gran concierto", new Vector2(0f, pisoDosYungas + 3.6f), pisoDosYungas, trampas);
 
         string ruta = RutaNivel(5, 5);
         EditorSceneManager.SaveScene(escena, ruta);

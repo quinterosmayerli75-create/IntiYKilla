@@ -22,10 +22,16 @@ public class GuardianEclipse : MonoBehaviour
     [SerializeField] private float aumentoDeVelocidadPorGolpe = 1.3f;
 
     [Header("Ataque")]
-    [SerializeField] private float segundosEntreDisparos = 1.4f;
+    [SerializeField] private float segundosEntreDisparos = 1.3f;
     [SerializeField] private float segundosDeVuelo = 0.95f;
     // Antes de cada disparo brilla del color de la bola (regla de justicia).
-    [SerializeField] private float segundosDeAviso = 0.5f;
+    [SerializeField] private float segundosDeAviso = 0.45f;
+    // Cada tantos disparos suelta además una ráfaga de bombas en abanico, que
+    // dañan a los dos: hay que escapar de verdad.
+    [SerializeField] private int disparosParaRafaga = 3;
+    [SerializeField] private int bombasPorRafaga = 3;
+    // Con cada golpe recibido dispara más seguido.
+    [SerializeField] private float aceleracionDeDisparosPorGolpe = 0.85f;
     [SerializeField] private float gravedadProyectil = 12f;
     [SerializeField] private Sprite spriteProyectil;
 
@@ -46,6 +52,7 @@ public class GuardianEclipse : MonoBehaviour
     private bool siguienteEsFuego = true;
     private bool botonesPisadosAntes = false;
     private bool estaVencido = false;
+    private int disparosHechos = 0;
 
     public int Vidas
     {
@@ -124,6 +131,8 @@ public class GuardianEclipse : MonoBehaviour
         vidas = vidas - 1;
         tiempoInvulnerable = segundosInvulnerable;
         velocidad = velocidad * aumentoDeVelocidadPorGolpe;
+        segundosEntreDisparos = Mathf.Max(1f, segundosEntreDisparos * aceleracionDeDisparosPorGolpe);
+        bombasPorRafaga = bombasPorRafaga + 1;
 
         if (vidas <= 0)
         {
@@ -131,9 +140,19 @@ public class GuardianEclipse : MonoBehaviour
             return;
         }
 
+        // Premio por el golpe: los dos recuperan sus corazones.
+        foreach (ControladorJugador jugador in jugadores)
+        {
+            if (jugador != null)
+            {
+                jugador.RecuperarCorazon();
+                jugador.RecuperarCorazon();
+            }
+        }
+
         if (GestorNivel.Instancia != null)
         {
-            GestorNivel.Instancia.MostrarAviso("¡Golpe al Guardián! Le quedan " + vidas + " vidas.", 2f);
+            GestorNivel.Instancia.MostrarAviso("¡Golpe al Guardián! Le quedan " + vidas + " vidas. Recuperan sus corazones.", 2f);
         }
     }
 
@@ -247,5 +266,35 @@ public class GuardianEclipse : MonoBehaviour
         ProyectilArco proyectil = objeto.AddComponent<ProyectilArco>();
         proyectil.Iniciar(new Vector2(velocidadX, velocidadY), gravedadProyectil, 0.3f, mensaje);
         proyectil.DaniarSoloAlContrarioDe(elementoDelDisparo);
+
+        disparosHechos = disparosHechos + 1;
+        if (disparosHechos % disparosParaRafaga == 0)
+        {
+            LanzarRafagaDeBombas();
+        }
+    }
+
+    // Bombas del eclipse: salen en abanico hacia arriba y caen por toda la arena.
+    // Son moradas (no son de fuego ni de agua) y dañan a cualquiera.
+    private void LanzarRafagaDeBombas()
+    {
+        for (int indice = 0; indice < bombasPorRafaga; indice++)
+        {
+            float reparto = (indice - (bombasPorRafaga - 1) / 2f);
+            float velocidadX = reparto * 2.2f + Random.Range(-0.5f, 0.5f);
+            float velocidadY = Random.Range(5.5f, 8f);
+
+            GameObject objeto = new GameObject("Bomba del Guardian");
+            objeto.transform.position = transform.position;
+            objeto.transform.localScale = new Vector3(0.5f, 0.5f, 1f);
+            SpriteRenderer dibujoBomba = objeto.AddComponent<SpriteRenderer>();
+            dibujoBomba.sprite = spriteProyectil;
+            dibujoBomba.color = new Color(0.55f, 0.2f, 0.85f);
+            dibujoBomba.sortingOrder = 9;
+
+            ProyectilArco bomba = objeto.AddComponent<ProyectilArco>();
+            bomba.Iniciar(new Vector2(velocidadX, velocidadY), gravedadProyectil, 0.28f, "Una bomba del eclipse alcanzó a {0}.");
+        }
+        GestorSonido.Reproducir(Sonido.Rayo, 0.6f);
     }
 }

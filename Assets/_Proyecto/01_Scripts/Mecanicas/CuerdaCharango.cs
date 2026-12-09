@@ -42,7 +42,14 @@ public class CuerdaCharango : MonoBehaviour
     // Para cuando haya sonido: la nota que suena al rebotar.
     [SerializeField] private AudioClip sonidoNota;
 
+    // Adornos del mismo color (haz de luz e insignia con la nota) para que cada
+    // cuerda se reconozca de lejos. Se apagan igual que la cuerda.
+    [SerializeField] private SpriteRenderer[] dibujosDelColor;
+    [SerializeField] private Transform insignia;
+
     private SpriteRenderer dibujo;
+    private float[] transparenciasOriginales;
+    private Vector3 escalaInsignia;
     private ControladorJugador[] jugadores;
     private Vector3 escalaNormal;
     private float tiempoVibrando = 0f;
@@ -58,6 +65,12 @@ public class CuerdaCharango : MonoBehaviour
         return coloresNotas[indice];
     }
 
+    public void ConfigurarAdornos(SpriteRenderer[] nuevosDibujos, Transform nuevaInsignia)
+    {
+        dibujosDelColor = nuevosDibujos;
+        insignia = nuevaInsignia;
+    }
+
     public void Configurar(int nuevaNota, MomentoCuerda nuevoMomento, Vector2 nuevoTamanoZona)
     {
         nota = nuevaNota;
@@ -70,6 +83,18 @@ public class CuerdaCharango : MonoBehaviour
         dibujo = GetComponent<SpriteRenderer>();
         jugadores = FindObjectsByType<ControladorJugador>();
         escalaNormal = transform.localScale;
+        if (dibujosDelColor != null)
+        {
+            transparenciasOriginales = new float[dibujosDelColor.Length];
+            for (int indice = 0; indice < dibujosDelColor.Length; indice++)
+            {
+                transparenciasOriginales[indice] = dibujosDelColor[indice].color.a;
+            }
+        }
+        if (insignia != null)
+        {
+            escalaInsignia = insignia.localScale;
+        }
     }
 
     public bool EstaActiva()
@@ -96,6 +121,7 @@ public class CuerdaCharango : MonoBehaviour
             color.a = 0.25f;
         }
         dibujo.color = color;
+        ActualizarAdornos(activa);
 
         if (activa == true)
         {
@@ -106,6 +132,29 @@ public class CuerdaCharango : MonoBehaviour
         tiempoVibrando = Mathf.Max(0f, tiempoVibrando - Time.deltaTime);
         float vibracion = 1f + Mathf.Sin(Time.time * 80f) * 0.6f * tiempoVibrando;
         transform.localScale = new Vector3(escalaNormal.x, escalaNormal.y * vibracion, escalaNormal.z);
+    }
+
+    private void ActualizarAdornos(bool activa)
+    {
+        if (dibujosDelColor != null && transparenciasOriginales != null)
+        {
+            for (int indice = 0; indice < dibujosDelColor.Length; indice++)
+            {
+                Color colorAdorno = dibujosDelColor[indice].color;
+                float transparencia = transparenciasOriginales[indice];
+                if (activa == false)
+                {
+                    transparencia = transparencia * 0.25f;
+                }
+                dibujosDelColor[indice].color = new Color(colorAdorno.r, colorAdorno.g, colorAdorno.b, transparencia);
+            }
+        }
+        // La insignia flota, y salta un poco al sonar la nota.
+        if (insignia != null)
+        {
+            float salto = 1f + tiempoVibrando * 0.8f;
+            insignia.localScale = escalaInsignia * salto;
+        }
     }
 
     private void RevisarJugadores()

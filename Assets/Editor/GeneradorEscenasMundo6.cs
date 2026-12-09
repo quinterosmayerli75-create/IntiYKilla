@@ -98,6 +98,9 @@ public static partial class GeneradorEscenas
             "Nunca te quedes en un charco cuando la cuenta se acaba."
             });
 
+        // TRAMPAS JUSTAS: siempre avisan antes (burbujas, temblor, sombra, ojos o un "?").
+        HerramientasEscena.CrearNubeAsesina("Nube del templo", new Vector2(11f, pisoUnoYungas + 3f), pisoUnoYungas, trampas);
+
         string ruta = RutaNivel(6, 1);
         EditorSceneManager.SaveScene(escena, ruta);
         return ruta;

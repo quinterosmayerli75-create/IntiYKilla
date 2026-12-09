@@ -106,6 +106,9 @@ public static partial class GeneradorEscenas
             "La niebla no deja ver lejos: avancen juntos y con calma. Para subir al primer tramo, salten desde la orilla, justo antes del veneno."
             });
 
+        // TRAMPAS JUSTAS: siempre avisan antes (burbujas, temblor, sombra, ojos o un "?").
+        HerramientasEscena.CrearNubeAsesina("Nube de lluvia", new Vector2(4.25f, pisoUnoYungas + 3.2f), pisoUnoYungas, trampas);
+
         string ruta = RutaNivel(3, 1);
         EditorSceneManager.SaveScene(escena, ruta);
         return ruta;
@@ -184,6 +187,9 @@ public static partial class GeneradorEscenas
             "La lluvia me apaga: tengo que cruzar bajo los techos cuando no llueve.",
             "Yo puedo congelar el agua con la flecha abajo. ¡Te hago un puente de hielo!"
             });
+
+        // TRAMPAS JUSTAS: siempre avisan antes (burbujas, temblor, sombra, ojos o un "?").
+        HerramientasEscena.CrearEnemigoQueCaeDelTecho("Bicho de las hojas", new Vector2(-1f, pisoDosYungas + 2.8f), pisoDosYungas, new Color(0.35f, 0.5f, 0.3f), trampas);
 
         string ruta = RutaNivel(3, 2);
         EditorSceneManager.SaveScene(escena, ruta);

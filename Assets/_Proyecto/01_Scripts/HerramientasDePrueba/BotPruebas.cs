@@ -1101,10 +1101,11 @@ public class BotPruebas : MonoBehaviour
         teclas.Remove(inti.habilidad);
 
         // Los dos saltan la gema regalada.
-        yield return Salto(inti, -11.8f);
+        // Suben por el escalón al mirador de las puertas.
+        yield return SubirEscalones(inti, new float[] { -8.4f, -7.4f }, new float[] { -7f, -10f }, new float[] { 7.35f, 10.2f });
         yield return Caminar(inti, -13.2f);
-        yield return Caminar(killa, -8.4f);
-        yield return Salto(killa, -10.5f);
+        yield return SubirEscalones(killa, new float[] { -8.4f, -7.4f }, new float[] { -7f, -10f }, new float[] { 7.35f, 10.2f });
+        yield return Caminar(killa, -10.5f);
     }
 
     // ---------- Mundo 2 ----------
@@ -1169,6 +1170,22 @@ public class BotPruebas : MonoBehaviour
         while (Mathf.Abs(murcielago.position.x - xExtremo) > 0.3f && Time.time < limite)
         {
             yield return null;
+        }
+    }
+
+    // Sube por escalones flotantes: para cada uno, se para en "desde", salta
+    // derecho y, ya por encima de "altura", se corre hasta "hasta".
+    private IEnumerator SubirEscalones(Personaje p, float[] desde, float[] hasta, float[] alturas)
+    {
+        for (int indice = 0; indice < desde.Length; indice++)
+        {
+            yield return Caminar(p, desde[indice]);
+            // Se queda quieto un momento en el piso: así el salto sale completo.
+            float limiteSuelo = Time.time + 2f;
+            while (p.control.EstaEnElSuelo() == false && Time.time < limiteSuelo) { yield return null; }
+            yield return new WaitForSeconds(0.2f);
+            // La altura se mide en el centro del personaje (unos 0,6 sobre los pies).
+            yield return SaltoRodeando(p, hasta[indice], alturas[indice] + 0.65f);
         }
     }
 
@@ -1392,16 +1409,15 @@ public class BotPruebas : MonoBehaviour
         yield return SaltoRodeando(inti, 3.8f, 3.05f);
         Log("Los dos pasaron la roca");
 
-        // Inti primero, porque su puerta está más lejos.
-        yield return EsperarMurcielagoEnExtremo("Murcielago", -7.5f);
-        yield return Caminar(inti, -0.5f);
-        yield return Salto(inti, -3.3f);
-        yield return Caminar(inti, -12.2f);
-        Log("Inti pasó al murciélago");
-
-        yield return EsperarMurcielagoEnExtremo("Murcielago", -7.5f);
-        yield return Caminar(killa, -6.6f);
-        yield return Salto(killa, -10.4f);
+        // Suben por los escalones de la derecha al mirador (lejos del murciélago).
+        float[] desde22 = new float[] { 4.5f, 5.8f, 2.4f };
+        float[] hasta22 = new float[] { 6.4f, 3.8f, -1f };
+        float[] alturas22 = new float[] { 5.9f, 8.8f, 10.4f };
+        yield return SubirEscalones(inti, desde22, hasta22, alturas22);
+        yield return Caminar(inti, -4.3f);
+        Log("Inti llegó al mirador");
+        yield return SubirEscalones(killa, desde22, hasta22, alturas22);
+        yield return Caminar(killa, -1.7f);
     }
 
     private IEnumerator RutaM2N3()
@@ -1449,9 +1465,16 @@ public class BotPruebas : MonoBehaviour
         Log("Eclipse: Inti=" + inti.control.Elemento + " Killa=" + killa.control.Elemento);
 
         // Con los poderes cambiados, cada uno entra por la puerta del poder que tiene.
+        float[] desde23 = new float[] { -9.7f, -8.9f };
+        float[] hasta23 = new float[] { -8.4f, -10.6f };
+        float[] alturas23 = new float[] { 7.35f, 10.2f };
+        yield return Caminar(inti, -10.5f);
+        yield return SubirEscalones(inti, desde23, hasta23, alturas23);
         yield return Caminar(inti, -13f);
         yield return Caminar(killa, -2f);
-        yield return Caminar(killa, -9.6f);
+        yield return Caminar(killa, -10.5f);
+        yield return SubirEscalones(killa, desde23, hasta23, alturas23);
+        yield return Caminar(killa, -11f);
     }
 
     private IEnumerator RutaM2N4()
@@ -1508,8 +1531,15 @@ public class BotPruebas : MonoBehaviour
         yield return Caminar(inti, -8f);
         yield return Salto(killa, -6f);
         teclas.Remove(inti.habilidad);
-        yield return Caminar(inti, -13f);
-        yield return Caminar(killa, -11f);
+        float[] desde24 = new float[] { -11.6f, -12.8f };
+        float[] hasta24 = new float[] { -13.2f, -9.8f };
+        float[] alturas24 = new float[] { 7.35f, 10.2f };
+        // Killa sube primero (quedó más cerca del escalón) y después Inti.
+        yield return Caminar(killa, -7f);
+        yield return SubirEscalones(inti, desde24, hasta24, alturas24);
+        yield return Caminar(inti, -7.5f);
+        yield return SubirEscalones(killa, desde24, hasta24, alturas24);
+        yield return Caminar(killa, -9.5f);
     }
 
     private IEnumerator RutaM2N5()
@@ -2371,7 +2401,13 @@ public class BotPruebas : MonoBehaviour
         yield return Caminar(killa, -9.9f);
         yield return Caminar(killa, 0f);
         yield return Caminar(killa, 9.9f);
-        yield return Salto(killa, 14f);
+        yield return Salto(killa, 13f);
+        // Sube en zigzag por las ramas hasta la copa de las puertas.
+        float[] desde41 = new float[] { 11.2f, 10f, 12.2f };
+        float[] hasta41 = new float[] { 9.8f, 12.6f, 10.4f };
+        float[] alturas41 = new float[] { 2.65f, 5.55f, 8.45f };
+        yield return SubirEscalones(killa, desde41, hasta41, alturas41);
+        yield return Caminar(killa, 10f);
         Log("Killa llegó a su puerta");
 
         // Inti cruza por las lianas.
@@ -2383,6 +2419,8 @@ public class BotPruebas : MonoBehaviour
         Log("Inti en la liana 2");
         yield return SoltarLianaHacia(inti, "Liana 2", 1f, 9.8f);
         yield return Salto(inti, 12f);
+        yield return SubirEscalones(inti, desde41, hasta41, alturas41);
+        yield return Caminar(inti, 8f);
     }
 
     private IEnumerator RutaM4N2()
@@ -2634,6 +2672,7 @@ public class BotPruebas : MonoBehaviour
                 }
             }
         }
+        if (modo == "salto") { yield return MedirSalto("Mundo1_Nivel1", -13f, -3.5f); yield return MedirSalto("Mundo2_Nivel1", -8.4f, 4.45f); }
         if (modo == "psicologicas") { yield return ProbarPiezasPsicologicas(); Log("FALLOS EN PIEZAS PSICOLÓGICAS: " + fallos); }
         if (modo == "desafio") { yield return ProbarPiezasDesafio(); Log("FALLOS EN PIEZAS DEL DESAFÍO: " + fallos); }
         if (modo == "reinicio") { yield return ProbarReinicios(); Log("FALLOS EN REINICIO: " + fallos); }
@@ -2669,6 +2708,22 @@ public class BotPruebas : MonoBehaviour
             if (GestorNivel.Instancia != null && (bool)Dato("reinicioEnCurso") == true) { resultado[0] = true; yield break; }
             yield return null;
         }
+    }
+
+    // Diagnóstico: cuánto sube un salto completo desde el piso, quieto.
+    private IEnumerator MedirSalto(string escena, float x, float piso)
+    {
+        yield return Cargar(escena);
+        Teletransportar(killa, x, piso + 0.7f);
+        yield return new WaitForSeconds(1f);
+        float inicio = killa.cuerpo.position.y;
+        bool enSuelo = killa.control.EstaEnElSuelo();
+        teclas.Add(killa.salto);
+        float maximo = inicio;
+        float limite = Time.time + 1.5f;
+        while (Time.time < limite) { maximo = Mathf.Max(maximo, killa.cuerpo.position.y); yield return null; }
+        teclas.Remove(killa.salto);
+        Log("SALTO en " + escena + ": inicio=" + inicio.ToString("F2") + " max=" + maximo.ToString("F2") + " subida=" + (maximo - inicio).ToString("F2") + " suelo=" + enSuelo);
     }
 
     private IEnumerator ProbarPiezasPsicologicas()
@@ -3224,14 +3279,14 @@ public class BotPruebas : MonoBehaviour
             // Cada bola cae donde estaba el jugador al lanzarla. Se sale justo después
             // de un disparo y se avanza siempre en la misma dirección: las bolas caen
             // detrás. En la pared se espera el siguiente disparo y se vuelve enseguida.
-            yield return EsperarDisparoDelGuardian(guardian);
+            yield return EsperarDisparoMoviendose(guardian);
             yield return CaminarJuntos(-6.6f, 6.6f);
             // El tramo que se envenena se salta.
             yield return SaltarJuntos(-10f, 10f);
             yield return CaminarJuntos(-12.5f, 12.5f);
             Log("En los botones t=" + Time.time.ToString("F2") + " desdeDisparo=" + guardian.SegundosDesdeDisparo.ToString("F2"));
             yield return CaminarJuntos(-14.2f, 14.2f);
-            yield return EsperarDisparoDelGuardian(guardian);
+            yield return EsperarDisparoMoviendose(guardian);
             yield return CaminarJuntos(-10f, 10f);
             yield return SaltarJuntos(-6.6f, 6.6f);
             yield return CaminarJuntos(-5f, 5f);
@@ -3260,6 +3315,31 @@ public class BotPruebas : MonoBehaviour
 
     // Va a la puerta de su poder según dónde estén las puertas AHORA (pueden
     // cambiarse de lugar cuando alguien se acerca).
+    // Mientras espera el disparo, cada uno se mueve de un lado a otro (quieto,
+    // las bolas apuntadas y las bombas lo alcanzan).
+    private IEnumerator EsperarDisparoMoviendose(GuardianEclipse guardian)
+    {
+        float limite = Time.time + 6f;
+        float cambio = 0f;
+        bool haciaAfuera = true;
+        while (guardian.SegundosDesdeDisparo < 0.5f && Time.time < limite) { yield return null; }
+        while (guardian.SegundosDesdeDisparo >= 0.5f && Time.time < limite)
+        {
+            if (Time.time > cambio)
+            {
+                cambio = Time.time + 0.35f;
+                haciaAfuera = !haciaAfuera;
+                Soltar(inti);
+                Soltar(killa);
+                teclas.Add(haciaAfuera ? inti.izquierda : inti.derecha);
+                teclas.Add(haciaAfuera ? killa.derecha : killa.izquierda);
+            }
+            yield return null;
+        }
+        Soltar(inti);
+        Soltar(killa);
+    }
+
     private IEnumerator EsperarDisparoDelGuardian(GuardianEclipse guardian)
     {
         float limite = Time.time + 6f;
