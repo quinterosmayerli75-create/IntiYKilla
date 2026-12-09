@@ -109,6 +109,13 @@ public static partial class GeneradorEscenas
             "Estas son cuerdas de charango: cada una suena distinto y nos lanza muy alto."
             });
 
+        // SORPRESAS: en niveles alternados hay trampas escondidas (pisos que cambian,
+        // púas, puertas que se mueven...). Son la sal del juego: se aprenden jugando.
+        HerramientasEscena.CrearPisoQueSeCalienta("Cima que se inunda", TipoZona.Agua, -4.2f, 1.2f, pisoAltoAiquile, trampas);
+        HerramientasEscena.CrearPisoQueSeCalienta("Cima que se calienta", TipoZona.Lava, 4.2f, 1.2f, pisoAltoAiquile, trampas);
+        HerramientasEscena.CrearArbustoTrampa("Arbusto de la loma izquierda", -14.6f, pisoDosYungas, trampas);
+        HerramientasEscena.CrearArbustoTrampa("Arbusto de la loma derecha", 14.6f, pisoDosYungas, trampas);
+
         string ruta = RutaNivel(5, 1);
         EditorSceneManager.SaveScene(escena, ruta);
         return ruta;
@@ -271,6 +278,13 @@ public static partial class GeneradorEscenas
             "Ahora la melodía es a dúo: yo tengo mis cuerdas y tú las tuyas. ¡Nos turnamos!"
             });
 
+        // SORPRESAS: en niveles alternados hay trampas escondidas (pisos que cambian,
+        // púas, puertas que se mueven...). Son la sal del juego: se aprenden jugando.
+        HerramientasEscena.CrearPisoQueSeCalienta("Salida que se inunda", TipoZona.Agua, -3.6f, 0.8f, pisoDosYungas, trampas);
+        HerramientasEscena.CrearPisoQueSeCalienta("Salida que se calienta", TipoZona.Lava, 3.6f, 0.8f, pisoDosYungas, trampas);
+        HerramientasEscena.CrearArenaMovediza("Charco raro", 12.5f, 2f, suelo, trampas);
+        HerramientasEscena.CrearGemaIman("Gema del concierto", TipoElemento.Fuego, new Vector2(0f, 5.5f), trampas);
+
         string ruta = RutaNivel(5, 3);
         EditorSceneManager.SaveScene(escena, ruta);
         return ruta;
@@ -417,6 +431,14 @@ public static partial class GeneradorEscenas
 
         // TRAMPAS JUSTAS: siempre avisan antes (burbujas, temblor, sombra, ojos o un "?").
         HerramientasEscena.CrearNubeAsesina("Nube del gran concierto", new Vector2(0f, pisoDosYungas + 3.6f), pisoDosYungas, trampas);
+
+        // SORPRESAS: en niveles alternados hay trampas escondidas (pisos que cambian,
+        // púas, puertas que se mueven...). Son la sal del juego: se aprenden jugando.
+        HerramientasEscena.CrearPuasOcultas("Orilla tranquila izquierda", -13.2f, 0.8f, suelo, true, trampas);
+        HerramientasEscena.CrearPuasOcultas("Orilla tranquila derecha", 12.6f, 0.8f, suelo, true, trampas);
+        HerramientasEscena.CrearPisoQueSeCalienta("Salida que se inunda", TipoZona.Agua, -3.6f, 0.8f, pisoDosYungas, trampas);
+        HerramientasEscena.CrearPisoQueSeCalienta("Salida que se calienta", TipoZona.Lava, 3.6f, 0.8f, pisoDosYungas, trampas);
+        CambiarPuertasDeLugar(trampas);
 
         string ruta = RutaNivel(5, 5);
         EditorSceneManager.SaveScene(escena, ruta);

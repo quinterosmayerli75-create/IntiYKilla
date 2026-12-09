@@ -150,6 +150,8 @@ Marca cada tarea con [x] al terminarla. Orden según el cronograma del GDD. Plaz
 - [x] Jefe final más difícil: dispara más seguido y lanza ráfagas de bombas; cada golpe cura a los jugadores
 - [x] Subida a las puertas con escalones flotantes en 2-1, 2-2, 2-3, 2-4 y 4-1
 - [x] Vuelven trampas justas (con aviso) en 1-5, 2-1 a 2-5, 3-1, 3-2, 4-1, 4-4, 5-2, 5-5 y 6-1
+- [x] Trampas sorpresa en niveles alternados (3-1, 3-3, 3-5, 4-2, 4-4, 5-1, 5-3, 5-5, 6-2, 6-4) y en el 2-5
+- [x] 4-1 con ruta alta opcional de ramas flotantes; paneles del HUD transparentes si tapan puertas o personajes
 
 ## Semana 5: Mundos 5 y 6 e interfaz (25 nov – 1 dic)
 - [x] Armar los niveles 5-1 a 5-5 con más trampas (Aiquile; traición en 5-4 y 5-5)

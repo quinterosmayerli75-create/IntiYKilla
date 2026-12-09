@@ -98,11 +98,12 @@ Pocas trampas y siempre con aviso: la dificultad está en la luz, las vagonetas 
 2. Pasen la roca cuando cayó y suban a la palanca: Inti la usa y enciende la vagoneta.
 3. Viajen en la vagoneta de uno en uno.
 4. Suban al piso 3 cuando el murciélago de arriba esté lejos.
-5. Inti alumbra los cristales (S) mientras Killa cruza; del hueco sube un bicho: salten cuando ya bajó. Después, a las puertas.
+5. Inti alumbra los cristales (S) mientras Killa cruza; del hueco sube un bicho: salten cuando ya bajó.
+6. Antes de las puertas hay un botón de traición (sáltenlo) y púas escondidas en el piso 1. Las puertas se cambian de lugar al acercarse: vayan a la de su color.
 
 ## Mundo 3 · Yungas
 
-Aparecen pocas trampas, siempre con aviso, y botones o palancas de "traición" (ayudan a uno pero castigan al otro).
+Desde aquí, **un nivel sí y otro no tiene trampas sorpresa** (pisos que se calientan, púas escondidas, puertas que se cambian de lugar, bloques invisibles...). Si algo te mata de la nada, ¡ya sabes dónde está la próxima vez! También hay botones o palancas de "traición" (ayudan a uno pero castigan al otro).
 
 **3-1 Camino en la niebla**
 1. La niebla deja ver poco. Caminen a la derecha hasta la orilla del veneno y salten hacia arriba al primer tramo.
@@ -139,7 +140,8 @@ Aparecen pocas trampas, siempre con aviso, y botones o palancas de "traición" (
 **4-1 Ríos y lianas**
 1. Killa puede nadar: cruza por el río (su gema está abajo) y va a su puerta.
 2. Inti cruza por las lianas: **salta hacia la liana** para agarrarse y **salta otra vez** para soltarse cuando va hacia adelante.
-3. El atajo de piedra sobre el río se rompe: no lo uses. Cuidado con el arbusto con ojos. En la salida hay una puerta de mentira: las verdaderas están arriba, en la copa. Suban en zigzag por las dos ramas flotantes.
+3. Opcional: por la izquierda hay una ruta alta de ramas flotantes con dos gemas y un bloque "?".
+4. El atajo de piedra sobre el río se rompe: no lo uses. Cuidado con el arbusto con ojos. En la salida hay una puerta de mentira: las verdaderas están arriba, en la copa. Suban en zigzag por las dos ramas flotantes.
 
 **4-2 Hojas trampolín**
 1. Las hojas de los costados te lanzan alto: suban hasta las ramas.

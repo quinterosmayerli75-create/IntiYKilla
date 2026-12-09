@@ -170,6 +170,11 @@ public static partial class GeneradorEscenas
         HerramientasEscena.CrearZonaControlesInvertidos("Neblina engañosa izquierda", new Vector2(-6f, 4.2f), new Vector2(3f, 2.4f), trampas);
         HerramientasEscena.CrearZonaControlesInvertidos("Neblina engañosa derecha", new Vector2(6f, 4.2f), new Vector2(3f, 2.4f), trampas);
 
+        // SORPRESAS: en niveles alternados hay trampas escondidas (pisos que cambian,
+        // púas, puertas que se mueven...). Son la sal del juego: se aprenden jugando.
+        HerramientasEscena.CrearPuasOcultas("Cima tranquila", 0f, 1.2f, pisoAltoAiquile, true, trampas);
+        HerramientasEscena.CrearGemaIman("Gema de la cima", TipoElemento.Fuego, new Vector2(0f, pisoAltoAiquile + 2.4f), trampas);
+
         string ruta = RutaNivel(6, 2);
         EditorSceneManager.SaveScene(escena, ruta);
         return ruta;
@@ -324,6 +329,13 @@ public static partial class GeneradorEscenas
 
         // MÁS TRAMPAS: púas de goma en el centro del suelo (parecen mortales).
         HerramientasEscena.CrearPuasDeGoma("Puas raras", 0f, 1.5f, suelo, trampas);
+
+        // SORPRESAS: en niveles alternados hay trampas escondidas (pisos que cambian,
+        // púas, puertas que se mueven...). Son la sal del juego: se aprenden jugando.
+        HerramientasEscena.CrearPisoQueSeCalienta("Rama que se inunda", TipoZona.Agua, -7f, 1.2f, pisoDosYungas, trampas);
+        HerramientasEscena.CrearPisoQueSeCalienta("Rama que se calienta", TipoZona.Lava, 7f, 1.2f, pisoDosYungas, trampas);
+        HerramientasEscena.CrearEnemigoSorpresa("Enemigo de la rama izquierda", new Vector2(-10f, pisoDosYungas), trampas);
+        HerramientasEscena.CrearEnemigoSorpresa("Enemigo de la rama derecha", new Vector2(10f, pisoDosYungas), trampas);
 
         string ruta = RutaNivel(6, 4);
         EditorSceneManager.SaveScene(escena, ruta);

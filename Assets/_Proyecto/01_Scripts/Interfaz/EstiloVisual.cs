@@ -130,6 +130,10 @@ public class EstiloVisual : MonoBehaviour
     // Panel con esquinas redondeadas y un borde fino.
     public static void DibujarPanel(Rect zona, Color relleno, Color borde, float radio)
     {
+        // Respeta la transparencia general (GUI.color), por ejemplo cuando el
+        // panel se aclara para no tapar una puerta.
+        relleno = relleno * GUI.color;
+        borde = borde * GUI.color;
         GUI.DrawTexture(zona, Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0f, relleno, 0f, radio);
         if (borde.a > 0f)
         {
@@ -163,7 +167,7 @@ public class EstiloVisual : MonoBehaviour
         Rect recorte = sprite.textureRect;
         Rect coordenadas = new Rect(recorte.x / textura.width, recorte.y / textura.height, recorte.width / textura.width, recorte.height / textura.height);
         Color anterior = GUI.color;
-        GUI.color = tinte;
+        GUI.color = tinte * anterior;
         GUI.DrawTextureWithTexCoords(zona, textura, coordenadas, true);
         GUI.color = anterior;
     }
@@ -178,11 +182,11 @@ public class EstiloVisual : MonoBehaviour
         Color anterior = GUI.color;
         if (lleno == true)
         {
-            GUI.color = new Color(1f, 0.3f, 0.38f);
+            GUI.color = new Color(1f, 0.3f, 0.38f) * anterior;
         }
         else
         {
-            GUI.color = new Color(0.35f, 0.25f, 0.4f, 0.9f);
+            GUI.color = new Color(0.35f, 0.25f, 0.4f, 0.9f) * anterior;
         }
         GUI.DrawTexture(zona, texturaCorazon, ScaleMode.ScaleToFit, true);
         GUI.color = anterior;

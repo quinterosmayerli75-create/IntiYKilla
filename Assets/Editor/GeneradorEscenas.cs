@@ -1657,6 +1657,12 @@ public static partial class GeneradorEscenas
         // TRAMPAS JUSTAS: siempre avisan antes (burbujas, temblor, sombra, ojos o un "?").
         HerramientasEscena.CrearCriaturaQueSalta("Bicho del hueco", -1.4f, pisoDos, TipoZona.CristalesSal, 4.6f, trampas);
 
+        // SORPRESAS: en niveles alternados hay trampas escondidas (pisos que cambian,
+        // púas, puertas que se mueven...). Son la sal del juego: se aprenden jugando.
+        HerramientasEscena.CrearBotonTraicion("Boton de la salida", new Vector2(7.2f, pisoTres), TipoCastigo.SalenPuas, trampas);
+        HerramientasEscena.CrearPuasOcultas("Piso tranquilo", 11f, 1.5f, pisoUno, true, trampas);
+        CambiarPuertasDeLugar(trampas);
+
         string ruta = RutaNivel(2, 5);
         EditorSceneManager.SaveScene(escena, ruta);
         return ruta;

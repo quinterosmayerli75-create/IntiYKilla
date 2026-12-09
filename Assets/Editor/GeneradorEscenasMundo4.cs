@@ -96,6 +96,18 @@ public static partial class GeneradorEscenas
         // TRAMPAS JUSTAS: siempre avisan antes (burbujas, temblor, sombra, ojos o un "?").
         HerramientasEscena.CrearArbustoTrampa("Arbusto de la rama", -14.6f, pisoUnoYungas, trampas);
 
+        // RUTA ALTA (opcional): ramas flotantes que suben por la izquierda, por encima
+        // de las lianas, hasta dos gemas. Llenan el cielo de la selva y premian al que
+        // se anima a trepar.
+        Transform ramasAltas = HerramientasEscena.CrearGrupo("Ramas altas");
+        CrearPisoTropico("Rama alta 1", -14f, 2f, 2.65f, ramasAltas);
+        CrearPisoTropico("Rama alta 2", -10.5f, 2.2f, 5.5f, ramasAltas);
+        CrearPisoTropico("Rama alta 3", -6.5f, 2.2f, 8f, ramasAltas);
+        CrearPisoTropico("Rama alta 4", -1.5f, 2.4f, 9.5f, ramasAltas);
+        HerramientasEscena.CrearGema("Gema fuego 4", TipoElemento.Fuego, new Vector2(-6.5f, 8.9f), ramasAltas);
+        HerramientasEscena.CrearGema("Gema agua 4", TipoElemento.Agua, new Vector2(-1.5f, 10.4f), ramasAltas);
+        HerramientasEscena.CrearBloqueSorpresa("Bloque sorpresa de la copa", new Vector2(-10.5f, 8.7f), 1f, ramasAltas);
+
         string ruta = RutaNivel(4, 1);
         EditorSceneManager.SaveScene(escena, ruta);
         return ruta;
@@ -176,6 +188,12 @@ public static partial class GeneradorEscenas
             {
             "¡Las hojas nos lanzan muy alto! Rebota para llegar a las ramas."
             });
+
+        // SORPRESAS: en niveles alternados hay trampas escondidas (pisos que cambian,
+        // púas, puertas que se mueven...). Son la sal del juego: se aprenden jugando.
+        HerramientasEscena.CrearPisoQueSeCalienta("Copa que se envenena izquierda", TipoZona.Veneno, -8.5f, 1.2f, pisoAlto, trampas);
+        HerramientasEscena.CrearPisoQueSeCalienta("Copa que se envenena derecha", TipoZona.Veneno, 8.5f, 1.2f, pisoAlto, trampas);
+        HerramientasEscena.CrearTrampolinCatapulta("Hoja del centro", 0f, 1.4f, suelo, pisoAlto - 0.5f, trampas);
 
         string ruta = RutaNivel(4, 2);
         EditorSceneManager.SaveScene(escena, ruta);
@@ -307,6 +325,11 @@ public static partial class GeneradorEscenas
         // TRAMPAS JUSTAS: siempre avisan antes (burbujas, temblor, sombra, ojos o un "?").
         HerramientasEscena.CrearEnemigoQueCaeDelTecho("Mono que cae", new Vector2(-4f, pisoTresYungas + 2.8f), pisoTresYungas, new Color(0.72f, 0.48f, 0.26f), trampas);
         HerramientasEscena.CrearCartelQueCae("Cartel de meta", "META", new Vector2(-1f, pisoCuatro + 3.4f), pisoCuatro, trampas);
+
+        // SORPRESAS: en niveles alternados hay trampas escondidas (pisos que cambian,
+        // púas, puertas que se mueven...). Son la sal del juego: se aprenden jugando.
+        HerramientasEscena.CrearPisoQueSeCalienta("Piso 2 que se envenena", TipoZona.Veneno, 4f, 1.2f, pisoDosYungas, trampas);
+        HerramientasEscena.CrearBloqueInvisible("Bloque escondido", new Vector2(5.8f, 8.3f), new Vector2(1f, 0.5f), HerramientasEscena.colorSueloTropico, escenario);
 
         string ruta = RutaNivel(4, 4);
         EditorSceneManager.SaveScene(escena, ruta);

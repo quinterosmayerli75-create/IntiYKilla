@@ -75,7 +75,7 @@ public static partial class GeneradorEscenas
         HerramientasEscena.CrearCharco("Lava del camino", TipoZona.Lava, -1.75f, 1.5f, pisoUnoYungas, trampas);
         HerramientasEscena.CrearCharco("Agua del camino", TipoZona.Agua, 4.25f, 1.5f, pisoUnoYungas, trampas);
         // TRAMPA: en la niebla parece la continuación del tramo siguiente.
-        HerramientasEscena.CrearPlataforma("Tramo de niebla", AlturaDeBloque(-0.55f, pisoTresYungas), new Vector2(1.1f, 0.5f), HerramientasEscena.colorSueloYungas, escenario);
+        HerramientasEscena.CrearSueloFalso("Tramo de niebla", AlturaDeBloque(-0.55f, pisoTresYungas), new Vector2(1.1f, 0.5f), HerramientasEscena.colorSueloYungas, escenario);
 
         Transform gemas = HerramientasEscena.CrearGrupo("Gemas");
         HerramientasEscena.CrearGema("Gema fuego 1", TipoElemento.Fuego, new Vector2(-1.75f, 1f), gemas);
@@ -271,6 +271,10 @@ public static partial class GeneradorEscenas
             "Las plataformas doradas solo existen de día y las azules solo de noche. ¡Salta cuando cambie la luz!"
             });
 
+        // SORPRESAS: en niveles alternados hay trampas escondidas (pisos que cambian,
+        // púas, puertas que se mueven...). Son la sal del juego: se aprenden jugando.
+        HerramientasEscena.CrearPisoQueSeCalienta("Piso que se envenena", TipoZona.Veneno, -2f, 1.2f, pisoUnoYungas, trampas);
+
         string ruta = RutaNivel(3, 3);
         EditorSceneManager.SaveScene(escena, ruta);
         return ruta;
@@ -427,6 +431,11 @@ public static partial class GeneradorEscenas
         GameObject inti = HerramientasEscena.CrearInti(new Vector2(11f, suelo));
         GameObject killa = HerramientasEscena.CrearKilla(new Vector2(9.5f, suelo));
         HerramientasEscena.CrearCamaraCooperativa(camaraPrincipal, inti.transform, killa.transform);
+
+        // SORPRESAS: en niveles alternados hay trampas escondidas (pisos que cambian,
+        // púas, puertas que se mueven...). Son la sal del juego: se aprenden jugando.
+        HerramientasEscena.CrearPisoQueSeCalienta("Piso que se inunda", TipoZona.Agua, 6f, 1.2f, pisoTresYungas, trampas);
+        CambiarPuertasDeLugar(trampas);
 
         string ruta = RutaNivel(3, 5);
         EditorSceneManager.SaveScene(escena, ruta);

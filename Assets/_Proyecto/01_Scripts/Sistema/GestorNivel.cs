@@ -517,8 +517,55 @@ public class GestorNivel : MonoBehaviour
         GUI.Label(new Rect(posicionX, posicionY, anchoAviso, altoTexto), avisoTemporal, estiloAviso);
     }
 
+    // Si una puerta o un personaje queda detrás de un panel del HUD, el panel se
+    // vuelve casi transparente para no taparlo.
+    private bool HayAlgoDetras(Rect zona, float escala)
+    {
+        Camera camara = Camera.main;
+        if (camara == null)
+        {
+            return false;
+        }
+        List<Vector3> puntos = new List<Vector3>();
+        foreach (PuertaSalida puerta in listaPuertas)
+        {
+            if (puerta != null)
+            {
+                puntos.Add(puerta.transform.position + new Vector3(0f, 1f, 0f));
+            }
+        }
+        foreach (ControladorJugador jugador in listaJugadores)
+        {
+            if (jugador != null)
+            {
+                puntos.Add(jugador.LimitesCuerpo.center);
+            }
+        }
+        foreach (Vector3 punto in puntos)
+        {
+            Vector3 enPantalla = camara.WorldToScreenPoint(punto);
+            Vector2 enHud = new Vector2(enPantalla.x / escala, altoReferenciaHud - enPantalla.y / escala);
+            Rect zonaAmpliada = new Rect(zona.x - 40f, zona.y - 40f, zona.width + 80f, zona.height + 80f);
+            if (zonaAmpliada.Contains(enHud) == true)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private void AplicarTransparencia(Rect zona, float escala)
+    {
+        float transparencia = 1f;
+        if (HayAlgoDetras(zona, escala) == true)
+        {
+            transparencia = 0.3f;
+        }
+        GUI.color = new Color(1f, 1f, 1f, transparencia);
+    }
+
     // Arriba a la izquierda: el mundo, el nombre del nivel, las gemas y las vidas.
-    private void DibujarPanelDelNivel()
+    private void DibujarPanelDelNivel(float escala)
     {
         GUIStyle estiloMundo = EstiloVisual.CrearEstilo(false, 22, EstiloVisual.colorDorado, TextAnchor.MiddleLeft);
         GUIStyle estiloNombre = EstiloVisual.CrearEstilo(true, 40, Color.white, TextAnchor.MiddleLeft);
@@ -528,6 +575,7 @@ public class GestorNivel : MonoBehaviour
         float anchoNombre = estiloNombre.CalcSize(new GUIContent(nombreCortoDelNivel)).x;
         float ancho = Mathf.Max(430f, anchoNombre + 48f);
         Rect panel = new Rect(margenHud, margenHud, ancho, 168f);
+        AplicarTransparencia(panel, escala);
         EstiloVisual.DibujarPanel(panel, EstiloVisual.colorPanel, EstiloVisual.colorBordePanel, 20f);
 
         float x = panel.x + 24f;
@@ -545,14 +593,16 @@ public class GestorNivel : MonoBehaviour
         EstiloVisual.DibujarCorazon(new Rect(x + 245f, filaY, 36f, 34f), true);
         GUI.Label(new Rect(x + 287f, filaY - 2f, 80f, 40f), "x" + vidasRestantes, estiloCuenta);
         GUI.Label(new Rect(x, panel.y + 138f, ancho, 26f), ObtenerTextoMuertes(), estiloChico);
+        GUI.color = Color.white;
     }
 
     // Arriba a la derecha: una tarjeta por personaje con su carita y sus corazones.
-    private void DibujarPanelDeJugadores(float anchoVirtual)
+    private void DibujarPanelDeJugadores(float anchoVirtual, float escala)
     {
         float anchoTarjeta = 250f;
         float x = anchoVirtual - margenHud - anchoTarjeta;
         float y = margenHud;
+        AplicarTransparencia(new Rect(x, y, anchoTarjeta, 162f), escala);
         string[] nombres = new string[] { "Inti", "Killa" };
         foreach (string nombre in nombres)
         {
@@ -591,6 +641,7 @@ public class GestorNivel : MonoBehaviour
             }
             y = y + 86f;
         }
+        GUI.color = Color.white;
     }
 
     // Ventana de victoria: estrellas, gemas, muertes y tiempo, y qué teclas usar.
@@ -649,8 +700,8 @@ public class GestorNivel : MonoBehaviour
         float anchoVirtual = Screen.width / escala;
         float altoVirtual = altoReferenciaHud;
 
-        DibujarPanelDelNivel();
-        DibujarPanelDeJugadores(anchoVirtual);
+        DibujarPanelDelNivel(escala);
+        DibujarPanelDeJugadores(anchoVirtual, escala);
 
         // La ayuda de controles va centrada abajo, sobre una franja oscura.
         GUIStyle estiloAyuda = EstiloVisual.CrearEstilo(false, 22, Color.white, TextAnchor.MiddleCenter);
