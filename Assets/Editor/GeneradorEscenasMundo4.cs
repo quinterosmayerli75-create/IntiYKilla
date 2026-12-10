@@ -46,7 +46,8 @@ public static partial class GeneradorEscenas
         float suelo = HerramientasEscena.alturaSuelo;
 
         Transform escenario = HerramientasEscena.CrearSueloYParedes(HerramientasEscena.colorSueloTropico);
-        CrearPisoTropico("Rama izquierda", -12f, 4f, pisoUnoYungas, escenario);
+        // Llega casi hasta la pared: en la punta se esconde el arbusto que muerde.
+        CrearPisoTropico("Rama izquierda", -12.8f, 5.6f, pisoUnoYungas, escenario);
         CrearPisoTropico("Salida", 13f, 4f, pisoUnoYungas, escenario);
 
         Transform trampas = HerramientasEscena.CrearGrupo("Trampas");

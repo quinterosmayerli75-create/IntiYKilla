@@ -139,10 +139,19 @@ public static partial class HerramientasEscena
         dibujo.color = new Color(0.95f, 0.95f, 1f, 0.9f);
         dibujo.sortingOrder = -2;
 
+        PonerDibujoDeEnemigo(nube, "Nube", 2.6f, false);
         NubeAsesina trampa = nube.AddComponent<NubeAsesina>();
         trampa.Configurar(alturaPiso);
         trampa.ConfigurarSpriteBase(spriteCuadrado);
         return trampa;
+    }
+
+    private static void CrearOjosDelArbusto(GameObject arbusto, float centroX, float alturaPiso)
+    {
+        GameObject ojoUno = CrearMarcaEnMundo("Ojo 1", arbusto.transform, new Vector2(centroX - 0.18f, alturaPiso + 0.5f), new Vector2(0.08f, 0.08f), new Color(1f, 0.9f, 0.3f));
+        GameObject ojoDos = CrearMarcaEnMundo("Ojo 2", arbusto.transform, new Vector2(centroX + 0.18f, alturaPiso + 0.5f), new Vector2(0.08f, 0.08f), new Color(1f, 0.9f, 0.3f));
+        ojoUno.GetComponent<SpriteRenderer>().sortingOrder = 5;
+        ojoDos.GetComponent<SpriteRenderer>().sortingOrder = 5;
     }
 
     // Arbusto de adorno con dos puntitos brillantes: la pista de que tiene ojos.
@@ -157,10 +166,13 @@ public static partial class HerramientasEscena
         dibujo.color = new Color(0.22f, 0.55f, 0.2f);
         dibujo.sortingOrder = 4;
 
-        GameObject ojoUno = CrearMarcaEnMundo("Ojo 1", arbusto.transform, new Vector2(centroX - 0.18f, alturaPiso + 0.5f), new Vector2(0.08f, 0.08f), new Color(1f, 0.9f, 0.3f));
-        GameObject ojoDos = CrearMarcaEnMundo("Ojo 2", arbusto.transform, new Vector2(centroX + 0.18f, alturaPiso + 0.5f), new Vector2(0.08f, 0.08f), new Color(1f, 0.9f, 0.3f));
-        ojoUno.GetComponent<SpriteRenderer>().sortingOrder = 5;
-        ojoDos.GetComponent<SpriteRenderer>().sortingOrder = 5;
+        // Con dibujo propio, los ojos ya vienen en la imagen (y parpadean).
+        AnimacionEnemigo animacion = PonerDibujoDeEnemigo(arbusto, "Arbusto", 1.6f, true);
+        PonerRitmo(animacion, 2.6f, 0.15f);
+        if (animacion == null)
+        {
+            CrearOjosDelArbusto(arbusto, centroX, alturaPiso);
+        }
 
         ArbustoTrampa trampa = arbusto.AddComponent<ArbustoTrampa>();
         trampa.ConfigurarSpriteBase(spriteCuadrado);
@@ -352,6 +364,16 @@ public static partial class HerramientasEscena
         return trampa;
     }
 
+    private static void CrearCaraDeLaCriatura(GameObject cuerpo, Color colorCuerpo)
+    {
+        GameObject ojoUno = CrearDibujoHijo("Ojo 1", cuerpo.transform, new Vector2(-0.15f, 0.12f), new Vector2(0.18f, 0.24f), Color.white, 9);
+        GameObject ojoDos = CrearDibujoHijo("Ojo 2", cuerpo.transform, new Vector2(0.15f, 0.12f), new Vector2(0.18f, 0.24f), Color.white, 9);
+        ojoUno.GetComponent<SpriteRenderer>().sprite = spriteCirculo;
+        ojoDos.GetComponent<SpriteRenderer>().sprite = spriteCirculo;
+        // Aleta de arriba: lo hace ver como un pez y no como una gema.
+        CrearDibujoHijo("Aleta", cuerpo.transform, new Vector2(0f, 0.45f), new Vector2(0.18f, 0.25f), colorCuerpo * 0.8f, 7);
+    }
+
     // Criatura que vive en un charco o un hueco y salta cuando hay alguien cerca.
     // alturaSuperficie: el borde de arriba del charco.
     public static CriaturaQueSalta CrearCriaturaQueSalta(string nombre, float centroX, float alturaSuperficie, TipoZona tipoCharco, float alturaDelSalto, Transform padre)
@@ -362,13 +384,16 @@ public static partial class HerramientasEscena
 
         // El color dice de qué charco sale: rojo de lava, azul de agua, verde de veneno.
         Color colorCuerpo = new Color(0.45f, 0.2f, 0.55f);
+        string imagenDelPez = "PezVeneno";
         if (tipoCharco == TipoZona.Lava)
         {
             colorCuerpo = new Color(0.85f, 0.25f, 0.05f);
+            imagenDelPez = "PezLava";
         }
         else if (tipoCharco == TipoZona.Agua)
         {
             colorCuerpo = new Color(0.1f, 0.3f, 0.75f);
+            imagenDelPez = "PezAgua";
         }
         else if (tipoCharco == TipoZona.Veneno)
         {
@@ -377,12 +402,13 @@ public static partial class HerramientasEscena
 
         GameObject cuerpo = CrearDibujoHijo("Criatura", criatura.transform, Vector2.zero, new Vector2(0.8f, 0.8f), colorCuerpo, 8);
         cuerpo.GetComponent<SpriteRenderer>().sprite = spriteCirculo;
-        GameObject ojoUno = CrearDibujoHijo("Ojo 1", cuerpo.transform, new Vector2(-0.15f, 0.12f), new Vector2(0.18f, 0.24f), Color.white, 9);
-        GameObject ojoDos = CrearDibujoHijo("Ojo 2", cuerpo.transform, new Vector2(0.15f, 0.12f), new Vector2(0.18f, 0.24f), Color.white, 9);
-        ojoUno.GetComponent<SpriteRenderer>().sprite = spriteCirculo;
-        ojoDos.GetComponent<SpriteRenderer>().sprite = spriteCirculo;
-        // Aleta de arriba: lo hace ver como un pez y no como una gema.
-        CrearDibujoHijo("Aleta", cuerpo.transform, new Vector2(0f, 0.45f), new Vector2(0.18f, 0.25f), colorCuerpo * 0.8f, 7);
+        // Con dibujo propio no hacen falta los ojos ni la aleta de respaldo.
+        AnimacionEnemigo animacion = PonerDibujoDeEnemigo(cuerpo, imagenDelPez, 1.25f, false);
+        PonerRitmo(animacion, 0.12f, 0.12f);
+        if (animacion == null)
+        {
+            CrearCaraDeLaCriatura(cuerpo, colorCuerpo);
+        }
 
         GameObject burbujas = new GameObject("Burbujas");
         burbujas.transform.SetParent(criatura.transform);

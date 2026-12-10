@@ -1289,6 +1289,7 @@ public static partial class HerramientasEscena
         dibujo.color = new Color(0.25f, 0.10f, 0.30f);
         dibujo.sortingOrder = 9;
 
+        PonerRitmo(PonerDibujoDeEnemigo(enemigo, "Diablillo", 1.2f, true), 0.2f, 0.2f);
         EnemigoSorpresa trampa = enemigo.AddComponent<EnemigoSorpresa>();
         trampa.ConfigurarSpriteBase(spriteCuadrado);
         return trampa;
@@ -1367,6 +1368,7 @@ public static partial class HerramientasEscena
         dibujo.color = new Color(0.75f, 0.35f, 0.95f);
         dibujo.sortingOrder = 8;
 
+        PonerRitmo(PonerDibujoDeEnemigo(murcielago, "Murcielago", 1.7f, false), 0.16f, 0.16f);
         EnemigoVolador volador = murcielago.AddComponent<EnemigoVolador>();
         volador.Configurar(TipoVuelo.Zigzag, amplitud, segundosPorVuelta);
         volador.ConfigurarMensaje("Un murciélago confundió a {0} con la cena.");
@@ -1387,6 +1389,7 @@ public static partial class HerramientasEscena
         dibujo.color = new Color(0.85f, 0.75f, 0.60f);
         dibujo.sortingOrder = 7;
 
+        PonerDibujoDeEnemigo(roca, "Roca", 1.15f, false);
         PeligroQueCae peligro = roca.AddComponent<PeligroQueCae>();
         peligro.Configurar(tamano, alturaPiso, segundosDeEspera);
         return peligro;

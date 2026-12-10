@@ -113,6 +113,7 @@ public static partial class HerramientasEscena
         dibujo.color = new Color(0.12f, 0.11f, 0.16f);
         dibujo.sortingOrder = 8;
 
+        PonerRitmo(PonerDibujoDeEnemigo(condor, "Condor", 2.6f, false), 0.3f, 0.25f);
         EnemigoEnPicada enemigo = condor.AddComponent<EnemigoEnPicada>();
         enemigo.Configurar(rangoHorizontal, rangoVertical);
         enemigo.ConfigurarMensaje("Un cóndor se llevó a {0} de paseo.");
@@ -133,7 +134,11 @@ public static partial class HerramientasEscena
         dibujo.sortingOrder = 7;
 
         // Una marca oscura para que se note que va girando.
-        CrearDibujoHijo("Marca", piedra.transform, new Vector2(0.2f, 0f), new Vector2(0.3f, 0.12f), new Color(0.25f, 0.22f, 0.20f), 8);
+        // (Con imagen propia no hace falta: las grietas ya muestran el giro.)
+        if (PonerDibujoDeEnemigo(piedra, "PiedraRedonda", 0.98f, false) == null)
+        {
+            CrearDibujoHijo("Marca", piedra.transform, new Vector2(0.2f, 0f), new Vector2(0.3f, 0.12f), new Color(0.25f, 0.22f, 0.20f), 8);
+        }
 
         PiedraRodante componente = piedra.AddComponent<PiedraRodante>();
         // Ruedan un 25 % más rápido que lo indicado: así presionan más (pedido del 23 nov).

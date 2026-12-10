@@ -143,6 +143,7 @@ public static partial class HerramientasEscena
         dibujo.color = new Color(1f, 0.85f, 0.10f);
         dibujo.sortingOrder = 8;
 
+        PonerRitmo(PonerDibujoDeEnemigo(avispa, "Avispa", 1.15f, false), 0.05f, 0.05f);
         EnemigoPerseguidor perseguidor = avispa.AddComponent<EnemigoPerseguidor>();
         perseguidor.Configurar(centroZona, tamanoZona, velocidad);
         perseguidor.ConfigurarMensaje("Una avispa picó a {0}. ¡Auch!");
@@ -161,6 +162,7 @@ public static partial class HerramientasEscena
         dibujo.color = new Color(0.95f, 0.92f, 0.85f);
         dibujo.sortingOrder = 8;
 
+        CambiarPosturaAlAvisar(PonerDibujoDeEnemigo(llama, "Llama", 1.6f, true));
         LanzadorProyectiles lanzador = llama.AddComponent<LanzadorProyectiles>();
         lanzador.Configurar(alcance, segundosEntreLanzamientos, spriteCirculo);
         lanzador.ConfigurarProyectil(new Color(0.85f, 0.95f, 0.80f), 0.35f, "La llama escupió a {0}. ¡Qué asco!");
@@ -172,6 +174,14 @@ public static partial class HerramientasEscena
         GameObject objeto = new GameObject("Eclipse automatico");
         CicloEclipse ciclo = objeto.AddComponent<CicloEclipse>();
         ciclo.Configurar(segundosEntreEclipses, spriteDisco, spriteResplandor);
+    }
+
+    private static void CrearOjosDelGuardian(GameObject guardian, Vector2 posicion)
+    {
+        GameObject ojoIzquierdo = CrearDecoracion("Ojo izquierdo", spriteCirculo, posicion + new Vector2(-0.4f, 0.2f), new Vector2(0.35f, 0.35f), new Color(1f, 0.3f, 0.2f), 9, false, guardian.transform);
+        GameObject ojoDerecho = CrearDecoracion("Ojo derecho", spriteCirculo, posicion + new Vector2(0.4f, 0.2f), new Vector2(0.35f, 0.35f), new Color(1f, 0.3f, 0.2f), 9, false, guardian.transform);
+        ojoIzquierdo.transform.position = new Vector3(posicion.x - 0.4f, posicion.y + 0.2f, 0f);
+        ojoDerecho.transform.position = new Vector3(posicion.x + 0.4f, posicion.y + 0.2f, 0f);
     }
 
     // El Guardián: un disco oscuro con una corona de luz, como un eclipse con ojos.
@@ -188,10 +198,13 @@ public static partial class HerramientasEscena
 
         GameObject corona = CrearDecoracion("Corona", spriteResplandor, posicion, new Vector2(4.2f, 4.2f), new Color(1f, 0.8f, 0.4f, 0.8f), 7, false, guardian.transform);
         corona.transform.position = new Vector3(posicion.x, posicion.y, 0f);
-        GameObject ojoIzquierdo = CrearDecoracion("Ojo izquierdo", spriteCirculo, posicion + new Vector2(-0.4f, 0.2f), new Vector2(0.35f, 0.35f), new Color(1f, 0.3f, 0.2f), 9, false, guardian.transform);
-        GameObject ojoDerecho = CrearDecoracion("Ojo derecho", spriteCirculo, posicion + new Vector2(0.4f, 0.2f), new Vector2(0.35f, 0.35f), new Color(1f, 0.3f, 0.2f), 9, false, guardian.transform);
-        ojoIzquierdo.transform.position = new Vector3(posicion.x - 0.4f, posicion.y + 0.2f, 0f);
-        ojoDerecho.transform.position = new Vector3(posicion.x + 0.4f, posicion.y + 0.2f, 0f);
+        // Con dibujo propio, la cara ya viene en la imagen; sin él, se le ponen ojos.
+        AnimacionEnemigo animacion = PonerDibujoDeEnemigo(guardian, "Guardian", 3.4f, false);
+        PonerRitmo(animacion, 0.4f, 0.4f);
+        if (animacion == null)
+        {
+            CrearOjosDelGuardian(guardian, posicion);
+        }
 
         GuardianEclipse componente = guardian.AddComponent<GuardianEclipse>();
         componente.Configurar(botonUno, botonDos, alSerVencido, spriteCirculo);

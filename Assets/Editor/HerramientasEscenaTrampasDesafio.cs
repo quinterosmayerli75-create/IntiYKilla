@@ -155,6 +155,7 @@ public static partial class HerramientasEscena
         dibujo.color = color;
         dibujo.sortingOrder = 8;
 
+        PonerRitmo(PonerDibujoDeEnemigo(enemigo, "Arana", 1.35f, false), 0.12f, 0.12f);
         EnemigoQueCaeDelTecho trampa = enemigo.AddComponent<EnemigoQueCaeDelTecho>();
         trampa.Configurar(alturaPiso);
         trampa.ConfigurarSpriteBase(spriteCuadrado);

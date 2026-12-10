@@ -2677,6 +2677,7 @@ public class BotPruebas : MonoBehaviour
                 }
             }
         }
+        if (modo == "enemigos") { yield return FotosDeLosEnemigos(); }
         if (modo == "animacion") { yield return FotosDeLaAnimacion(); }
         if (modo == "salto") { yield return MedirSalto("Mundo1_Nivel1", -13f, -3.5f); yield return MedirSalto("Mundo2_Nivel1", -8.4f, 4.45f); }
         if (modo == "psicologicas") { yield return ProbarPiezasPsicologicas(); Log("FALLOS EN PIEZAS PSICOLÓGICAS: " + fallos); }
@@ -2713,6 +2714,49 @@ public class BotPruebas : MonoBehaviour
         {
             if (GestorNivel.Instancia != null && (bool)Dato("reinicioEnCurso") == true) { resultado[0] = true; yield break; }
             yield return null;
+        }
+    }
+
+    // Una foto de cerca de cada clase de enemigo, en el nivel donde aparece.
+    private IEnumerator FotosDeLosEnemigos()
+    {
+        List<string> yaFotografiados = new List<string>();
+        for (int mundo = 2; mundo <= 6; mundo++)
+        {
+            for (int nivel = 1; nivel <= 5; nivel++)
+            {
+                yield return Cargar("Mundo" + mundo + "_Nivel" + nivel);
+                yield return new WaitForSeconds(0.6f);
+                foreach (AnimacionEnemigo animacion in FindObjectsByType<AnimacionEnemigo>())
+                {
+                    if (animacion == null)
+                    {
+                        continue;
+                    }
+                    SpriteRenderer original = animacion.GetComponent<SpriteRenderer>();
+                    SpriteRenderer copia = animacion.transform.Find("Dibujo animado").GetComponent<SpriteRenderer>();
+                    string clase = copia.sprite.name.Substring(0, copia.sprite.name.Length - 2);
+                    if (yaFotografiados.Contains(clase) == true)
+                    {
+                        continue;
+                    }
+                    yaFotografiados.Add(clase);
+                    // Algunos están escondidos hasta que atacan: se muestran para la foto.
+                    original.enabled = true;
+                    original.color = Color.white;
+                    copia.enabled = true;
+                    copia.color = Color.white;
+                    Camera camara = Camera.main;
+                    Vector3 lugar = camara.transform.position;
+                    float tamano = camara.orthographicSize;
+                    camara.transform.position = new Vector3(animacion.transform.position.x, animacion.transform.position.y, lugar.z);
+                    camara.orthographicSize = 2.6f;
+                    SacarFoto("enemigo_" + clase);
+                    camara.transform.position = lugar;
+                    camara.orthographicSize = tamano;
+                    Log("foto " + clase + " en " + mundo + "-" + nivel);
+                }
+            }
         }
     }
 

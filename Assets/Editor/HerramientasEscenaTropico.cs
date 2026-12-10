@@ -83,6 +83,7 @@ public static partial class HerramientasEscena
         dibujo.color = new Color(0.72f, 0.48f, 0.26f);
         dibujo.sortingOrder = 8;
 
+        CambiarPosturaAlAvisar(PonerDibujoDeEnemigo(mono, "Mono", 1.5f, true));
         LanzadorProyectiles lanzador = mono.AddComponent<LanzadorProyectiles>();
         lanzador.Configurar(alcance, segundosEntreLanzamientos * 0.8f, spriteCirculo);
         // Desde los árboles ven hacia abajo: tiran cocos a quien pasa por los pisos
@@ -104,6 +105,7 @@ public static partial class HerramientasEscena
         dibujo.color = new Color(0.72f, 0.85f, 0.15f);
         dibujo.sortingOrder = 8;
 
+        PonerRitmo(PonerDibujoDeEnemigo(serpiente, "Serpiente", 1.9f, true), 0.22f, 0.22f);
         EnemigoPatrulla patrulla = serpiente.AddComponent<EnemigoPatrulla>();
         patrulla.Configurar(limiteIzquierdo, limiteDerecho, velocidad);
         patrulla.ConfigurarMensaje("Una serpiente mordió a {0} en el tobillo.");
