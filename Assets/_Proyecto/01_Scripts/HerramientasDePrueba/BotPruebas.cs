@@ -789,10 +789,9 @@ public class BotPruebas : MonoBehaviour
         yield return Salto(inti, 1.8f);
         yield return Caminar(inti, 2.7f);
         yield return Salto(inti, 6f);
-        yield return Caminar(inti, 6.6f);
-        // Salta más lejos para no pisar el tramo falso.
-        yield return Salto(inti, 11.5f);
-        yield return new WaitForSeconds(3.5f);
+        // Su palanca abre la reja de Killa; después espera a que Killa abra la suya.
+        yield return Caminar(inti, 6.2f);
+        yield return TocarHabilidad(inti);
 
         // Salta la gema regalada.
         yield return Salto(killa, 4.2f);
@@ -810,9 +809,15 @@ public class BotPruebas : MonoBehaviour
         yield return Salto(killa, -1.8f);
         yield return Caminar(killa, -2.7f);
         yield return Salto(killa, -6f);
+        yield return Caminar(killa, -6.2f);
+        yield return TocarHabilidad(killa);
+        yield return new WaitForSeconds(1.5f);
+        yield return Caminar(inti, 6.6f);
+        yield return Salto(inti, 10.2f);
+        yield return Caminar(inti, 12.1f);
         yield return Caminar(killa, -6.6f);
         yield return Salto(killa, -10.2f);
-        yield return Caminar(killa, -11.5f);
+        yield return Caminar(killa, -12.1f);
     }
 
     private IEnumerator RutaN2()
@@ -2672,6 +2677,7 @@ public class BotPruebas : MonoBehaviour
                 }
             }
         }
+        if (modo == "animacion") { yield return FotosDeLaAnimacion(); }
         if (modo == "salto") { yield return MedirSalto("Mundo1_Nivel1", -13f, -3.5f); yield return MedirSalto("Mundo2_Nivel1", -8.4f, 4.45f); }
         if (modo == "psicologicas") { yield return ProbarPiezasPsicologicas(); Log("FALLOS EN PIEZAS PSICOLÓGICAS: " + fallos); }
         if (modo == "desafio") { yield return ProbarPiezasDesafio(); Log("FALLOS EN PIEZAS DEL DESAFÍO: " + fallos); }
@@ -2707,6 +2713,39 @@ public class BotPruebas : MonoBehaviour
         {
             if (GestorNivel.Instancia != null && (bool)Dato("reinicioEnCurso") == true) { resultado[0] = true; yield break; }
             yield return null;
+        }
+    }
+
+    // Fotos de cada postura, para revisar la animación a ojo.
+    private IEnumerator FotosDeLaAnimacion()
+    {
+        yield return Cargar("Mundo1_Nivel1");
+        yield return new WaitForSeconds(0.6f);
+        SacarFoto("anim_1_quieto");
+        teclas.Add(inti.izquierda);
+        teclas.Add(killa.derecha);
+        yield return new WaitForSeconds(0.3f);
+        for (int cuadro = 0; cuadro < 12; cuadro++)
+        {
+            SacarFoto("camina_" + cuadro.ToString("00"));
+            yield return null;
+            yield return new WaitForSeconds(0.05f);
+        }
+        teclas.Clear();
+        yield return new WaitForSeconds(0.4f);
+        teclas.Add(inti.salto);
+        teclas.Add(killa.salto);
+        yield return new WaitForSeconds(0.2f);
+        SacarFoto("anim_4_sube");
+        teclas.Clear();
+        while (inti.control.EstaEnElSuelo() == false) { yield return null; }
+        yield return new WaitForSeconds(0.05f);
+        SacarFoto("anim_5_aterriza");
+        foreach (string escena in new string[] { "Mundo5_Nivel2", "Mundo4_Nivel1", "Mundo2_Nivel2", "Mundo3_Nivel2" })
+        {
+            yield return Cargar(escena);
+            yield return new WaitForSeconds(1.5f);
+            SacarFoto("nivel_" + escena);
         }
     }
 
@@ -3368,7 +3407,20 @@ public class BotPruebas : MonoBehaviour
     {
         string carpeta = System.Environment.GetEnvironmentVariable("CAPTURA_SALIDA");
         if (carpeta == null || carpeta == "") { return; }
-        ScreenCapture.CaptureScreenshot(System.IO.Path.Combine(carpeta, nombre + ".png"));
+        // En modo batch no hay pantalla: la cámara dibuja en una textura y se guarda.
+        Camera camara = Camera.main;
+        RenderTexture lienzo = new RenderTexture(1600, 900, 24);
+        camara.targetTexture = lienzo;
+        camara.Render();
+        camara.targetTexture = null;
+        RenderTexture.active = lienzo;
+        Texture2D foto = new Texture2D(1600, 900, TextureFormat.RGB24, false);
+        foto.ReadPixels(new Rect(0f, 0f, 1600f, 900f), 0, 0);
+        foto.Apply();
+        RenderTexture.active = null;
+        System.IO.File.WriteAllBytes(System.IO.Path.Combine(carpeta, nombre + ".png"), foto.EncodeToPNG());
+        Destroy(foto);
+        lienzo.Release();
     }
 }
 

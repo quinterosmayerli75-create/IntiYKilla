@@ -340,9 +340,17 @@ public static partial class HerramientasEscena
             importador.textureCompression = TextureImporterCompression.Uncompressed;
             hayCambios = true;
         }
-        if (importador.mipmapEnabled == true)
+        // Los dibujos son mucho más grandes que como se ven en pantalla. Con
+        // mipmaps, Unity los achica suavemente; sin ellos salen dentados.
+        if (importador.mipmapEnabled == false)
         {
-            importador.mipmapEnabled = false;
+            importador.mipmapEnabled = true;
+            hayCambios = true;
+        }
+        // Un poco más nítido que el achicado normal, que sale algo borroso.
+        if (Mathf.Approximately(importador.mipMapBias, -0.5f) == false)
+        {
+            importador.mipMapBias = -0.5f;
             hayCambios = true;
         }
         if (importador.alphaIsTransparency == false)
@@ -983,6 +991,20 @@ public static partial class HerramientasEscena
         controlador.ConfigurarJugador(nombre, elemento, izquierda, derecha, saltar, habilidad);
         controlador.ConfigurarColoresDeLaImagen(imagenPersonaje != null);
         AgregarAura(jugador, elemento);
+        // Con imagen propia, el dibujo se anima: pasos, salto, aterrizaje, golpe...
+        if (imagenPersonaje != null)
+        {
+            AnimacionPersonaje animacion = jugador.AddComponent<AnimacionPersonaje>();
+            // Cadera medida en píxeles sobre cada imagen (desde arriba a la izquierda).
+            Vector2 caderaEnPixeles = new Vector2(94f, 475f);
+            if (nombre == "Killa")
+            {
+                caderaEnPixeles = new Vector2(101f, 451f);
+            }
+            Rect lienzo = imagenPersonaje.rect;
+            Vector2 cadera = new Vector2(caderaEnPixeles.x - imagenPersonaje.pivot.x, lienzo.height - caderaEnPixeles.y - imagenPersonaje.pivot.y) / imagenPersonaje.pixelsPerUnit;
+            animacion.ConfigurarPiezas(CargarImagenPersonaje(nombre + "_Cuerpo"), CargarImagenPersonaje(nombre + "_Pierna"), cadera);
+        }
 
         // Marca de identidad sobre la cabeza: solo hace falta en la forma de
         // respaldo, que cambia de color con el eclipse y dejaría de saberse quién

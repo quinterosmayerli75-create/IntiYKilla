@@ -153,6 +153,14 @@ Marca cada tarea con [x] al terminarla. Orden según el cronograma del GDD. Plaz
 - [x] Trampas sorpresa en niveles alternados (3-1, 3-3, 3-5, 4-2, 4-4, 5-1, 5-3, 5-5, 6-2, 6-4) y en el 2-5
 - [x] 4-1 con ruta alta opcional de ramas flotantes; paneles del HUD transparentes si tapan puertas o personajes
 
+## Ajustes del 10 dic (primera calificación de una compañera: 7/10)
+- [x] Formulario de Google para calificar el juego (`Herramientas/crear_formulario_google.gs`)
+- [x] Inti y Killa animados: piernas al caminar, respiración, salto, aterrizaje, golpe y polvo (`AnimacionPersonaje`, `PolvoDelPiso`; piezas recortadas con `Herramientas/separar_piernas.js`)
+- [x] Arte más nítido: las imágenes se achican con mipmaps
+- [x] 1-1 en equipo: la palanca de cada uno abre la reja del compañero
+- [x] Dibujos para compuertas y palancas (`Herramientas/dibujar_reja.js`)
+- [x] Corregido: en el 1-1 se podían trabar en la unión del piso de arriba
+
 ## Semana 5: Mundos 5 y 6 e interfaz (25 nov – 1 dic)
 - [x] Armar los niveles 5-1 a 5-5 con más trampas (Aiquile; traición en 5-4 y 5-5)
 - [x] Armar los niveles 6-1 a 6-5 (Isla del Sol; traición en 6-4; jefe en 6-5)
@@ -165,7 +173,7 @@ Marca cada tarea con [x] al terminarla. Orden según el cronograma del GDD. Plaz
 - [x] Guardado con PlayerPrefs
 
 ## Semana 6: arte y sonido (2 – 8 dic)
-- [ ] Animaciones finales de los personajes
+- [x] Animaciones finales de los personajes
 - [ ] Fondos con parallax de los 6 mundos
 - [x] Música por mundo y efectos de sonido (sintetizados con `Herramientas/generar_sonidos.js`: 24 efectos, 5 notas de charango y 7 canciones en estilo huayño, elegido entre 5 muestras; `GestorSonido`)
 - [x] Charcos que se distinguen de lejos: llamitas y chispas en la lava, gotitas en el agua y humo verde en el veneno (`EfectoEncimaDelLiquido`)

@@ -695,7 +695,7 @@ public static partial class GeneradorEscenas
 
         Camera camaraPrincipal = HerramientasEscena.CrearCamara(colorCieloFondo);
         HerramientasEscena.CrearLuzGlobal(new Color(1f, 0.93f, 0.86f), 1f);
-        HerramientasEscena.CrearGestorNivel("Suban hasta su puerta. Inti va por la izquierda y Killa por la derecha, y arriba se cruzan.");
+        HerramientasEscena.CrearGestorNivel("Suban hasta su puerta. Inti va por la izquierda y Killa por la derecha; arriba se cruzan y cada palanca (S / Flecha abajo) abre la reja del compañero.");
         HerramientasEscena.CrearFondoUyuni(0f);
 
         // Altura de cada piso: separados 3.25 unidades, un poco menos que el salto (3.8).
@@ -710,10 +710,8 @@ public static partial class GeneradorEscenas
         HerramientasEscena.CrearPlataforma("Piso 1 derecha", new Vector2(8f, pisoUno - mitadGrosor), new Vector2(6f, grosor), HerramientasEscena.colorSal, escenario);
         HerramientasEscena.CrearPlataforma("Piso 2 central", new Vector2(0f, pisoDos - mitadGrosor), new Vector2(6f, grosor), HerramientasEscena.colorSal, escenario);
         HerramientasEscena.CrearPlataforma("Piso 3 izquierda", new Vector2(-9f, pisoTres - mitadGrosor), new Vector2(8f, grosor), HerramientasEscena.colorSal, escenario);
-        // Piso 3 derecho, en tres tramos (sin trampas: el Mundo 1 enseña a jugar).
-        HerramientasEscena.CrearPlataforma("Piso 3 derecha", new Vector2(7.45f, pisoTres - mitadGrosor), new Vector2(4.9f, grosor), HerramientasEscena.colorSal, escenario);
-        HerramientasEscena.CrearPlataforma("Tramo de suelo", new Vector2(10.45f, pisoTres - mitadGrosor), new Vector2(1.1f, grosor), HerramientasEscena.colorSal, escenario);
-        HerramientasEscena.CrearPlataforma("Piso 3 derecha final", new Vector2(12f, pisoTres - mitadGrosor), new Vector2(2f, grosor), HerramientasEscena.colorSal, escenario);
+        // De una sola pieza: en la unión de dos plataformas el jugador se traba.
+        HerramientasEscena.CrearPlataforma("Piso 3 derecha", new Vector2(9f, pisoTres - mitadGrosor), new Vector2(8f, grosor), HerramientasEscena.colorSal, escenario);
 
         // Premio arriesgado: dos gemas sobre un bloque que se rompe, justo encima
         // del veneno. Quien se suba tiene que saltar enseguida o cae al charco.
@@ -744,8 +742,29 @@ public static partial class GeneradorEscenas
 
         // Cada puerta está en el lado contrario al que subió cada personaje.
         Transform puertas = HerramientasEscena.CrearGrupo("Puertas");
-        HerramientasEscena.CrearPuertaSalida("Puerta fuego", TipoElemento.Fuego, new Vector2(11.5f, pisoTres), puertas);
-        HerramientasEscena.CrearPuertaSalida("Puerta agua", TipoElemento.Agua, new Vector2(-11.5f, pisoTres), puertas);
+        HerramientasEscena.CrearPuertaSalida("Puerta fuego", TipoElemento.Fuego, new Vector2(12.1f, pisoTres), puertas);
+        HerramientasEscena.CrearPuertaSalida("Puerta agua", TipoElemento.Agua, new Vector2(-12.1f, pisoTres), puertas);
+
+        // EN EQUIPO: cada puerta tiene una reja, y la palanca que la abre está en
+        // el lado del COMPAÑERO. Desde el primer nivel, nadie termina solo.
+        Transform mecanismos = HerramientasEscena.CrearGrupo("Mecanismos");
+        Vector2 tamanoReja = new Vector2(0.7f, 4.5f);
+        Vector2 subirReja = new Vector2(0f, 4.6f);
+        float centroRejaY = pisoTres + tamanoReja.y / 2f;
+        PuertaMecanica rejaDeInti = HerramientasEscena.CrearPuertaMecanica("Reja de Inti", new Vector2(11.1f, centroRejaY), tamanoReja, subirReja, 1, mecanismos);
+        PuertaMecanica rejaDeKilla = HerramientasEscena.CrearPuertaMecanica("Reja de Killa", new Vector2(-11.1f, centroRejaY), tamanoReja, subirReja, 1, mecanismos);
+
+        // Cada reja lleva el tono de su dueño, para saber a quién le falta el paso.
+        rejaDeInti.GetComponent<SpriteRenderer>().color = new Color(1f, 0.78f, 0.5f);
+        rejaDeKilla.GetComponent<SpriteRenderer>().color = new Color(0.6f, 0.82f, 1f);
+
+        List<ObjetoActivable> abreRejaDeKilla = new List<ObjetoActivable>();
+        abreRejaDeKilla.Add(rejaDeKilla);
+        HerramientasEscena.CrearPalanca("Palanca de Inti", new Vector2(6.2f, pisoTres), abreRejaDeKilla, mecanismos);
+
+        List<ObjetoActivable> abreRejaDeInti = new List<ObjetoActivable>();
+        abreRejaDeInti.Add(rejaDeInti);
+        HerramientasEscena.CrearPalanca("Palanca de Killa", new Vector2(-6.2f, pisoTres), abreRejaDeInti, mecanismos);
 
         GameObject inti = HerramientasEscena.CrearInti(new Vector2(-1.5f, suelo));
         GameObject killa = HerramientasEscena.CrearKilla(new Vector2(1.5f, suelo));
@@ -755,13 +774,14 @@ public static partial class GeneradorEscenas
 
         // TUTORIAL: Inti y Killa explican lo nuevo de este nivel con globos de diálogo.
         HerramientasEscena.CrearTutorial(
-            new string[] { "Inti", "Killa", "Inti", "Killa" },
+            new string[] { "Inti", "Killa", "Inti", "Killa", "Inti" },
             new string[]
             {
             "¡Hola! Soy Inti, el fuego. Puedo caminar sobre la lava, pero el agua me apaga.",
             "Y yo soy Killa, el agua. Nado tranquila, pero la lava me quema. El veneno verde nos daña a los dos.",
             "Aguantamos dos golpes: si nos lastiman, perdemos un corazón y parpadeamos un momento.",
-            "Cada 3 gemas recuperamos un corazón. ¡Y si juntamos todas, ganamos una vida! Cada uno entra por la puerta de su color."
+            "Cada 3 gemas recuperamos un corazón. ¡Y si juntamos todas, ganamos una vida! Cada uno entra por la puerta de su color.",
+            "Arriba, mi palanca abre TU reja y la tuya abre la mía. Yo la uso con S y tú con la flecha abajo. ¡Nos necesitamos!"
             });
 
         string ruta = RutaNivel(1, 1);

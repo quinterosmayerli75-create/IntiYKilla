@@ -38,7 +38,8 @@ Mundo de aprendizaje: no hay trampas sorpresa. Los globos de diálogo explican c
 **1-1 Primeros pasos**
 1. Inti sube por la **izquierda** y Killa por la **derecha** (cada uno camina sobre su charco de la planta baja y salta el del otro).
 2. En el piso del medio se **cruzan** (salten el veneno verde): la puerta de cada uno está arriba, del lado contrario.
-3. Arriba, salten los cristales de sal y entren cada uno por la puerta de su color. Las gemas sobre el bloque rojizo del centro son un premio: ese bloque se rompe, salten rápido.
+3. Arriba, cada puerta tiene una reja y **la palanca la abre el compañero**: Inti usa la suya (S) y abre la de Killa; Killa usa la suya (↓) y abre la de Inti.
+4. Salten los cristales de sal y entren cada uno por la puerta de su color. Las gemas sobre el bloque rojizo del centro son un premio: ese bloque se rompe, salten rápido.
 
 **1-2 Botones y compuertas**
 1. Killa pisa su botón (derecha, abajo): se abre la compuerta de Inti.
