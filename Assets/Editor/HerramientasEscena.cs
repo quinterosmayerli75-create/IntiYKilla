@@ -923,8 +923,8 @@ public static partial class HerramientasEscena
         if (elemento == TipoElemento.Fuego)
         {
             nombreImagen = "PuertaFuego";
-            bisagraEnPixeles = 121f;
-            umbralEnPixeles = new Vector2(227f, 580f);
+            bisagraEnPixeles = 154f;
+            umbralEnPixeles = new Vector2(267f, 636f);
         }
 
         Sprite hoja = CargarImagenArte(carpetaSpritesNiveles, nombreImagen + "_Hoja");

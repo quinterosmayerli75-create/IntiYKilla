@@ -167,7 +167,7 @@ Marca cada tarea con [x] al terminarla. Orden según el cronograma del GDD. Plaz
 ## Ajustes del 11 dic
 - [x] Las puertas de salida se abren cuando llega su dueño, que entra y espera adentro; al ganar caminan al fondo y se cierran (`PuertaAnimada`, `Herramientas/separar_puertas.js`)
 - [x] La ventana de victoria espera a que terminen de entrar
-- [ ] Reemplazar `PuertaFuego.png`: tiene marca de agua de un banco de imágenes
+- [x] Puerta de fuego con dibujo propio (`Herramientas/dibujar_puerta_fuego.js`): la anterior tenía marca de agua de un banco de imágenes
 
 ## Semana 5: Mundos 5 y 6 e interfaz (25 nov – 1 dic)
 - [x] Armar los niveles 5-1 a 5-5 con más trampas (Aiquile; traición en 5-4 y 5-5)
