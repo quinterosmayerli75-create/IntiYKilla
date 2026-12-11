@@ -41,6 +41,26 @@ public class AuraElemento : MonoBehaviour
         chispas = nuevasChispas;
     }
 
+    // 1 = normal, 0 = invisible. Baja cuando el personaje está dentro de su puerta,
+    // para que el resplandor no tape el interior.
+    private float intensidad = 1f;
+
+    public void CambiarIntensidad(float nuevaIntensidad)
+    {
+        intensidad = nuevaIntensidad;
+    }
+
+    // Apaga el resplandor para siempre: el personaje ya cruzó su puerta.
+    public void Ocultar()
+    {
+        dibujoResplandor.enabled = false;
+        foreach (SpriteRenderer chispa in chispas)
+        {
+            chispa.enabled = false;
+        }
+        enabled = false;
+    }
+
     private void Awake()
     {
         jugador = GetComponent<ControladorJugador>();
@@ -83,7 +103,7 @@ public class AuraElemento : MonoBehaviour
     {
         float pulso = (Mathf.Sin(Time.time * velocidadPulso) + 1f) / 2f;
         float transparencia = Mathf.Lerp(transparenciaMinima, transparenciaMaxima, pulso);
-        dibujoResplandor.color = new Color(colorElemento.r, colorElemento.g, colorElemento.b, transparencia);
+        dibujoResplandor.color = new Color(colorElemento.r, colorElemento.g, colorElemento.b, transparencia * intensidad);
 
         // Después de un eclipse crece y vuelve poco a poco a su tamaño.
         float progreso = Mathf.Clamp01(tiempoDesdeElCambio / segundosDelCambio);

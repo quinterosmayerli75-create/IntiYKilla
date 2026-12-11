@@ -10,7 +10,8 @@
 //              - Saltar:   se estira hacia arriba; al caer se afina.
 //              - Aterrizar: se aplasta y rebota, con una nubecita de polvo.
 //              - Golpe:    tiembla.   - Liana: se balancea.
-//              - Ganar:    salta de alegría.
+//              - Puerta:   entra, espera adentro y al ganar camina al fondo.
+//              - Ganar:    salta de alegría (si no hay puerta animada).
 //              Todo se apoya en los PIES, para que nunca se despegue del piso.
 // Cómo funciona: la imagen original queda invisible (pero el controlador le
 //              sigue cambiando color, giro y parpadeo) y se dibuja una copia
@@ -58,6 +59,29 @@ public class AnimacionPersonaje : MonoBehaviour
     private bool estabaEnSuelo = true;
     private float velocidadDeCaida = 0f;
 
+    // Entrada en la puerta: 0 = afuera, 1 = parado en el umbral, 2 = ya cruzó.
+    private const float segundosHastaElUmbral = 0.4f;
+    private const float segundosHastaElFondo = 0.7f;
+    private float entrada = 0f;
+    private Vector3 lugarDeLaPuerta;
+    private bool puertaDisponible = false;
+    private bool debeCruzar = false;
+    private AuraElemento aura;
+
+    public bool YaCruzoLaPuerta
+    {
+        get { return entrada >= 2f; }
+    }
+
+    // PuertaAnimada lo llama en cada cuadro mientras la puerta está abierta para él.
+    // Si deja de llamarlo (se alejó o cambió de elemento), vuelve a salir solo.
+    public void EntrarEnPuerta(Vector3 lugar, bool cruzar)
+    {
+        lugarDeLaPuerta = lugar;
+        puertaDisponible = true;
+        debeCruzar = cruzar;
+    }
+
     private static Sprite spritePolvo;
 
     // Lo llama el generador de escenas con las piezas ya recortadas.
@@ -73,6 +97,7 @@ public class AnimacionPersonaje : MonoBehaviour
         controlador = GetComponent<ControladorJugador>();
         cuerpo = GetComponent<Rigidbody2D>();
         original = GetComponent<SpriteRenderer>();
+        aura = GetComponent<AuraElemento>();
 
         GameObject objeto = new GameObject("Dibujo animado");
         dibujo = objeto.transform;
@@ -115,7 +140,12 @@ public class AnimacionPersonaje : MonoBehaviour
 
     private void LateUpdate()
     {
-        copia.color = original.color;
+        bool estaEntrando = ActualizarEntrada();
+        // Al irse hacia el fondo se oscurece y se borra.
+        float visible = Mathf.Clamp01((2f - entrada) / 0.7f);
+        colorActual = original.color;
+        colorActual = new Color(colorActual.r * visible, colorActual.g * visible, colorActual.b * visible, colorActual.a * visible);
+        copia.color = colorActual;
         copia.enabled = original.enabled;
 
         float anchoMeta = 1f;
@@ -147,7 +177,16 @@ public class AnimacionPersonaje : MonoBehaviour
             altoMeta = 0.72f;
             anchoMeta = 1.18f;
         }
-        else if (GestorNivel.Instancia != null && GestorNivel.Instancia.NivelTerminado == true)
+        else if (estaEntrando == true)
+        {
+            // Da pasitos en el lugar mientras el dibujo avanza hacia la puerta.
+            fasePaso = fasePaso + Time.deltaTime * velocidadDePasos;
+            float pasito = Mathf.Sin(fasePaso);
+            altura = Mathf.Abs(pasito) * 0.035f * altoImagen;
+            metaAdelante = pasito * 30f;
+            metaAtras = -pasito * 30f;
+        }
+        else if (GestorNivel.Instancia != null && GestorNivel.Instancia.NivelTerminado == true && entrada <= 0f)
         {
             // ¡Ganaron! Brinca de alegría.
             float brinco = Mathf.Abs(Mathf.Sin(Time.time * 6f));
@@ -255,7 +294,7 @@ public class AnimacionPersonaje : MonoBehaviour
         Vector3 puntoDeGiro = new Vector3(cadera.x, cadera.y, 0f);
         pierna.transform.localRotation = rotacion;
         pierna.transform.localPosition = puntoDeGiro - rotacion * puntoDeGiro + new Vector3(separacion.x, separacion.y, 0f);
-        Color color = original.color;
+        Color color = colorActual;
         pierna.color = new Color(color.r * brillo, color.g * brillo, color.b * brillo, color.a);
         pierna.enabled = original.enabled;
     }
@@ -269,7 +308,21 @@ public class AnimacionPersonaje : MonoBehaviour
         Vector3 piesMovidos = giro * Vector3.Scale(pies, escala);
         dibujo.localScale = escala;
         dibujo.localRotation = giro;
-        dibujo.localPosition = pies - piesMovidos + new Vector3(temblor, altura, 0f);
+        Vector3 posicion = pies - piesMovidos + new Vector3(temblor, altura, 0f);
+
+        // En la puerta: se achica (está más lejos) y sus pies van al umbral.
+        if (entrada > 0f)
+        {
+            float tamano = Mathf.Lerp(1f, 0.82f, Mathf.Clamp01(entrada));
+            tamano = Mathf.Lerp(tamano, 0.6f, Mathf.Clamp01(entrada - 1f));
+            dibujo.localScale = escala * tamano;
+            Vector3 piesAfuera = transform.TransformPoint(pies);
+            Vector3 recorrido = transform.InverseTransformVector(lugarDeLaPuerta - piesAfuera);
+            recorrido.z = 0f;
+            posicion = pies - piesMovidos * tamano + new Vector3(temblor, altura * tamano, 0f);
+            posicion = posicion + recorrido * Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(entrada));
+        }
+        dibujo.localPosition = posicion;
     }
 
     private void DetectarAterrizaje(bool enSuelo, float velocidadVertical)
@@ -284,6 +337,53 @@ public class AnimacionPersonaje : MonoBehaviour
             LanzarPolvo(5, 1.6f);
         }
         estabaEnSuelo = enSuelo;
+    }
+
+    private Color colorActual = Color.white;
+
+    // Avanza o retrocede la entrada. Devuelve true mientras está en camino.
+    private bool ActualizarEntrada()
+    {
+        float meta = 0f;
+        if (puertaDisponible == true && controlador.EstaVivo == true)
+        {
+            bool estaQuieto = controlador.EstaEnElSuelo() == true && Mathf.Abs(cuerpo.linearVelocity.x) < 0.6f;
+            if (debeCruzar == true)
+            {
+                meta = 2f;
+            }
+            else if (estaQuieto == true)
+            {
+                meta = 1f;
+            }
+        }
+        puertaDisponible = false;
+
+        // Una vez que cruzó ya no vuelve: el nivel terminó.
+        if (entrada >= 2f)
+        {
+            return false;
+        }
+
+        float duracion = segundosHastaElUmbral;
+        if (entrada >= 1f && meta > 1f)
+        {
+            duracion = segundosHastaElFondo;
+        }
+        float anterior = entrada;
+        entrada = Mathf.MoveTowards(entrada, meta, Time.deltaTime / duracion);
+
+        if (aura != null)
+        {
+            aura.CambiarIntensidad(1f - 0.7f * Mathf.Clamp01(entrada));
+        }
+
+        // El resplandor no debe quedar flotando frente a la puerta cerrada.
+        if (entrada > 1.4f && aura != null && aura.enabled == true)
+        {
+            aura.Ocultar();
+        }
+        return entrada > anterior;
     }
 
     private bool yaLevantoPolvoEnEstePaso = false;

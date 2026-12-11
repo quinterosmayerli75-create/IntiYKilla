@@ -164,6 +164,11 @@ Marca cada tarea con [x] al terminarla. Orden según el cronograma del GDD. Plaz
 - [x] Enemigos con dibujo propio y animados (`AnimacionEnemigo`, `Herramientas/dibujar_enemigos.js`): murciélago, cóndor, llama, mono, serpiente, avispa, araña, peces de los charcos, diablillo de la Diablada, Guardián del Eclipse, arbusto, nube y rocas
 - [x] Corregido: el arbusto del 4-1 flotaba al lado de la plataforma
 
+## Ajustes del 11 dic
+- [x] Las puertas de salida se abren cuando llega su dueño, que entra y espera adentro; al ganar caminan al fondo y se cierran (`PuertaAnimada`, `Herramientas/separar_puertas.js`)
+- [x] La ventana de victoria espera a que terminen de entrar
+- [ ] Reemplazar `PuertaFuego.png`: tiene marca de agua de un banco de imágenes
+
 ## Semana 5: Mundos 5 y 6 e interfaz (25 nov – 1 dic)
 - [x] Armar los niveles 5-1 a 5-5 con más trampas (Aiquile; traición en 5-4 y 5-5)
 - [x] Armar los niveles 6-1 a 6-5 (Isla del Sol; traición en 6-4; jefe en 6-5)

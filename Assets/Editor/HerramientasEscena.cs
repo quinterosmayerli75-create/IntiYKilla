@@ -912,6 +912,36 @@ public static partial class HerramientasEscena
         return gema;
     }
 
+    // Hace que la puerta se abra sola cuando llega su dueño. Si faltan las piezas
+    // recortadas, la puerta queda quieta como antes.
+    private static void AnimarPuerta(GameObject puerta, TipoElemento elemento, Sprite imagenCompleta)
+    {
+        string nombreImagen = "PuertaAgua";
+        // Bisagra y centro del umbral, medidos en píxeles sobre cada imagen.
+        float bisagraEnPixeles = 151f;
+        Vector2 umbralEnPixeles = new Vector2(267f, 636f);
+        if (elemento == TipoElemento.Fuego)
+        {
+            nombreImagen = "PuertaFuego";
+            bisagraEnPixeles = 121f;
+            umbralEnPixeles = new Vector2(227f, 580f);
+        }
+
+        Sprite hoja = CargarImagenArte(carpetaSpritesNiveles, nombreImagen + "_Hoja");
+        Sprite interior = CargarImagenArte(carpetaSpritesNiveles, nombreImagen + "_Interior");
+        if (imagenCompleta == null || hoja == null || interior == null)
+        {
+            return;
+        }
+
+        Rect lienzo = imagenCompleta.rect;
+        float unidad = imagenCompleta.pixelsPerUnit;
+        float bisagraX = (bisagraEnPixeles - imagenCompleta.pivot.x) / unidad;
+        Vector2 umbral = new Vector2(umbralEnPixeles.x - imagenCompleta.pivot.x, lienzo.height - umbralEnPixeles.y - imagenCompleta.pivot.y) / unidad;
+        PuertaAnimada animacion = puerta.AddComponent<PuertaAnimada>();
+        animacion.Configurar(hoja, interior, bisagraX, umbral);
+    }
+
     // posicionSuelo = punto donde la puerta toca el piso.
     public static GameObject CrearPuertaSalida(string nombre, TipoElemento elemento, Vector2 posicionSuelo, Transform padre)
     {
@@ -932,7 +962,9 @@ public static partial class HerramientasEscena
         }
         if (imagenDelElemento != null)
         {
-            AplicarImagenAjustada(puerta, imagenDelElemento, tamanoPuerta);
+            // El dibujo usa toda la altura (así apoya en el piso) y puede ser más ancho
+            // que la zona que cuenta como "llegar a la puerta".
+            AplicarImagenAjustada(puerta, imagenDelElemento, new Vector2(1.6f, tamanoPuerta.y));
             puerta.GetComponent<SpriteRenderer>().color = Color.white;
             AjustarCajaDeColision(puerta, tamanoPuerta);
         }
@@ -946,6 +978,7 @@ public static partial class HerramientasEscena
 
         PuertaSalida componentePuerta = puerta.AddComponent<PuertaSalida>();
         componentePuerta.ConfigurarPuerta(elemento);
+        AnimarPuerta(puerta, elemento, imagenDelElemento);
         return puerta;
     }
 
@@ -1245,6 +1278,8 @@ public static partial class HerramientasEscena
         GameObject puerta = CrearPuertaSalida(nombre, elemento, posicionSuelo, padre);
 
         // Se quita la puerta de verdad: el nivel no debe esperar a nadie aquí.
+        // (Primero la animación, porque depende de PuertaSalida.)
+        Object.DestroyImmediate(puerta.GetComponent<PuertaAnimada>());
         Object.DestroyImmediate(puerta.GetComponent<PuertaSalida>());
         Object.DestroyImmediate(puerta.GetComponent<BoxCollider2D>());
 

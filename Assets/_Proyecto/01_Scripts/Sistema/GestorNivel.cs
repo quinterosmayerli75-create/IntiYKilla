@@ -82,6 +82,9 @@ public class GestorNivel : MonoBehaviour
     // True si se acaba de ganar el último nivel del mundo.
     private bool mundoCompletado = false;
     [SerializeField] private float segundosMensajeMundoCompletado = 4f;
+    // Antes de mostrar la ventana de victoria se los ve entrar por sus puertas.
+    [SerializeField] private float segundosEntrandoPorLasPuertas = 1.9f;
+    private float tiempoDesdeLaVictoria = 0f;
 
     private string mensajeCentral = "";
     private string avisoTemporal = "";
@@ -181,6 +184,11 @@ public class GestorNivel : MonoBehaviour
         {
             cronometro = cronometro + Time.deltaTime;
             RevisarVictoria();
+        }
+
+        if (nivelTerminado == true)
+        {
+            tiempoDesdeLaVictoria = tiempoDesdeLaVictoria + Time.deltaTime;
         }
 
         if (tiempoRestanteAviso > 0f)
@@ -370,7 +378,7 @@ public class GestorNivel : MonoBehaviour
             {
                 mensajeCentral = "¡Vencieron al eclipse!";
             }
-            Invoke(nameof(VolverAMundos), segundosMensajeMundoCompletado);
+            Invoke(nameof(VolverAMundos), segundosEntrandoPorLasPuertas + segundosMensajeMundoCompletado);
         }
         else
         {
@@ -728,7 +736,7 @@ public class GestorNivel : MonoBehaviour
             EstiloVisual.DibujarTextoConBorde(new Rect(80f, altoVirtual / 2f - 80f, anchoVirtual - 160f, 120f), mensajeCentral, estiloCentral, new Color(0.25f, 0.08f, 0.1f));
         }
 
-        if (nivelTerminado == true)
+        if (nivelTerminado == true && tiempoDesdeLaVictoria >= segundosEntrandoPorLasPuertas)
         {
             DibujarVentanaVictoria(anchoVirtual, altoVirtual, estiloCentral, estiloAyuda);
         }

@@ -2677,6 +2677,7 @@ public class BotPruebas : MonoBehaviour
                 }
             }
         }
+        if (modo == "puertas") { yield return FotosDeLasPuertas(); }
         if (modo == "enemigos") { yield return FotosDeLosEnemigos(); }
         if (modo == "animacion") { yield return FotosDeLaAnimacion(); }
         if (modo == "salto") { yield return MedirSalto("Mundo1_Nivel1", -13f, -3.5f); yield return MedirSalto("Mundo2_Nivel1", -8.4f, 4.45f); }
@@ -2715,6 +2716,49 @@ public class BotPruebas : MonoBehaviour
             if (GestorNivel.Instancia != null && (bool)Dato("reinicioEnCurso") == true) { resultado[0] = true; yield break; }
             yield return null;
         }
+    }
+
+    // Secuencia: llega Inti, espera adentro, sale, vuelve; llega Killa y ganan.
+    private IEnumerator FotosDeLasPuertas()
+    {
+        yield return Cargar("Mundo1_Nivel2");
+        yield return new WaitForSeconds(0.5f);
+        Teletransportar(inti, 2.4f, 9.5f);
+        Teletransportar(killa, -2.4f, 9.5f);
+        yield return new WaitForSeconds(0.3f);
+        yield return FotoDePuertas("1_afuera");
+        yield return Caminar(inti, 1.5f);
+        yield return new WaitForSeconds(0.15f);
+        yield return FotoDePuertas("2_se_abre");
+        yield return new WaitForSeconds(0.9f);
+        yield return FotoDePuertas("3_espera_adentro");
+        yield return Caminar(inti, 2.5f);
+        yield return new WaitForSeconds(0.5f);
+        yield return FotoDePuertas("4_volvio_a_salir");
+        yield return Caminar(inti, 1.5f);
+        yield return new WaitForSeconds(0.8f);
+        teclas.Add(killa.derecha);
+        while ((bool)Dato("nivelTerminado") == false) { yield return null; }
+        teclas.Clear();
+        for (int cuadro = 0; cuadro < 7; cuadro++)
+        {
+            yield return new WaitForSeconds(0.22f);
+            yield return FotoDePuertas("5_entran_" + cuadro);
+        }
+        Verificar("Al entrar los dos, el nivel se gana", (bool)Dato("nivelTerminado"));
+    }
+
+    private IEnumerator FotoDePuertas(string nombre)
+    {
+        Camera camara = Camera.main;
+        Vector3 lugar = camara.transform.position;
+        float tamano = camara.orthographicSize;
+        camara.transform.position = new Vector3(0f, 10.6f, lugar.z);
+        camara.orthographicSize = 2f;
+        SacarFoto("puerta_" + nombre);
+        camara.transform.position = lugar;
+        camara.orthographicSize = tamano;
+        yield return null;
     }
 
     // Una foto de cerca de cada clase de enemigo, en el nivel donde aparece.

@@ -1665,7 +1665,7 @@ public static partial class GeneradorEscenas
 
         Transform puertas = HerramientasEscena.CrearGrupo("Puertas");
         HerramientasEscena.CrearPuertaSalida("Puerta fuego", TipoElemento.Fuego, new Vector2(12f, pisoTres), puertas);
-        HerramientasEscena.CrearPuertaSalida("Puerta agua", TipoElemento.Agua, new Vector2(10.9f, pisoTres), puertas);
+        HerramientasEscena.CrearPuertaSalida("Puerta agua", TipoElemento.Agua, new Vector2(10.4f, pisoTres), puertas);
 
         GameObject inti = HerramientasEscena.CrearInti(new Vector2(-9f, suelo));
         GameObject killa = HerramientasEscena.CrearKilla(new Vector2(-11f, suelo));

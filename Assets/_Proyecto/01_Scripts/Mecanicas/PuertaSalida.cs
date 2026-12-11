@@ -33,6 +33,22 @@ public class PuertaSalida : MonoBehaviour
         }
     }
 
+    // El personaje que está en SU puerta, o null. Lo usa PuertaAnimada.
+    public ControladorJugador Ocupante
+    {
+        get
+        {
+            foreach (ControladorJugador jugador in jugadoresDentro)
+            {
+                if (jugador != null && jugador.EstaVivo == true && jugador.Elemento == elementoRequerido)
+                {
+                    return jugador;
+                }
+            }
+            return null;
+        }
+    }
+
     // Quien ya llegó a una puerta está a salvo mientras espera a su compañero.
     // Vale en cualquier puerta: con el eclipse automático a veces hay que esperar
     // en la "equivocada" hasta que cambien los poderes.
